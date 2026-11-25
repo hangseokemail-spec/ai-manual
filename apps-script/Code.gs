@@ -16,8 +16,16 @@ const TAB_RESOURCES = '추가자료';
 const RES_HEAD = ['name', 'kind', 'area', 'url', 'desc', 'stars'];
 const AREAS = ['basic', 'office', 'hangul', 'design', 'work', 'video', 'github', 'harness', 'guide', 'etc'];
 
+// 시트 메뉴 [확장 프로그램 → Apps Script]로 만들었으면 비워 둡니다.
+// script.google.com에서 따로 만들었으면, 시트 주소 /d/ 와 /edit 사이의 글자를 붙여넣습니다.
+// (이 값은 GitHub에 올리지 않고 Apps Script 편집기에만 적습니다.)
+const SHEET_ID = '';
+function book_() {
+  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive();
+}
+
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book_();
   let fb = ss.getSheetByName(TAB_FEEDBACK) || ss.insertSheet(TAB_FEEDBACK);
   if (fb.getLastRow() === 0) fb.appendRow(['시간', '카드', '종류', '메모']);
   let rs = ss.getSheetByName(TAB_RESOURCES) || ss.insertSheet(TAB_RESOURCES);
@@ -32,7 +40,7 @@ function doGet(e) {
   const view = (e && e.parameter && e.parameter.view) || '';
   let out = [];
   if (view === 'resources') {
-    const sh = SpreadsheetApp.getActive().getSheetByName(TAB_RESOURCES);
+    const sh = book_().getSheetByName(TAB_RESOURCES);
     if (sh && sh.getLastRow() > 1) {
       const rows = sh.getRange(2, 1, sh.getLastRow() - 1, RES_HEAD.length).getValues();
       out = rows
@@ -59,7 +67,7 @@ function doPost(e) {
     const note = String(d.note || '').replace(/[\r\n]+/g, ' ').slice(0, 200);
     const lock = LockService.getScriptLock();
     lock.waitLock(5000);
-    SpreadsheetApp.getActive().getSheetByName(TAB_FEEDBACK).appendRow([new Date(), card, kind === 'good' ? '따라 했어요' : '막혔어요', note]);
+    book_().getSheetByName(TAB_FEEDBACK).appendRow([new Date(), card, kind === 'good' ? '따라 했어요' : '막혔어요', note]);
     lock.releaseLock();
     return ContentService.createTextOutput('ok');
   } catch (err) {
