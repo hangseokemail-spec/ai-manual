@@ -50,7 +50,20 @@
    ]
   },
   {
-   "title": "터미널 없이: github.dev",
+   "title": "한 파일만 고칠 땐: 연필 버튼",
+   "do": [
+    "GitHub에서 파일을 열고 오른쪽 위 연필 아이콘.",
+    "고친 뒤 [[Commit changes]] → 메시지 확인 → [[Commit changes]]."
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/web-edit.mp4",
+    "caption": "이 사이트 README 제목에 (v1.0)을 붙인 실제 커밋 과정"
+   },
+   "see": "저장소 첫 화면 커밋 줄에 'Update README.md · now'가 보입니다."
+  },
+  {
+   "title": "여러 파일을 고칠 땐: github.dev",
    "do": [
     "저장소 화면에서 마침표 {{kbd:.}} 키를 누르면 브라우저 안에 VS Code가 열려요.",
     "파일을 고치고 왼쪽 [[Source Control]] 아이콘 → 메시지 입력 → [[Commit & Push]]."

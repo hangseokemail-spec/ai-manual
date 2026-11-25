@@ -672,7 +672,7 @@
    ],
    "status": "ready",
    "checked": "2026-11-25",
-   "videos": 1
+   "videos": 2
   },
   {
    "id": "gh-actions",
@@ -741,7 +741,7 @@
    ],
    "status": "ready",
    "checked": "2026-11-25",
-   "videos": 0
+   "videos": 1
   },
   {
    "id": "gh-ai",
@@ -766,7 +766,7 @@
    ],
    "status": "ready",
    "checked": "2026-11-25",
-   "videos": 0
+   "videos": 1
   }
  ],
  "areas": [

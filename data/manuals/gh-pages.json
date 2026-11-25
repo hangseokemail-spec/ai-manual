@@ -49,7 +49,12 @@
    "do": [
     "저장소 [[Settings]] → 왼쪽 [[Pages]].",
     "Source: [[Deploy from a branch]] → Branch: [[main]] / [[/(root)]] → [[Save]]."
-   ]
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/pages-on.mp4",
+    "caption": "Settings → Pages → main 브랜치 → Save"
+   }
   },
   {
    "title": "1~10분 기다렸다 주소로 엽니다",
