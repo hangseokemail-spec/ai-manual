@@ -30,7 +30,7 @@ data/manuals/<id>.json     카드 하나의 매뉴얼   ← tools/build.py 가 �
 tools/content/*.py         ★ 원본: 카드 목록(catalog.py)과 매뉴얼(m_basic·m_skills·m_video·m_github)
 tools/build.py             원본 → data/*.json (없는 그림·영상은 빼고 경고)
 tools/figs.py              설명 그림(SVG) → media/fig/
-tools/mkvideo.py           화면 캡처 여러 장 → 20초 이내 mp4 (정지 2초 초과 없음, 클릭 표시·자막)
+tools/mkvideo.py           화면 캡처 여러 장 → 20초 이내 mp4 (한 장면 2.4~3초, 클릭 표시·위쪽 자막)
 tools/check.py             검사 (JSON, 파일 참조, 영상 길이, 키 노출)
 media/fig/*.svg            설명 그림
 media/video/*.mp4|jpg      화면 녹화와 썸네일

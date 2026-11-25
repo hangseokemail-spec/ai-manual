@@ -39,6 +39,7 @@
     if (!r.ok) throw new Error(url + ' ' + r.status);
     return r.json();
   }
+  const plain = (t) => String(t || '').replace(/\*\*|\[\[|\]\]|\{\{kbd:|\}\}/g, '').replace(/[`]/g, '');
   const levelName = (n) => ['', '입문', '보통', '심화'][n] || '';
   const courseOf = (id) => S.catalog.courses.find((c) => c.id === id) || {};
   const cardOf = (id) => S.catalog.cards.find((c) => c.id === id);
@@ -176,18 +177,20 @@
   }
 
   // ---------- 매뉴얼 ----------
-  function stepHTML(s, i, cid, done) {
+  function stepHTML(s, i, cid, done, total) {
     const on = done.includes(i);
+    const parts = [];
+    if (s.why) parts.push(`<p class="why"><span class="why-lab">왜?</span>${rich(s.why)}</p>`);
+    if (s.do && s.do.length) parts.push(`<div class="part"><div class="part-lab">할 일</div><ol class="do">${s.do.map((d) => `<li>${rich(d)}</li>`).join('')}</ol></div>`);
+    if (s.copy && s.copy.length) parts.push(`<div class="part"><div class="part-lab">AI에게 붙여넣기</div>${s.copy.map((c, k) => copyBlock(c, `${cid}-${i}-${k}`)).join('')}</div>`);
+    if (s.media) parts.push(`<div class="part">${mediaHTML(s.media)}</div>`);
+    if (s.tip) parts.push(`<div class="tip ${esc(s.tip.kind || 'info')}">${rich(s.tip.text)}</div>`);
+    if (s.see) parts.push(`<p class="see">${rich(s.see)}</p>`);
     return `<article class="step ${on ? 'done' : ''}" id="s${i + 1}" data-i="${i}">
-      <span class="num">${on ? '✓' : i + 1}</span>
-      <h3>${rich(s.title)}</h3>
-      ${s.why ? `<p class="why">${rich(s.why)}</p>` : ''}
-      ${s.do && s.do.length ? `<ol class="do">${s.do.map((d) => `<li>${rich(d)}</li>`).join('')}</ol>` : ''}
-      ${(s.copy || []).map((c, k) => copyBlock(c, `${cid}-${i}-${k}`)).join('')}
-      ${mediaHTML(s.media)}
-      ${s.tip ? `<div class="tip ${esc(s.tip.kind || 'info')}">${rich(s.tip.text)}</div>` : ''}
-      ${s.see ? `<p class="see">${rich(s.see)}</p>` : ''}
-      <button class="donebtn" data-step="${i}">${on ? '✓ 했어요' : '이 단계 했어요'}</button>
+      <header class="step-head"><span class="num">${on ? '✓' : i + 1}</span>
+        <div class="step-ttl"><span class="step-of">단계 ${i + 1}${total ? ' / ' + total : ''}</span><h3>${rich(s.title)}</h3></div></header>
+      <div class="step-body">${parts.join('')}</div>
+      <footer class="step-foot"><button class="donebtn" data-step="${i}">${on ? '✓ 했어요' : '이 단계 했어요'}</button></footer>
     </article>`;
   }
 
@@ -207,7 +210,15 @@
     store.set('total:' + id, m.steps.length);
     const prepItems = (m.prep || []);
     const prepDone = store.get('prep:' + id, []);
-    app.innerHTML = header('') + `<main id="main" class="wrap narrow c-${esc(co.color || '')}">
+    const toc = `<aside class="toc" aria-label="이 카드의 차례"><div class="toc-in">
+      <div class="toc-lab">차례</div>
+      <a href="#/c/${esc(id)}/top" data-jump="top">이걸 하면</a>
+      ${prepItems.length ? `<a href="#/c/${esc(id)}/prep" data-jump="prep">준비물</a>` : ''}
+      <div class="toc-steps">${m.steps.map((st, k) => `<a href="#/c/${esc(id)}/s${k + 1}" data-jump="s${k + 1}" class="${done.includes(k) ? 'ok' : ''}"><b>${done.includes(k) ? '✓' : k + 1}</b><span>${esc(plain(st.title))}</span></a>`).join('')}</div>
+      ${m.better && m.better.length ? `<a href="#/c/${esc(id)}/better" data-jump="better">더 잘하기</a>` : ''}
+      ${m.trouble && m.trouble.length ? `<a href="#/c/${esc(id)}/trouble" data-jump="trouble">막혔을 때</a>` : ''}
+      <button class="navbtn toc-focus" data-focus>한 단계씩 보기</button></div></aside>`;
+    app.innerHTML = header('') + `<main id="main" class="wrap manual c-${esc(co.color || '')}"><div class="mlayout">${toc}<div class="mcontent" id="top">
       <nav class="crumb" aria-label="위치"><a href="#/">카드 모음</a>›<a href="#/" data-goto="${esc(co.id)}">${esc(co.title)}</a>›<span>${esc(co.short || '')} ${esc(c.no || '')}</span></nav>
       <div class="page-head">
         <span class="no">${esc(co.title)} · ${esc(c.no || '')}</span>
@@ -222,22 +233,33 @@
         ${m.result.media ? `<div class="rmedia">${mediaHTML(m.result.media)}</div>` : ''}
       </section>
       ${m.intro ? `<div class="tip info">${rich(m.intro)}</div>` : ''}
-      ${prepItems.length ? `<section class="block"><h2>준비물 <span class="cnt">미리 체크하세요</span></h2><ul class="prep">
+      ${prepItems.length ? `<section class="block" id="prep"><h2>준비물 <span class="cnt">미리 체크하세요</span></h2><ul class="prep">
         ${prepItems.map((p, k) => { const t = p.tool ? toolOf(p.tool) : null; return `<li><input type="checkbox" data-prep="${k}" ${prepDone.includes(k) ? 'checked' : ''} aria-label="준비됨">
           <div><div class="pt">${rich(p.t)}${t ? `<span class="kind">${esc(t.kind)}</span>` : ''}</div>${p.d ? `<div class="pd">${rich(p.d)}${t ? ` · <a href="#/lib/${esc(t.id)}">도서관에서 보기</a>` : ''}</div>` : (t ? `<div class="pd"><a href="#/lib/${esc(t.id)}">도서관에서 보기</a></div>` : '')}</div></li>`; }).join('')}</ul></section>` : ''}
       <section class="block"><h2>따라하기 <span class="cnt">${m.steps.length}단계</span><button class="navbtn stepmode-btn" id="focusbtn">한 단계씩 보기</button></h2>
-        <div class="steps">${m.steps.map((s, i) => stepHTML(s, i, id, done)).join('')}</div></section>
-      ${m.better && m.better.length ? `<section class="block"><h2>더 잘하기 <span class="cnt">보고 → 말하고 → 다시 확인</span></h2><div class="better">
+        <div class="steps">${m.steps.map((s, i) => stepHTML(s, i, id, done, m.steps.length)).join('')}</div></section>
+      ${m.better && m.better.length ? `<section class="block" id="better"><h2>더 잘하기 <span class="cnt">보고 → 말하고 → 다시 확인</span></h2><div class="better">
         ${m.better.map((b, k) => `<div class="bt"><div class="sym">${rich(b.sym)}</div>${copyBlock({ label: '이렇게 요청', text: b.ask }, `${id}-b${k}`)}${b.chg ? `<p class="chg">${rich(b.chg)}</p>` : ''}</div>`).join('')}</div></section>` : ''}
-      ${m.trouble && m.trouble.length ? `<section class="block"><h2>막혔을 때</h2>${m.trouble.map((t) => `<details class="faq"><summary>${rich(t.q)}</summary><div>${rich(t.a)}</div></details>`).join('')}</section>` : ''}
+      ${m.trouble && m.trouble.length ? `<section class="block" id="trouble"><h2>막혔을 때</h2>${m.trouble.map((t) => `<details class="faq"><summary>${rich(t.q)}</summary><div>${rich(t.a)}</div></details>`).join('')}</section>` : ''}
       ${m.caution && m.caution.length ? `<section class="block"><h2>주의</h2>${m.caution.map((t) => `<div class="tip warn">${rich(t)}</div>`).join('')}</section>` : ''}
       ${m.next ? `<div class="tip ok"><b>다음 한 걸음</b> ${rich(m.next)}</div>` : ''}
       ${m.source ? `<p class="src">출처·참고: ${rich(m.source)}</p>` : ''}
       ${CFG.SHEET_API ? `<div class="feedback" id="fb">이 카드 어땠어요? <button data-fb="good">따라 했어요</button><button data-fb="stuck">막혔어요</button></div>` : ''}
       <div class="navrow">${prev ? `<a href="#/c/${esc(prev.id)}"><small>‹ 이전 카드</small>${esc(prev.title)}</a>` : ''}${next ? `<a class="nx" href="#/c/${esc(next.id)}"><small>다음 카드 ›</small>${esc(next.title)}</a>` : `<a class="nx" href="#/"><small>코스 끝 ›</small>카드 모음으로</a>`}</div>
       ${footer()}
-    </main>`;
+    </div></div></main>`;
     wireCopies(app);
+    app.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    app.querySelectorAll('[data-focus]').forEach((b) => b.addEventListener('click', () => openFocus(id, m, 0)));
+    if ('IntersectionObserver' in window) {
+      const links = [...app.querySelectorAll('.toc-steps a')];
+      const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+        if (en.isIntersecting) { links.forEach((l) => l.classList.toggle('cur', l.dataset.jump === en.target.id)); }
+      }), { rootMargin: '-30% 0px -60% 0px' });
+      app.querySelectorAll('.step').forEach((el) => io.observe(el));
+    }
     app.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', () => store.set('filter', a.dataset.goto)));
     app.querySelectorAll('.donebtn').forEach((b) => b.addEventListener('click', () => toggleStep(id, +b.dataset.step)));
     app.querySelectorAll('[data-prep]').forEach((b) => b.addEventListener('change', () => {
@@ -246,7 +268,7 @@
     document.getElementById('focusbtn').addEventListener('click', () => openFocus(id, m, 0));
     const fb = document.getElementById('fb');
     if (fb) fb.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => sendFeedback(id, b.dataset.fb, fb)));
-    if (location.hash.split('/')[3]) { const el = document.getElementById(location.hash.split('/')[3]); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
+    const jump = location.hash.split('/')[3]; if (jump && jump !== 'top') { const el = document.getElementById(jump); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
   }
 
   function toggleStep(id, i) {
@@ -256,6 +278,8 @@
       const on = cur.has(i); el.classList.toggle('done', on);
       el.querySelector('.num').textContent = on ? '✓' : i + 1;
       el.querySelector('.donebtn').textContent = on ? '✓ 했어요' : '이 단계 했어요';
+      const t = app.querySelector(`.toc-steps a[data-jump="s${i + 1}"]`);
+      if (t) { t.classList.toggle('ok', on); t.querySelector('b').textContent = on ? '✓' : i + 1; }
     }
     const m = S.manuals[id];
     if (m && cur.size === m.steps.length) toast('이 카드를 끝냈어요! 다음 카드로 가 볼까요?');
@@ -270,7 +294,7 @@
       <div class="focus-bar"><span class="t">${esc(cardOf(id).title)} · ${i + 1}/${m.steps.length}</span>
         <span class="focus-dots">${m.steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span>
         <button class="navbtn" id="fclose">닫기 ✕</button></div>
-      <div class="steps">${stepHTML(m.steps[i], i, id, done)}</div></div>
+      <div class="steps">${stepHTML(m.steps[i], i, id, done, m.steps.length)}</div></div>
       <div class="focus-nav"><button id="fprev" ${i === 0 ? 'disabled' : ''}>‹ 이전</button><button class="pri" id="fnext">${i === m.steps.length - 1 ? '끝 ✓' : '다 했어요, 다음 ›'}</button></div>`;
     document.body.style.overflow = 'hidden';
     wireCopies(box);
