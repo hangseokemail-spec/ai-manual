@@ -1,4 +1,4 @@
-# AI 사용설명서
+# AI 사용설명서 (v1.0)
 
 https://hangseokemail-spec.github.io/ai-manual/ — 처음 하는 사람도 번호대로 따라 하는 AI 활용 매뉴얼 웹앱.
 
