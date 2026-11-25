@@ -20,7 +20,7 @@
       .replace(/`([^`]+?)`/g, '<code>$1</code>')
       .replace(/\[\[(.+?)\]\]/g, '<span class="ui">$1</span>')
       .replace(/\{\{kbd:(.+?)\}\}/g, '<kbd>$1</kbd>')
-      .replace(/\[([^\]]+?)\]\((https?:\/\/[^)\s]+|#[^)\s]*)\)/g, (m, a, u) => `<a href="${u}"${u[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${a}</a>`);
+      .replace(/\[([^\]]+?)\]\((https?:\/\/[^)\s]+|#[^)\s]*|media\/[\w.\/-]+)\)/g, (m, a, u) => `<a href="${u}"${u[0] === '#' ? '' : u.startsWith('media/') ? ' download' : ' target="_blank" rel="noopener"'}>${a}</a>`);
     return t;
   }
   function toast(msg) {
