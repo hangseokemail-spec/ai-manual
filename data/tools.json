@@ -549,6 +549,18 @@
   "install": "Claude Code에서 아래 두 줄을 실행해줘.\n/plugin marketplace add revfactory/harness\n/plugin install harness@harness-marketplace"
  },
  {
+  "id": "teacher-harness",
+  "name": "교사용 업무 하네스 (ray수학)",
+  "kind": "하네스",
+  "area": "harness",
+  "repo": "ray-math/teacher-harness-release",
+  "url": "https://github.com/ray-math/teacher-harness-release",
+  "cost": "무료",
+  "desc": "기존 양식과 참고자료를 주면 한글(hwpx)·공문 초안을 채워 주는 교사용 Codex 작업 폴더(Windows). 업무 설계·문서 처리·공문·근거 대조·명단 취합 스킬이 들어 있어요.",
+  "make": "안내문·공문·계획서 초안, 명단 취합, 문서와 엑셀 대조",
+  "install": "ZIP을 받아 압축을 풀고, 그 폴더를 Codex에서 프로젝트로 연 뒤 채팅에 입력:\n\n설치해줘."
+ },
+ {
   "id": "cc-harness",
   "name": "claude-code-harness",
   "kind": "플러그인",

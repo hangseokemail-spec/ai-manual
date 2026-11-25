@@ -8,6 +8,10 @@ COURSES = [
     {"id": "skills", "title": "실무 스킬로 일 끝내기", "short": "스킬", "color": "github",
      "note": "PPT·워드·엑셀·한글 문서·디자인을 스킬로 만들어요.",
      "goal": "수업 발표자료, 가정통신문, 상장 묶음, 학교 웹앱 디자인을 AI에게 맡기고 직접 검수할 수 있습니다."},
+    {"id": "work", "title": "학교 업무 하네스로 반복 업무 끝내기", "short": "업무", "color": "work",
+     "note": "작년 양식 + 올해 메모 → 한글 초안. 반복 업무는 스킬로.",
+     "goal": "교사용 업무 하네스를 설치하고, 기존 양식에 올해 내용을 채운 한글 문서를 받고, 내 반복 업무를 스킬로 만들어 다른 자료로 다시 씁니다.",
+     "source": "내용 출처: ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」(김회창). 그림은 이 매뉴얼에 맞게 새로 그렸어요."},
     {"id": "video", "title": "AI 수업 영상 만들기", "short": "영상", "color": "video",
      "note": "얼굴 촬영 없이, 목소리·자막·가로/세로 영상까지.",
      "goal": "내 수업 자료로 1분 안팎의 설명 영상(가로·쇼츠 2개)을 만들고, 내 취향을 스킬로 남깁니다.",
@@ -43,6 +47,12 @@ CARDS = [
     {"id": "doc-pack", "course": "skills", "no": "11", "title": "자료 묶음을 AI가 읽는 글로: MarkItDown·Docling", "result": "PDF·PPT·워드·엑셀 수십 개 → 파일마다 .md 글과 출처가 붙은 정리표.", "time": "25분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex", "uses": ["markitdown", "docling", "claude-code"], "tags": ["자료", "pdf", "변환", "markitdown", "docling", "정리"]},
     {"id": "diagram", "course": "skills", "no": "12", "title": "수업 도식 그리기: Excalidraw", "result": "개념 설명 몇 줄 → 손그림 느낌의 도식. 마우스로 고쳐 PNG·SVG로 저장해요.", "time": "15분", "level": 1, "cost": "무료", "tool": "어느 AI든 + excalidraw.com", "uses": ["excalidraw", "excalidraw-mcp"], "tags": ["도식", "그림", "excalidraw", "mermaid", "개념도"]},
     {"id": "agent-team", "course": "skills", "no": "13", "title": "에이전트 팀 꾸리기: harness", "result": "반복되는 큰 일 한 줄 → 조사·작성·검수로 역할이 나뉜 AI 팀 파일. 써 보고 회고로 고쳐요.", "time": "30분", "level": 3, "cost": "무료(사용량 많음)", "tool": "Claude Code (harness 플러그인)", "uses": ["harness", "claude-code"], "tags": ["에이전트", "팀", "하네스", "harness", "자동화"]},
+
+    # 학교 업무 하네스 (ray수학 연수 2)
+    {"id": "w-install", "course": "work", "no": "1", "title": "교사용 업무 하네스 설치하기", "result": "ZIP 하나 받아 Codex에 '설치해줘.' 한마디 → 한글 문서를 읽고 고치고 저장할 준비가 된 업무 폴더.", "time": "20분", "level": 1, "cost": "무료(Codex는 유료 요금제)", "tool": "Codex 앱 (Windows)", "uses": ["teacher-harness", "codex-app"], "tags": ["하네스", "설치", "한글", "hwpx", "업무", "ray수학"]},
+    {"id": "w-fill", "course": "work", "no": "2", "title": "작년 문서에 올해 내용 채우기", "result": "작년 안내문·공문(.hwpx) + 올해 메모 → 서식은 그대로, 내용만 바뀐 한글 초안.", "time": "25분", "level": 1, "cost": "무료(Codex는 유료 요금제)", "tool": "Codex 앱 + 업무 하네스", "uses": ["teacher-harness", "codex-app"], "tags": ["공문", "안내문", "한글", "양식", "준비물표"]},
+    {"id": "w-skill", "course": "work", "no": "3", "title": "내 반복 업무를 스킬로 만들고 다시 쓰기", "result": "다음 주에도 할 일 하나 → SKILL.md 한 장. 다른 자료로 다시 돌려 빠진 확인 규칙까지 채워요.", "time": "30분", "level": 2, "cost": "무료(앱은 유료 요금제)", "tool": "Codex · Claude Code", "uses": ["skill-creator", "codex-app", "claude-code"], "tags": ["스킬", "skill.md", "반복 업무", "재사용"]},
+    {"id": "w-model", "course": "work", "no": "4", "title": "일에 맞게 모델·생각 깊이 고르기", "result": "같은 일을 두 설정으로 돌려 비교하고, 내 업무별 기본 설정 한 줄을 남겨요.", "time": "15분", "level": 1, "cost": "무료(앱은 유료 요금제)", "tool": "Codex · Claude Code", "uses": ["codex-app", "claude-code"], "tags": ["모델", "effort", "사용량", "비교"]},
 
     # 영상 (ray수학)
     {"id": "v-first", "course": "video", "no": "1", "title": "얼굴 없이 첫 수업 영상 만들기", "result": "설치 요청 한 번 + 인터뷰 몇 개 → 한국어 음성·자막이 있는 10초 가로·세로 영상.", "time": "40분", "level": 1, "cost": "무료", "tool": "Codex · Claude Code", "uses": ["remotion", "remotion-skills", "voicestudio", "grill-me"], "tags": ["영상", "remotion", "voicestudio"]},
@@ -219,6 +229,10 @@ TOOLS = [
      "desc": "분야만 말하면 그 일을 할 '에이전트 팀'(역할별 AI)과 그들이 쓸 스킬을 자동으로 설계하는 메타 스킬. 한국 개발자가 만들었어요.",
      "make": "자료 조사팀, 잡지 편집팀 같은 역할 분담",
      "install": "Claude Code에서 아래 두 줄을 실행해줘.\n/plugin marketplace add revfactory/harness\n/plugin install harness@harness-marketplace"},
+    {"id": "teacher-harness", "name": "교사용 업무 하네스 (ray수학)", "kind": "하네스", "area": "harness", "repo": "ray-math/teacher-harness-release", "url": "https://github.com/ray-math/teacher-harness-release", "cost": "무료",
+     "desc": "기존 양식과 참고자료를 주면 한글(hwpx)·공문 초안을 채워 주는 교사용 Codex 작업 폴더(Windows). 업무 설계·문서 처리·공문·근거 대조·명단 취합 스킬이 들어 있어요.",
+     "make": "안내문·공문·계획서 초안, 명단 취합, 문서와 엑셀 대조",
+     "install": "ZIP을 받아 압축을 풀고, 그 폴더를 Codex에서 프로젝트로 연 뒤 채팅에 입력:\n\n설치해줘."},
     {"id": "cc-harness", "name": "claude-code-harness", "kind": "플러그인", "area": "harness", "repo": "Chachamaru127/claude-code-harness", "url": "https://github.com/Chachamaru127/claude-code-harness", "cost": "무료",
      "desc": "계획 → 작업 → 검토 → 배포 순서를 지키게 하는 Claude Code 플러그인."},
     {"id": "agent-sdk", "name": "Claude Agent SDK", "kind": "개발 도구", "area": "harness", "repo": "anthropics/claude-agent-sdk-python", "url": "https://github.com/anthropics/claude-agent-sdk-python", "cost": "API 사용료",

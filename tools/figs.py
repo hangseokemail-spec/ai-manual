@@ -401,6 +401,51 @@ def main():
     f.box(596, 30, 184, 110, "📁 .claude/", "agents/ 역할 설명서\nskills/ 일하는 순서", "teal")
     f.box(596, 168, 184, 110, "하네스 회고해줘", "써 본 뒤 고친 점을\n다음 설계에 반영", "orange", tsize=15)
     f.save("agent-team")
+
+    # 교사용 업무 하네스 폴더
+    f = F(800, 300)
+    f.rect(20, 20, 360, 260, "#fff", LINE, 16)
+    f.text(40, 46, "📁 teacher-harness-release/", 15, INK, "start", 700)
+    rows = [("📄 AGENTS.md", "매번 지킬 공통 원칙", "blue"), ("📁 .agents/skills/", "업무별 절차(공문·대조…)", "teal"),
+            ("📁 .agent/shared/", "실제 실행 도구", "gray"), ("📁 .agent/index/", "내 컴퓨터의 경로·설정", "gray")]
+    for i, (a, b, col) in enumerate(rows):
+        f.rect(46, 62 + i * 52, 310, 44, C[col][1], C[col][0], 10)
+        f.text(60, 84 + i * 52, a, 14, C[col][0], "start", 700)
+        f.text(214, 84 + i * 52, b, 12, MUTED, "start")
+    f.text(590, 36, "'설치해줘' 한마디면", 15, MUTED, weight=700)
+    for i, (a, col) in enumerate([("① 지금 환경 점검", "gray"), ("② 실행 환경 설치", "blue"), ("③ 한글 예제로 읽기·저장 시험", "teal"), ("④ 한글 도구 연결(MCP)", "purple"), ("⑤ 완료·실패·미검증 보고", "green")]):
+        f.rect(430, 54 + i * 46, 340, 38, C[col][1], C[col][0], 10)
+        f.text(446, 73 + i * 46, a, 13.5, C[col][0], "start", 700)
+    f.arrow(384, 150, 426, 150)
+    f.save("harness-folder")
+
+    flow("work-fill", [("작년 문서", "기존 양식 .hwpx"), ("올해 메모", "날짜·대상·장소"), ("하네스", "서식은 그대로\n내용만 바꿈"), ("Output 폴더", "00_제목.hwpx"), ("내가 대조", "없는 정보는\n'확인 필요'")],
+         colors=["gray", "gray", "orange", "blue", "green"])
+
+    # 스킬 다시 쓰기 고리
+    f = F(800, 300)
+    pts = [(400, 60, "SKILL.md", "언제 쓰나 + 처리 절차", "blue"), (640, 150, "첫 실행", "input → output", "orange"), (400, 240, "원문과 대조", "없는 내용·남은 흔적", "red"), (160, 150, "규칙 보태기", "놓친 확인 한 줄씩", "green")]
+    for x, y, a, b, col in pts:
+        f.box(x - 105, y - 34, 210, 68, a, b, col)
+    f.arrow(505, 80, 600, 116)
+    f.arrow(600, 184, 505, 226)
+    f.arrow(295, 226, 200, 184)
+    f.arrow(200, 116, 295, 80)
+    f.text(400, 150, "다른 자료로\n한 번 더", 15, MUTED, weight=600)
+    f.save("skill-loop")
+
+    # 모델 고르기
+    f = F(800, 270)
+    cards = [("정해진 항목만\n많이 반복", "작은 모델\n낮은 생각 깊이", "green"), ("여러 자료의\n숫자·일정 맞추기", "중간 모델\nmedium부터", "blue"),
+             ("만든 도구의\n오류 고치기", "코딩 강한 모델\nmedium부터", "purple"), ("조건이 충돌하는\n새 설계", "가장 큰 모델\nmedium → 높게", "orange")]
+    for i, (a, b, col) in enumerate(cards):
+        x = 20 + i * 192
+        f.rect(x, 30, 176, 210, C[col][1], C[col][0], 14)
+        f.text(x + 88, 82, a, 15, C[col][0], weight=800)
+        f.arrow(x + 88, 116, x + 88, 146)
+        f.text(x + 88, 186, b, 14, INK, weight=600)
+    f.text(400, 258, "출발점일 뿐 — 같은 입력으로 두 설정을 비교해 정합니다", 13, MUTED, weight=600)
+    f.save("model-pick")
     print("그림", len(os.listdir(OUT)), "개")
 
 

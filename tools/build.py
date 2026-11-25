@@ -9,10 +9,10 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, "content"))
-import catalog, m_basic, m_skills, m_video, m_github  # noqa: E402
+import catalog, m_basic, m_skills, m_video, m_github, m_work  # noqa: E402
 
 MANUALS = {}
-for mod in (m_basic, m_skills, m_video, m_github):
+for mod in (m_basic, m_skills, m_video, m_github, m_work):
     MANUALS.update(mod.M)
 
 warn = []

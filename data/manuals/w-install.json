@@ -1,0 +1,119 @@
+{
+ "result": {
+  "big": "ZIP 하나 받아 Codex에 <b>'설치해줘.'</b> 한마디 → 한글(hwpx) 문서를 읽고, 고치고, 저장할 준비가 된 <b>교사용 업무 폴더</b>.",
+  "sub": "ray수학(김회창 선생님)이 공개한 교사용 업무 하네스를 씁니다. 하네스는 규칙(AGENTS.md)·업무별 절차(스킬)·실행 도구를 한 폴더에 묶은 작업 환경이에요.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/harness-folder.svg",
+   "caption": "폴더 전체가 한 묶음. '설치해줘'는 점검 → 설치 → 예제 시험 → 연결 → 보고까지 해요(INSTALL.md, 2026-11-25 확인)."
+  }
+ },
+ "intro": "이 배포본은 **Windows + Codex 앱** 기준이에요(INSTALL.md). Mac이거나 Claude Code를 쓴다면 [한글(hwpx)로 가정통신문·공문 만들기](#/c/hwpx)의 코난쌤 스킬을 쓰세요.",
+ "prep": [
+  {
+   "t": "Codex 앱 (Windows)",
+   "d": "설치와 로그인은 먼저. 이 PC에서는 'ChatGPT'로 보일 수 있어요.",
+   "tool": "codex-app"
+  },
+  {
+   "t": "교사용 업무 하네스",
+   "d": "1단계에서 ZIP으로 받아요",
+   "tool": "teacher-harness"
+  },
+  {
+   "t": "(필요하면) 한컴오피스",
+   "d": "옛 HWP 변환·한글 화면 확인에 필요할 수 있어요. 설치·라이선스는 사람이 해요."
+  }
+ ],
+ "steps": [
+  {
+   "title": "ZIP으로 받아 폴더째 풉니다",
+   "do": [
+    "[teacher-harness-release](https://github.com/ray-math/teacher-harness-release) → [[Code]] → [[Download ZIP]]",
+    "압축을 내 컴퓨터(예: 문서 폴더)에 풉니다. 폴더 안에 `AGENTS.md`, `Install.ps1`과 숨김 폴더 `.agent`, `.agents`가 함께 있어야 해요."
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/harness-zip.mp4",
+    "caption": "GitHub(2026-11-25 화면): [Code] → Download ZIP → README의 '설치해줘'. 실제로 내려받지는 않았어요."
+   },
+   "tip": {
+    "kind": "warn",
+    "text": "스킬 폴더만 떼어 옮기지 마세요. <b>폴더 전체가 한 묶음</b>이에요. 다운로드와 설치는 다른 일이라, 받기만 해서는 아직 쓸 수 없어요."
+   }
+  },
+  {
+   "title": "Codex에서 그 폴더를 프로젝트로 엽니다",
+   "do": [
+    "Codex 앱에서 프로젝트 추가 → 방금 푼 폴더를 고릅니다. 폴더 이름이 아니라 <b>AGENTS.md가 바로 보이는 폴더</b>여야 해요.",
+    "그 프로젝트 아래에서 새 채팅을 엽니다."
+   ],
+   "tip": {
+    "kind": "info",
+    "text": "Codex 화면이 처음이면 [0-1 AI 작업 공간 준비하기](#/c/start)를 먼저 보세요."
+   }
+  },
+  {
+   "title": "'설치해줘.' 한마디",
+   "why": "이 한마디로 지금 환경 점검 → 필요한 실행 도구 설치 → 작은 한글 예제로 읽기·수정·저장 시험 → 한글 문서 도구 연결(MCP) 등록 → 보고까지 이어져요. 실제 학교자료는 시험에 쓰지 않아요(INSTALL.md).",
+   "copy": [
+    {
+     "label": "설치 요청",
+     "text": "설치해줘."
+    },
+    {
+     "label": "결과 위치를 바꾸고 싶다면",
+     "text": "설치해줘. 결과는 {{결과 위치|E:\\Output}}을 써줘."
+    }
+   ],
+   "see": "기다리면 완료·실패·미검증을 나눈 설치 보고가 나와요. 기본 결과 위치는 <b>바탕화면의 Output 폴더</b>예요."
+  },
+  {
+   "title": "보고서에서 '미검증'과 '사람이 할 일'을 봅니다",
+   "do": [
+    "'완료'만 보지 말고 실패·미검증 줄을 찾습니다.",
+    "한컴오피스 설치·라이선스, 학교 네트워크나 관리자 권한은 사람이 처리해야 할 수 있어요.",
+    "실패한 줄이 있으면 그 문장을 그대로 붙여 '이 단계만 다시 해줘'라고 합니다."
+   ]
+  },
+  {
+   "title": "새 채팅에서 연결을 확인합니다",
+   "why": "한글 문서 도구(MCP)는 등록 뒤 <b>새 채팅</b>에서 보여요(INSTALL.md).",
+   "copy": [
+    {
+     "label": "연결 확인",
+     "text": "이 프로젝트의 한글 문서 도구(hwpx MCP)가 보이는지 확인하고, 할 수 있는 일을 세 줄로 알려줘. 아직 아무 파일도 고치지 마."
+    }
+   ],
+   "see": "hwpx 도구 이름과 읽기·수정·저장이 되는지가 나옵니다. 다음 카드에서 바로 첫 업무를 맡겨요."
+  }
+ ],
+ "better": [
+  {
+   "sym": "결과를 다른 곳에 모으고 싶어요",
+   "ask": "설치 설정의 결과 위치만 {{새 위치|D:\\업무\\Output}}으로 바꿔줘. 이미 만든 결과는 옮기지 마.",
+   "chg": "기존 경로·파일 이름은 그대로 두고 새 결과부터 바뀐 곳에 저장돼요."
+  }
+ ],
+ "trouble": [
+  {
+   "q": "Install.ps1을 실행할 수 없다고 나와요",
+   "a": "Windows 실행 정책 때문일 수 있어요. INSTALL.md의 직접 실행 명령(<code>powershell -NoProfile -ExecutionPolicy Bypass -File .\\Install.ps1 -CheckOnly</code>)을 AI에게 써 달라고 하세요. 학교 PC 정책으로 막히면 정보 담당 선생님께 문의하세요."
+  },
+  {
+   "q": "한글 도구 연결이 '충돌'로 나와요",
+   "a": "같은 이름(hwpx)의 다른 연결이 이미 있으면 덮어쓰지 않고 그 부분만 멈춰요. '기존 hwpx 연결을 보여주고 어느 쪽을 쓸지 내가 고르게 해줘'라고 하세요."
+  },
+  {
+   "q": "Mac이에요 / Claude Code를 써요",
+   "a": "이 배포본은 Windows·Codex 기준이에요. [한글(hwpx) 카드](#/c/hwpx)의 코난쌤 hwpx-skill을 쓰세요."
+  }
+ ],
+ "caution": [
+  "남에게 폴더를 줄 때는 개인 업무자료가 들어가는 <code>.agent/private/</code>를 꼭 빼세요(INSTALL.md).",
+  "설치 확인이 '모든 업무 사례가 검증됐다'는 뜻은 아니에요. 실제 한글 화면의 쪽 나눔은 결과를 열어 확인해요."
+ ],
+ "next": "[작년 문서에 올해 내용 채우기](#/c/w-fill)로 첫 업무를 맡겨 봅니다.",
+ "source": "[ray-math/teacher-harness-release](https://github.com/ray-math/teacher-harness-release) README·INSTALL.md(2026-11-25 확인) · ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」 12~21쪽",
+ "id": "w-install"
+}

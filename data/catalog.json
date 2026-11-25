@@ -30,6 +30,15 @@
    "goal": "수업 발표자료, 가정통신문, 상장 묶음, 학교 웹앱 디자인을 AI에게 맡기고 직접 검수할 수 있습니다."
   },
   {
+   "id": "work",
+   "title": "학교 업무 하네스로 반복 업무 끝내기",
+   "short": "업무",
+   "color": "work",
+   "note": "작년 양식 + 올해 메모 → 한글 초안. 반복 업무는 스킬로.",
+   "goal": "교사용 업무 하네스를 설치하고, 기존 양식에 올해 내용을 채운 한글 문서를 받고, 내 반복 업무를 스킬로 만들어 다른 자료로 다시 씁니다.",
+   "source": "내용 출처: ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」(김회창). 그림은 이 매뉴얼에 맞게 새로 그렸어요."
+  },
+  {
    "id": "video",
    "title": "AI 수업 영상 만들기",
    "short": "영상",
@@ -499,6 +508,106 @@
     "하네스",
     "harness",
     "자동화"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "w-install",
+   "course": "work",
+   "no": "1",
+   "title": "교사용 업무 하네스 설치하기",
+   "result": "ZIP 하나 받아 Codex에 '설치해줘.' 한마디 → 한글 문서를 읽고 고치고 저장할 준비가 된 업무 폴더.",
+   "time": "20분",
+   "level": 1,
+   "cost": "무료(Codex는 유료 요금제)",
+   "tool": "Codex 앱 (Windows)",
+   "uses": [
+    "teacher-harness",
+    "codex-app"
+   ],
+   "tags": [
+    "하네스",
+    "설치",
+    "한글",
+    "hwpx",
+    "업무",
+    "ray수학"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 1
+  },
+  {
+   "id": "w-fill",
+   "course": "work",
+   "no": "2",
+   "title": "작년 문서에 올해 내용 채우기",
+   "result": "작년 안내문·공문(.hwpx) + 올해 메모 → 서식은 그대로, 내용만 바뀐 한글 초안.",
+   "time": "25분",
+   "level": 1,
+   "cost": "무료(Codex는 유료 요금제)",
+   "tool": "Codex 앱 + 업무 하네스",
+   "uses": [
+    "teacher-harness",
+    "codex-app"
+   ],
+   "tags": [
+    "공문",
+    "안내문",
+    "한글",
+    "양식",
+    "준비물표"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "w-skill",
+   "course": "work",
+   "no": "3",
+   "title": "내 반복 업무를 스킬로 만들고 다시 쓰기",
+   "result": "다음 주에도 할 일 하나 → SKILL.md 한 장. 다른 자료로 다시 돌려 빠진 확인 규칙까지 채워요.",
+   "time": "30분",
+   "level": 2,
+   "cost": "무료(앱은 유료 요금제)",
+   "tool": "Codex · Claude Code",
+   "uses": [
+    "skill-creator",
+    "codex-app",
+    "claude-code"
+   ],
+   "tags": [
+    "스킬",
+    "skill.md",
+    "반복 업무",
+    "재사용"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "w-model",
+   "course": "work",
+   "no": "4",
+   "title": "일에 맞게 모델·생각 깊이 고르기",
+   "result": "같은 일을 두 설정으로 돌려 비교하고, 내 업무별 기본 설정 한 줄을 남겨요.",
+   "time": "15분",
+   "level": 1,
+   "cost": "무료(앱은 유료 요금제)",
+   "tool": "Codex · Claude Code",
+   "uses": [
+    "codex-app",
+    "claude-code"
+   ],
+   "tags": [
+    "모델",
+    "effort",
+    "사용량",
+    "비교"
    ],
    "status": "ready",
    "checked": "2026-11-25",
