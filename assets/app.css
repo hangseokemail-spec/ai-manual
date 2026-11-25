@@ -52,10 +52,10 @@ button { font: inherit; color: inherit; }
 /* 머리 */
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top-in { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 17px; }
+.brand { display: flex; white-space: nowrap; flex-shrink: 0; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 17px; }
 .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
 .top-nav { margin-left: auto; display: flex; gap: 6px; }
-.navbtn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+.navbtn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; }
 .navbtn:hover { border-color: var(--accent); color: var(--accent); }
 .navbtn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
@@ -289,3 +289,13 @@ details.faq div { padding: 0 0 14px; color: var(--muted); }
   .step, .card, .result { box-shadow: none; }
 }
 .result .rmedia .media { margin: 0; border: none; border-radius: 0; }
+
+/* 아주 좁은 휴대폰: 머리 메뉴가 줄바꿈되지 않게 */
+@media (max-width: 420px) {
+  .top-in { padding: 8px 12px; gap: 8px; }
+  .brand { font-size: 15px; gap: 7px; }
+  .brand-mark { width: 26px; height: 26px; font-size: 13px; }
+  .top-nav { gap: 4px; }
+  .navbtn { padding: 6px 10px; font-size: 13px; }
+}
+@media (max-width: 340px) { .brand { font-size: 0; gap: 0; } }
