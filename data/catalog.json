@@ -401,54 +401,108 @@
    "videos": 0
   },
   {
-   "id": "soon-slides",
+   "id": "md-slides",
    "course": "skills",
-   "no": "",
-   "status": "soon",
-   "title": "글만 쓰면 슬라이드: Slidev·Marp",
-   "result": "마크다운으로 쓴 수업 노트를 웹 슬라이드로.",
+   "no": "10",
+   "title": "글만 쓰면 슬라이드: Marp·Slidev",
+   "result": "수업 노트 한 장 → 브라우저에서 넘기는 슬라이드(HTML)와 나눠 줄 PDF. 고칠 땐 글만 고쳐요.",
+   "time": "25분",
+   "level": 2,
+   "cost": "무료",
+   "tool": "Claude Code · Codex (Marp·Slidev)",
    "uses": [
+    "marp",
     "slidev",
-    "marp"
+    "claude-code"
    ],
-   "checked": "2026-11-25"
+   "tags": [
+    "슬라이드",
+    "마크다운",
+    "marp",
+    "slidev",
+    "pdf",
+    "수식"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
   },
   {
-   "id": "soon-docs",
+   "id": "doc-pack",
    "course": "skills",
-   "no": "",
-   "status": "soon",
-   "title": "자료 묶음을 AI에게 먹이기: MarkItDown·Docling",
-   "result": "PDF·PPT·엑셀 수십 개를 AI가 읽기 좋은 글로 바꿔 한 번에 정리.",
+   "no": "11",
+   "title": "자료 묶음을 AI가 읽는 글로: MarkItDown·Docling",
+   "result": "PDF·PPT·워드·엑셀 수십 개 → 파일마다 .md 글과 출처가 붙은 정리표.",
+   "time": "25분",
+   "level": 2,
+   "cost": "무료",
+   "tool": "Claude Code · Codex",
    "uses": [
     "markitdown",
-    "docling"
+    "docling",
+    "claude-code"
    ],
-   "checked": "2026-11-25"
+   "tags": [
+    "자료",
+    "pdf",
+    "변환",
+    "markitdown",
+    "docling",
+    "정리"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
   },
   {
-   "id": "soon-diagram",
+   "id": "diagram",
    "course": "skills",
-   "no": "",
-   "status": "soon",
+   "no": "12",
    "title": "수업 도식 그리기: Excalidraw",
-   "result": "손그림 느낌의 도식을 AI에게 그리게 하고 직접 고치기.",
+   "result": "개념 설명 몇 줄 → 손그림 느낌의 도식. 마우스로 고쳐 PNG·SVG로 저장해요.",
+   "time": "15분",
+   "level": 1,
+   "cost": "무료",
+   "tool": "어느 AI든 + excalidraw.com",
    "uses": [
-    "excalidraw"
+    "excalidraw",
+    "excalidraw-mcp"
    ],
-   "checked": "2026-11-25"
+   "tags": [
+    "도식",
+    "그림",
+    "excalidraw",
+    "mermaid",
+    "개념도"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 1
   },
   {
-   "id": "soon-harness",
+   "id": "agent-team",
    "course": "skills",
-   "no": "",
-   "status": "soon",
+   "no": "13",
    "title": "에이전트 팀 꾸리기: harness",
-   "result": "큰 일을 여러 AI 역할로 나눠 맡기는 '팀'을 자동으로 설계.",
+   "result": "반복되는 큰 일 한 줄 → 조사·작성·검수로 역할이 나뉜 AI 팀 파일. 써 보고 회고로 고쳐요.",
+   "time": "30분",
+   "level": 3,
+   "cost": "무료(사용량 많음)",
+   "tool": "Claude Code (harness 플러그인)",
    "uses": [
-    "harness"
+    "harness",
+    "claude-code"
    ],
-   "checked": "2026-11-25"
+   "tags": [
+    "에이전트",
+    "팀",
+    "하네스",
+    "harness",
+    "자동화"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
   },
   {
    "id": "v-first",

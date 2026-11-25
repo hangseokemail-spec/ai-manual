@@ -218,8 +218,8 @@
   "url": "https://github.com/marp-team/marp",
   "stars": "12.7k",
   "cost": "무료",
-  "desc": "마크다운 → 슬라이드(PDF·PPTX). VS Code 확장으로 쉽게 씁니다.",
-  "make": "글 중심 강의 슬라이드"
+  "desc": "마크다운 → 슬라이드(HTML·PDF). VS Code 확장으로 미리보며 씁니다. PPTX로도 나오지만 장마다 그림이라 글자는 못 고쳐요(2026-11-25 확인).",
+  "make": "글·수식 중심 수업 슬라이드, 나눠 줄 PDF"
  },
  {
   "id": "presenton",
@@ -286,6 +286,23 @@
    {
     "label": "GitHub",
     "url": "https://github.com/excalidraw/excalidraw"
+   }
+  ]
+ },
+ {
+  "id": "excalidraw-mcp",
+  "name": "Excalidraw 공식 커넥터",
+  "kind": "커넥터",
+  "area": "design",
+  "repo": "excalidraw/excalidraw-mcp",
+  "url": "https://claude.com/connectors/excalidraw-app-demo",
+  "cost": "무료",
+  "desc": "Excalidraw가 직접 만든 MCP 앱. Claude 대화창 안에서 손그림 도식을 그리고 Excalidraw로 옮겨 이어서 고칩니다.",
+  "make": "대화하며 그리는 수업 도식",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/excalidraw/excalidraw-mcp"
    }
   ]
  },

@@ -1,0 +1,138 @@
+{
+ "result": {
+  "big": "수업 노트 한 장 → <b>브라우저에서 바로 넘기는 슬라이드(HTML)</b>와 <b>나눠 줄 PDF</b>. 고칠 땐 글만 고치고 다시 바꿉니다.",
+  "sub": "Marp로 시작하고, 클릭할 때마다 한 줄씩 나타나는 웹 발표가 필요하면 Slidev로 넘어가요. 수식도 글로 쓰면 그대로 나와요.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/md-slides.svg",
+   "caption": "노트 → slides.md 한 파일 → Marp(HTML·PDF) 또는 Slidev(웹 발표). PowerPoint에서 고쳐야 하면 pptx 카드로."
+  }
+ },
+ "intro": "**언제 쓰나요?** 글·수식 중심의 슬라이드를 빨리 만들고, 해마다 조금씩 고쳐 쓸 때예요. PowerPoint에서 글자를 직접 고쳐야 하는 자료라면 [1 · 수업 발표자료(PPT)](#/c/pptx)가 맞아요. Marp가 만드는 PPTX는 장마다 <b>그림</b>으로 들어가 글자를 고칠 수 없거든요(2026-11-25 직접 확인).",
+ "prep": [
+  {
+   "t": "Claude Code 또는 Codex",
+   "d": "폴더 안에서 명령을 실행할 수 있는 AI 앱",
+   "tool": "claude-code"
+  },
+  {
+   "t": "Node.js",
+   "d": "Marp는 18 이상, Slidev는 22.12 이상. 없으면 AI가 확인하고 설치해요."
+  },
+  {
+   "t": "Chrome 또는 Edge",
+   "d": "PDF·그림으로 내보낼 때 필요해요. HTML만 만들 땐 없어도 돼요."
+  },
+  {
+   "t": "수업 노트",
+   "d": "메모·교과서 요약 아무거나. 없으면 연습용 [광합성 노트(slides.md)](media/sample/photosynthesis-slides.md)를 받아 쓰세요."
+  }
+ ],
+ "steps": [
+  {
+   "title": "노트를 slides.md로 바꾸게 합니다",
+   "why": "Marp 슬라이드는 '---'로 장을 나눈 글 파일 하나가 전부예요. AI가 이 형식을 잘 알아서 노트만 주면 됩니다.",
+   "copy": [
+    {
+     "label": "slides.md 만들기",
+     "text": "이 폴더에 Marp 슬라이드를 만들 거야. 아래 수업 노트로 slides.md를 써줘.\n- 맨 위 머리말: marp: true, theme: default, paginate: true, footer: '{{꼬리말|중2 과학 · 광합성}}'\n- 장은 --- 로 나누고 {{분량|8장}} 안팎, 한 장에 글은 3줄 이내\n- 수식은 $...$ 로 쓰고, 말로 할 내용은 <!-- --> 발표자 노트로\n아직 변환하지는 마.\n---\n{{수업 노트|여기에 노트를 붙여넣거나, 첨부한 파일 이름을 적기}}"
+    }
+   ],
+   "see": "폴더에 <code>slides.md</code>가 생기고, 맨 위에 <code>marp: true</code> 머리말, 장 사이에 <code>---</code>가 보입니다."
+  },
+  {
+   "title": "HTML과 PDF로 내보냅니다",
+   "copy": [
+    {
+     "label": "내보내기",
+     "text": "Marp CLI로 slides.md를 HTML과 PDF로 내보내줘.\nnpx @marp-team/marp-cli@latest slides.md -o slides.html\nnpx @marp-team/marp-cli@latest slides.md --pdf\nNode.js가 없거나 18보다 낮으면 공식 경로로 설치해줘. PDF가 안 만들어지면 Chrome이나 Edge 위치를 찾아 --browser-path로 지정해서 다시 해줘."
+    }
+   ],
+   "media": {
+    "type": "img",
+    "src": "media/fig/marp-result.png",
+    "caption": "연습용 광합성 노트를 Marp로 바꾼 결과(2026-11-25, Marp CLI 4.5.1). 수식·꼬리말·쪽 번호가 들어갔어요."
+   },
+   "see": "<code>slides.html</code>을 브라우저로 열면 방향키로 넘어가고, <code>slides.pdf</code>가 함께 생깁니다."
+  },
+  {
+   "title": "장마다 그림으로 보고 넘치는 곳을 고칩니다",
+   "why": "글 파일만 봐서는 글자가 넘치는지 알 수 없어요. 장마다 그림으로 뽑아 AI가 직접 보게 합니다.",
+   "copy": [
+    {
+     "label": "검수 요청",
+     "text": "npx @marp-team/marp-cli@latest slides.md --images png 로 장마다 그림을 만들고 직접 열어 봐줘.\n글자가 넘치거나 너무 작은 장, 수식이 깨진 장을 표로 알려주고, slides.md를 고친 뒤 HTML·PDF를 다시 만들어줘."
+    }
+   ],
+   "see": "'4장: 글 5줄 → 3줄로 줄임' 같은 점검표와 새로 만든 HTML·PDF."
+  },
+  {
+   "title": "다음부터는 글만 고칩니다",
+   "do": [
+    "`slides.md`를 메모장이나 VS Code로 열어 문장을 고치고, AI에게 '다시 내보내줘' 한마디.",
+    "VS Code를 쓴다면 확장 [[Marp for VS Code]]를 설치하세요. 미리보기를 보며 고치고, 명령 팔레트(F1)의 [[Export slide deck...]]로 HTML·PDF를 바로 저장해요."
+   ],
+   "tip": {
+    "kind": "info",
+    "text": "글 파일이라 해마다 복사해 고쳐 쓰기 좋고, [GitHub](#/c/gh-version)에 올리면 무엇을 바꿨는지 기록도 남아요."
+   }
+  },
+  {
+   "title": "(선택) Slidev로 웹 발표 만들기",
+   "why": "목록이 클릭할 때마다 한 줄씩 나타나고, 발표자 화면(노트·다음 장·타이머)이 따로 있는 웹 발표가 필요하면 Slidev가 편해요. Node.js 22.12 이상이 필요해요.",
+   "copy": [
+    {
+     "label": "Slidev로 옮기기",
+     "text": "같은 내용을 Slidev로도 만들어줘.\n- 이 폴더 안 slidev 폴더에 Slidev 프로젝트를 만들고(공식 문서: https://sli.dev/guide/) slides.md를 Slidev 형식으로 옮겨줘\n- 목록은 <v-clicks>로 한 줄씩 나타나게\n- 미리보기를 켜고 발표 화면과 발표자 화면 주소를 알려줘"
+    }
+   ],
+   "see": "<code>http://localhost:3030/</code>에 발표 화면, <code>http://localhost:3030/presenter/</code>에 발표자 화면이 열립니다.",
+   "tip": {
+    "kind": "info",
+    "text": "학생에게 주소로 나눠 주려면 <code>slidev build --base /저장소이름/</code>으로 만든 <code>dist</code> 폴더를 [GitHub Pages](#/c/gh-pages)에 올려요. Slidev 공식 문서의 GitHub Actions 예시를 그대로 쓰라고 하면 됩니다."
+   }
+  }
+ ],
+ "better": [
+  {
+   "sym": "밋밋해 보여요",
+   "ask": "theme을 gaia로 바꾸고, 표지 장에만 <!-- _class: lead -->를 넣어 가운데 정렬해줘. 다시 내보내서 그림으로 보여줘.",
+   "chg": "Marp 기본 테마 세 가지(default·gaia·uncover) 중 하나로 분위기를 바꿔요. 밑줄(_)을 붙인 지시어는 그 장에만 적용돼요."
+  },
+  {
+   "sym": "우리 학교 색을 넣고 싶어요",
+   "ask": "slides.md 머리말에 style을 넣어서 제목 색을 {{학교 색|#1d4e89}}로, 글꼴을 맑은 고딕으로 바꿔줘.",
+   "chg": "테마 파일을 따로 만들지 않고 이 슬라이드에만 색을 입혀요."
+  },
+  {
+   "sym": "그래도 고칠 수 있는 PowerPoint 파일이 필요해요",
+   "ask": "slides.md 내용 그대로 pptx 스킬로 편집 가능한 PowerPoint 파일을 만들어줘.",
+   "chg": "원고는 Marp 글로 관리하고, 제출용만 pptx 스킬로 만들어요. Marp의 <code>--pptx-editable</code>은 실험 기능이라 LibreOffice가 따로 필요하고 모양이 덜 맞아요."
+  }
+ ],
+ "trouble": [
+  {
+   "q": "PDF나 그림이 안 만들어져요",
+   "a": "Marp는 PDF·PPTX·그림을 만들 때 Chrome·Edge·Firefox 중 하나가 필요해요(HTML은 필요 없음). 'Chrome 위치를 찾아서 --browser-path로 지정해 다시 해줘'라고 하세요."
+  },
+  {
+   "q": "넣은 사진이 PDF에서 안 보여요",
+   "a": "보안 때문에 PDF로 바꿀 때 내 컴퓨터 파일 읽기가 막혀 있어요. 내가 만든 slides.md라면 '--allow-local-files를 붙여 다시 내보내줘'라고 하세요. 남이 준 파일에는 쓰지 마세요."
+  },
+  {
+   "q": "명령이 오래 멈춰 있어요",
+   "a": "처음 npx는 패키지를 내려받느라 1~2분 걸려요. 5분 넘게 멈추면 '이 폴더에 npm install @marp-team/marp-cli로 설치하고 그걸로 다시 해줘'라고 하세요(2026-11-25 시험에서 이 방법으로 풀림)."
+  },
+  {
+   "q": "Slidev 설치가 실패해요",
+   "a": "Node.js가 22.12보다 낮을 가능성이 커요. 'Node.js 버전을 확인하고 LTS 최신으로 올린 뒤 다시 해줘'라고 하세요. PDF로 내보낼 땐 playwright-chromium도 필요해요."
+  }
+ ],
+ "caution": [
+  "Marp의 PPTX(--pptx)는 장마다 그림으로 들어가 PowerPoint에서 글자를 고칠 수 없어요. 발표자 노트는 들어갑니다(2026-11-25 확인).",
+  "Pages에 올린 슬라이드는 주소를 아는 누구나 봅니다. 학생 이름·사진은 넣지 마세요."
+ ],
+ "next": "[자료 묶음을 AI가 읽는 글로](#/c/doc-pack)에서 지난해 PPT·PDF를 글로 바꿔 이 카드의 노트로 쓰세요.",
+ "source": "[Marp CLI](https://github.com/marp-team/marp-cli) · [Marp for VS Code](https://github.com/marp-team/marp-vscode) · [Marpit 지시어](https://marpit.marp.app/directives) · [Marp 기본 테마](https://github.com/marp-team/marp-core/tree/main/themes) · [Slidev 시작하기](https://sli.dev/guide/) · [내보내기](https://sli.dev/guide/exporting) · [배포](https://sli.dev/guide/hosting) — 2026-11-25 연습 노트로 Marp CLI 4.5.1·Slidev 53.1.0을 직접 실행해 확인",
+ "id": "md-slides"
+}

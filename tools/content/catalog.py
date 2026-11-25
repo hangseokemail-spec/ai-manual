@@ -39,10 +39,10 @@ CARDS = [
     {"id": "grill", "course": "skills", "no": "7", "title": "grill-me로 계획부터 단단하게", "result": "막연한 아이디어 → AI의 질문 10~20개에 답하며 '무엇을, 누구에게, 어떤 모양으로'가 정해진 계획서.", "time": "15분", "level": 1, "cost": "무료", "tool": "Claude Code · Codex (매트포콕 스킬)", "uses": ["grill-me", "mattpocock-skills"], "tags": ["계획", "인터뷰", "매트포콕"]},
     {"id": "matt-more", "course": "skills", "no": "8", "title": "매트포콕 스킬 더 쓰기: teach·handoff·to-questionnaire", "result": "새 개념을 여러 번에 나눠 배우고, 긴 작업을 다음 대화로 넘기고, 남에게 물을 것을 설문지로 만듭니다.", "time": "20분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex (매트포콕 스킬)", "uses": ["mattpocock-skills"], "tags": ["매트포콕", "teach", "handoff", "설문"]},
     {"id": "seteuk", "course": "skills", "no": "9", "title": "세특 다듬고 근거·Byte 점검하기", "result": "내 세특 초안을 사실은 그대로 두고 다듬고, 새 대화에서 근거를 대조하고, 학급 전체 Byte·금지 표현을 한 번에 점검합니다.", "time": "30분", "level": 2, "cost": "무료", "tool": "Claude 앱 (코드 실행 켜기)", "uses": ["k-skill", "neis-counter"], "tags": ["세특", "생기부", "byte", "neis", "학생부"]},
-    {"id": "soon-slides", "course": "skills", "no": "", "status": "soon", "title": "글만 쓰면 슬라이드: Slidev·Marp", "result": "마크다운으로 쓴 수업 노트를 웹 슬라이드로.", "uses": ["slidev", "marp"]},
-    {"id": "soon-docs", "course": "skills", "no": "", "status": "soon", "title": "자료 묶음을 AI에게 먹이기: MarkItDown·Docling", "result": "PDF·PPT·엑셀 수십 개를 AI가 읽기 좋은 글로 바꿔 한 번에 정리.", "uses": ["markitdown", "docling"]},
-    {"id": "soon-diagram", "course": "skills", "no": "", "status": "soon", "title": "수업 도식 그리기: Excalidraw", "result": "손그림 느낌의 도식을 AI에게 그리게 하고 직접 고치기.", "uses": ["excalidraw"]},
-    {"id": "soon-harness", "course": "skills", "no": "", "status": "soon", "title": "에이전트 팀 꾸리기: harness", "result": "큰 일을 여러 AI 역할로 나눠 맡기는 '팀'을 자동으로 설계.", "uses": ["harness"]},
+    {"id": "md-slides", "course": "skills", "no": "10", "title": "글만 쓰면 슬라이드: Marp·Slidev", "result": "수업 노트 한 장 → 브라우저에서 넘기는 슬라이드(HTML)와 나눠 줄 PDF. 고칠 땐 글만 고쳐요.", "time": "25분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex (Marp·Slidev)", "uses": ["marp", "slidev", "claude-code"], "tags": ["슬라이드", "마크다운", "marp", "slidev", "pdf", "수식"]},
+    {"id": "doc-pack", "course": "skills", "no": "11", "title": "자료 묶음을 AI가 읽는 글로: MarkItDown·Docling", "result": "PDF·PPT·워드·엑셀 수십 개 → 파일마다 .md 글과 출처가 붙은 정리표.", "time": "25분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex", "uses": ["markitdown", "docling", "claude-code"], "tags": ["자료", "pdf", "변환", "markitdown", "docling", "정리"]},
+    {"id": "diagram", "course": "skills", "no": "12", "title": "수업 도식 그리기: Excalidraw", "result": "개념 설명 몇 줄 → 손그림 느낌의 도식. 마우스로 고쳐 PNG·SVG로 저장해요.", "time": "15분", "level": 1, "cost": "무료", "tool": "어느 AI든 + excalidraw.com", "uses": ["excalidraw", "excalidraw-mcp"], "tags": ["도식", "그림", "excalidraw", "mermaid", "개념도"]},
+    {"id": "agent-team", "course": "skills", "no": "13", "title": "에이전트 팀 꾸리기: harness", "result": "반복되는 큰 일 한 줄 → 조사·작성·검수로 역할이 나뉜 AI 팀 파일. 써 보고 회고로 고쳐요.", "time": "30분", "level": 3, "cost": "무료(사용량 많음)", "tool": "Claude Code (harness 플러그인)", "uses": ["harness", "claude-code"], "tags": ["에이전트", "팀", "하네스", "harness", "자동화"]},
 
     # 영상 (ray수학)
     {"id": "v-first", "course": "video", "no": "1", "title": "얼굴 없이 첫 수업 영상 만들기", "result": "설치 요청 한 번 + 인터뷰 몇 개 → 한국어 음성·자막이 있는 10초 가로·세로 영상.", "time": "40분", "level": 1, "cost": "무료", "tool": "Codex · Claude Code", "uses": ["remotion", "remotion-skills", "voicestudio", "grill-me"], "tags": ["영상", "remotion", "voicestudio"]},
@@ -141,7 +141,7 @@ TOOLS = [
     {"id": "slidev", "name": "Slidev", "kind": "프로그램", "area": "office", "repo": "slidevjs/slidev", "url": "https://github.com/slidevjs/slidev", "stars": "48.4k", "cost": "무료",
      "desc": "마크다운으로 쓰면 웹 슬라이드가 되는 발표 도구. 코드·수식 넣기 좋아요.", "make": "웹으로 공유하는 수업 슬라이드"},
     {"id": "marp", "name": "Marp", "kind": "프로그램", "area": "office", "repo": "marp-team/marp", "url": "https://github.com/marp-team/marp", "stars": "12.7k", "cost": "무료",
-     "desc": "마크다운 → 슬라이드(PDF·PPTX). VS Code 확장으로 쉽게 씁니다.", "make": "글 중심 강의 슬라이드"},
+     "desc": "마크다운 → 슬라이드(HTML·PDF). VS Code 확장으로 미리보며 씁니다. PPTX로도 나오지만 장마다 그림이라 글자는 못 고쳐요(2026-11-25 확인).", "make": "글·수식 중심 수업 슬라이드, 나눠 줄 PDF"},
     {"id": "presenton", "name": "Presenton", "kind": "프로그램", "area": "office", "repo": "presenton/presenton", "url": "https://github.com/presenton/presenton", "stars": "11.2k", "cost": "무료(직접 설치)",
      "desc": "Gamma 같은 AI 발표자료 생성기의 오픈소스판.", "make": "주제만 주고 발표자료 초안"},
 
@@ -157,6 +157,9 @@ TOOLS = [
     {"id": "excalidraw", "name": "Excalidraw", "kind": "서비스", "area": "design", "repo": "excalidraw/excalidraw", "url": "https://excalidraw.com/", "stars": "134.5k", "cost": "무료",
      "desc": "손그림 느낌의 도식을 그리는 화이트보드. 웹에서 바로 씁니다.", "make": "수업 도식, 개념도",
      "links": [{"label": "GitHub", "url": "https://github.com/excalidraw/excalidraw"}]},
+    {"id": "excalidraw-mcp", "name": "Excalidraw 공식 커넥터", "kind": "커넥터", "area": "design", "repo": "excalidraw/excalidraw-mcp", "url": "https://claude.com/connectors/excalidraw-app-demo", "cost": "무료",
+     "desc": "Excalidraw가 직접 만든 MCP 앱. Claude 대화창 안에서 손그림 도식을 그리고 Excalidraw로 옮겨 이어서 고칩니다.", "make": "대화하며 그리는 수업 도식",
+     "links": [{"label": "GitHub", "url": "https://github.com/excalidraw/excalidraw-mcp"}]},
 
     # 일하는 방식
     {"id": "mattpocock-skills", "name": "매트포콕 스킬 모음", "kind": "스킬 모음", "area": "work", "repo": "mattpocock/skills", "url": "https://github.com/mattpocock/skills", "stars": "329k", "cost": "무료",

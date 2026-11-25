@@ -351,6 +351,56 @@ def main():
             f.text(x + 88, 92, b, 12.5, MUTED)
         f.text(x + 88, 160, c, 13, INK, weight=600)
     f.save("seteuk")
+
+    # 글만 쓰면 슬라이드
+    f = F(800, 270)
+    f.box(20, 85, 150, 100, "수업 노트", "메모·교과서 요약\n수식도 그대로", "gray")
+    f.arrow(174, 135, 214, 135)
+    f.box(218, 85, 160, 100, "slides.md", "--- 로 장 나누기\n글만 고치면 끝", "blue")
+    f.arrow(382, 120, 432, 70)
+    f.arrow(382, 150, 432, 200)
+    f.box(436, 20, 190, 100, "Marp", "HTML · PDF로 나눠 주기\n가볍고 빠름", "teal")
+    f.box(436, 150, 190, 100, "Slidev", "웹에서 클릭하며 발표\n발표자 화면 · Pages", "purple")
+    f.box(650, 85, 130, 100, "pptx 카드", "PowerPoint에서\n고쳐야 하면", "orange", filled=False, tsize=15)
+    f.arrow(630, 70, 680, 100, dash=True)
+    f.save("md-slides")
+
+    # 자료 묶음
+    f = F(800, 280)
+    files = [("PDF", "red"), ("PPT", "orange"), ("워드", "blue"), ("엑셀", "green")]
+    for i, (a, col) in enumerate(files):
+        f.rect(24, 30 + i * 56, 110, 44, C[col][1], C[col][0], 10)
+        f.text(79, 52 + i * 56, a, 15, C[col][0], weight=800)
+    f.text(79, 262, "자료 폴더", 13, MUTED, weight=600)
+    f.arrow(140, 110, 196, 80)
+    f.arrow(140, 170, 196, 200)
+    f.box(200, 30, 200, 96, "MarkItDown", "워드·PPT(노트까지)·엑셀\n빠르고 가벼움", "blue")
+    f.box(200, 154, 200, 96, "Docling", "표가 많은 PDF·스캔본\n표를 표 그대로", "purple")
+    f.arrow(404, 78, 456, 130)
+    f.arrow(404, 202, 456, 150)
+    f.box(460, 90, 150, 100, "📁 변환/", "파일마다 .md\n글이라 검색·확인 쉬움", "teal")
+    f.arrow(614, 140, 650, 140)
+    f.box(654, 90, 126, 100, "AI 정리", "목록표 · 요약\n겹치는 내용", "green")
+    f.save("doc-pack")
+
+    flow("diagram", [("말로 설명", "개념과 관계"), ("Mermaid 코드", "AI가 글로 쓴 도식"), ("Excalidraw", "붙여넣고 삽입"), ("손보기", "색·위치·글자"), ("내보내기", "PNG · SVG")],
+         colors=["gray", "blue", "purple", "orange", "green"])
+
+    # 에이전트 팀
+    f = F(800, 300)
+    f.box(20, 110, 150, 80, "하네스 구성해줘", "내 일을 한 줄로", "gray", tsize=15)
+    f.arrow(174, 150, 214, 150)
+    f.rect(218, 20, 330, 260, "#fff", LINE, 16)
+    f.text(383, 44, "AI가 설계한 팀 (예: 과학 소식지)", 13.5, MUTED, weight=700)
+    f.box(318, 62, 130, 56, "편집장", "나누고 모으기", "purple", tsize=15)
+    for i, (a, b, col) in enumerate([("조사", "자료 찾기", "blue"), ("작성", "글 쓰기", "teal"), ("검수", "사실 확인", "red")]):
+        x = 232 + i * 106
+        f.box(x, 170, 94, 90, a, b, col, tsize=15)
+        f.arrow(383, 120, x + 47, 166)
+    f.arrow(552, 150, 592, 150)
+    f.box(596, 30, 184, 110, "📁 .claude/", "agents/ 역할 설명서\nskills/ 일하는 순서", "teal")
+    f.box(596, 168, 184, 110, "하네스 회고해줘", "써 본 뒤 고친 점을\n다음 설계에 반영", "orange", tsize=15)
+    f.save("agent-team")
     print("그림", len(os.listdir(OUT)), "개")
 
 
