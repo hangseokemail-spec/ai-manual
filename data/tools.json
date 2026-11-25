@@ -131,6 +131,49 @@
   "install": "이 저장소에서 hwp, korean-spell-check, korean-character-count 스킬만 골라 설치해줘.\nhttps://github.com/NomaDamas/k-skill\n설치 뒤 각 스킬이 무엇을 하는지 한 줄씩 알려줘."
  },
  {
+  "id": "neis-counter",
+  "name": "neis-counter",
+  "kind": "웹 계산기",
+  "area": "hangul",
+  "repo": "hjh010501/neis-counter",
+  "url": "https://github.com/hjh010501/neis-counter",
+  "cost": "무료",
+  "desc": "설치 없이 브라우저에서 NEIS 방식 글자 수·Byte를 세는 계산기. 줄바꿈을 2Byte로 세므로 기재요령(엔터 1Byte)보다 줄바꿈마다 1Byte 많게 나와요. 마지막 기준은 NEIS 화면."
+ },
+ {
+  "id": "kordoc",
+  "name": "kordoc",
+  "kind": "프로그램",
+  "area": "hangul",
+  "repo": "chrisryugj/kordoc",
+  "url": "https://github.com/chrisryugj/kordoc",
+  "cost": "무료",
+  "desc": "한글(HWP·HWPX) 공문을 AI가 읽기 좋은 마크다운·JSON으로 바꾸는 도구. 공무원이 만들어 공유했고, k-skill의 hwp 스킬과 코난쌤 hwpx-skill도 이 설계를 참고해요.",
+  "make": "공문에서 기한·대상·양식 뽑기"
+ },
+ {
+  "id": "doc-coauthoring",
+  "name": "doc-coauthoring",
+  "kind": "스킬",
+  "area": "office",
+  "repo": "anthropics/skills · skills/doc-coauthoring",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+  "cost": "무료",
+  "desc": "문서를 바로 쓰지 않고 질문 먼저 → 절별로 함께 쓰기 → 읽기 시험 순서로 공동 작성하는 공식 스킬.",
+  "make": "안전 안내문, 계획서를 함께 쓰기"
+ },
+ {
+  "id": "discernment-nudge",
+  "name": "discernment-nudge",
+  "kind": "스킬",
+  "area": "work",
+  "repo": "anthropics/skills · skills/discernment-nudge",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+  "cost": "무료",
+  "desc": "AI 답 끝에 '다시 확인해 볼 곳'을 붙여 그대로 믿지 않게 돕는 공식 스킬.",
+  "make": "검증 습관 들이기"
+ },
+ {
   "id": "markitdown",
   "name": "MarkItDown",
   "kind": "프로그램",

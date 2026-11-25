@@ -326,6 +326,31 @@ def main():
         f.text(x + 120, 122, b, 14.5, INK, weight=700)
         f.text(x + 120, 152, c, 13, MUTED)
     f.save("ai-github")
+
+    # 검증 깊이
+    f = F(800, 250)
+    lv = [("혼자 보는 초안", "피해 큰 문장만\n원문 확인", "gray"), ("수업 자료", "숫자·사실 전부\n+ 교과서 대조", "blue"), ("평가·기록", "전부 확인\n+ 새 대화 검토", "orange"), ("공개·발행", "위 전부\n+ 인용·날짜 하나하나", "red")]
+    for i, (a, b, col) in enumerate(lv):
+        x = 20 + i * 192
+        h = 110 + i * 25
+        f.box(x, 220 - h, 176, h, a, b, col)
+    f.arrow(40, 236, 760, 236)
+    f.text(400, 24, "결과가 멀리 갈수록 깊게 확인합니다", 14, MUTED, weight=600)
+    f.save("verify")
+
+    flow("handover", [("엉킨 대화", "같은 지적 두 번"), ("정리문", "확정·버린 것·남은 일"), ("새 대화", "3줄 요청 + 재료"), ("프로젝트 지침", "반복 설명은 고정")], colors=["red", "orange", "blue", "green"])
+
+    # 세특 경계
+    f = F(800, 260)
+    cols = [("맡김", "AI가 하고 내가 훑음", "맞춤법·어미 통일\nByte 세기·금지 표현 찾기", "green"), ("함께", "AI 후보, 내가 고름", "사실 후보 뽑기\n근거 대조 판정", "blue"), ("내가", "AI 안 씀", "관찰·사실 목록\n첫 초안·NEIS 입력", "orange"), ("하지 않음", "", "실명 넣기·키워드로 생성\n자기평가 대신 쓰기", "red")]
+    for i, (a, b, c, col) in enumerate(cols):
+        x = 20 + i * 192
+        f.rect(x, 30, 176, 200, C[col][1], C[col][0], 14)
+        f.text(x + 88, 64, a, 18, C[col][0], weight=800)
+        if b:
+            f.text(x + 88, 92, b, 12.5, MUTED)
+        f.text(x + 88, 160, c, 13, INK, weight=600)
+    f.save("seteuk")
     print("그림", len(os.listdir(OUT)), "개")
 
 

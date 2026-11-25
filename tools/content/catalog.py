@@ -3,8 +3,8 @@ CHECKED = "2026-11-25"
 
 COURSES = [
     {"id": "basic", "title": "처음이라면 여기부터", "short": "기본", "color": "basic",
-     "note": "모든 카드의 바탕. 30분이면 끝나요.",
-     "goal": "AI 앱에 폴더를 주고, 스킬을 설치하고, 고쳐 달라고 말하는 법을 익힙니다."},
+     "note": "모든 카드의 바탕. 한 장에 10~20분.",
+     "goal": "AI 앱에 폴더를 주고, 스킬을 설치하고, 고쳐 달라고 말하고, 결과를 확인하는 법을 익힙니다."},
     {"id": "skills", "title": "실무 스킬로 일 끝내기", "short": "스킬", "color": "github",
      "note": "PPT·워드·엑셀·한글 문서·디자인을 스킬로 만들어요.",
      "goal": "수업 발표자료, 가정통신문, 상장 묶음, 학교 웹앱 디자인을 AI에게 맡기고 직접 검수할 수 있습니다."},
@@ -27,6 +27,8 @@ CARDS = [
     {"id": "ask-fix", "course": "basic", "no": "0-3", "title": "요청문 쓰고 고치는 법", "result": "한 번에 안 되던 결과를 '보고 → 말하고 → 다시 확인'으로 원하는 모양까지 끌어올립니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "어느 AI든", "uses": ["grill-me"], "tags": ["프롬프트", "요청문"]},
     {"id": "keys", "course": "basic", "no": "0-4", "title": "API 키·비밀번호 안전하게 다루기", "result": "유료 서비스 키를 채팅창에 붙이지 않고, 파일에만 보관해 AI가 연결만 하게 만듭니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "Claude Code · Codex", "uses": ["magnific"], "tags": ["보안", "api", "env"]},
 
+    {"id": "verify", "course": "basic", "no": "0-5", "title": "AI 결과 믿기 전에 확인하는 법", "result": "남에게 나갈 결과물의 숫자·사실·인용을 쪼개서, 바깥 기준과 맞춰 보는 순서를 익힙니다.", "time": "20분", "level": 1, "cost": "무료", "tool": "어느 AI든", "uses": ["discernment-nudge"], "tags": ["검증", "환각", "참고문헌", "팩트체크"]},
+    {"id": "handover", "course": "basic", "no": "0-6", "title": "엉킨 대화를 정리해 새 대화로 옮기기", "result": "길어진 대화를 정리문 한 장으로 접어 새 대화에서 깔끔하게 이어 가고, 반복 설명은 프로젝트 지침에 고정합니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app"], "tags": ["대화", "프로젝트", "지침", "정리"]},
     # 실무 스킬
     {"id": "pptx", "course": "skills", "no": "1", "title": "수업 발표자료(PPT) 만들기", "result": "내 자료 한 묶음 → 10장 안팎의 편집 가능한 .pptx 파일. 글자·그림을 PowerPoint에서 바로 고칠 수 있어요.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude (공식 pptx 스킬)", "uses": ["skill-pptx", "anthropic-skills", "markitdown"], "tags": ["ppt", "파워포인트", "발표"]},
     {"id": "docx-xlsx", "course": "skills", "no": "2", "title": "엑셀 분석 + 워드 보고서 한 번에", "result": "성적·설문 엑셀 파일 → 수식이 살아 있는 분석표(.xlsx)와 그래프가 들어간 보고서(.docx).", "time": "25분", "level": 2, "cost": "무료", "tool": "Claude (공식 xlsx·docx 스킬)", "uses": ["skill-xlsx", "skill-docx", "anthropic-skills"], "tags": ["엑셀", "워드", "보고서", "설문"]},
@@ -36,6 +38,7 @@ CARDS = [
     {"id": "design", "course": "skills", "no": "6", "title": "내 웹앱 디자인 한 단계 올리기", "result": "'AI가 만든 티' 나는 학교 웹앱 → 색·글꼴·여백이 정돈된 화면. 바꾸기 전·후를 나란히 봅니다.", "time": "30분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex", "uses": ["frontend-design", "awesome-design-md", "impeccable", "ui-ux-pro-max"], "tags": ["디자인", "웹앱", "ui"]},
     {"id": "grill", "course": "skills", "no": "7", "title": "grill-me로 계획부터 단단하게", "result": "막연한 아이디어 → AI의 질문 10~20개에 답하며 '무엇을, 누구에게, 어떤 모양으로'가 정해진 계획서.", "time": "15분", "level": 1, "cost": "무료", "tool": "Claude Code · Codex (매트포콕 스킬)", "uses": ["grill-me", "mattpocock-skills"], "tags": ["계획", "인터뷰", "매트포콕"]},
     {"id": "matt-more", "course": "skills", "no": "8", "title": "매트포콕 스킬 더 쓰기: teach·handoff·to-questionnaire", "result": "새 개념을 여러 번에 나눠 배우고, 긴 작업을 다음 대화로 넘기고, 남에게 물을 것을 설문지로 만듭니다.", "time": "20분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex (매트포콕 스킬)", "uses": ["mattpocock-skills"], "tags": ["매트포콕", "teach", "handoff", "설문"]},
+    {"id": "seteuk", "course": "skills", "no": "9", "title": "세특 다듬고 근거·Byte 점검하기", "result": "내 세특 초안을 사실은 그대로 두고 다듬고, 새 대화에서 근거를 대조하고, 학급 전체 Byte·금지 표현을 한 번에 점검합니다.", "time": "30분", "level": 2, "cost": "무료", "tool": "Claude 앱 (코드 실행 켜기)", "uses": ["k-skill", "neis-counter"], "tags": ["세특", "생기부", "byte", "neis", "학생부"]},
     {"id": "soon-slides", "course": "skills", "no": "", "status": "soon", "title": "글만 쓰면 슬라이드: Slidev·Marp", "result": "마크다운으로 쓴 수업 노트를 웹 슬라이드로.", "uses": ["slidev", "marp"]},
     {"id": "soon-docs", "course": "skills", "no": "", "status": "soon", "title": "자료 묶음을 AI에게 먹이기: MarkItDown·Docling", "result": "PDF·PPT·엑셀 수십 개를 AI가 읽기 좋은 글로 바꿔 한 번에 정리.", "uses": ["markitdown", "docling"]},
     {"id": "soon-diagram", "course": "skills", "no": "", "status": "soon", "title": "수업 도식 그리기: Excalidraw", "result": "손그림 느낌의 도식을 AI에게 그리게 하고 직접 고치기.", "uses": ["excalidraw"]},
@@ -120,6 +123,15 @@ TOOLS = [
      "desc": "한국인을 위한 스킬 모음. 한글 파일 읽기·변환(hwp), 한글 편집(rhwp-edit), 맞춤법 검사, 글자 수 세기, 공휴일, 법령 찾기 등 130여 개.",
      "make": "한글 파일 요약, 맞춤법 점검, 글자 수 맞추기",
      "install": "이 저장소에서 hwp, korean-spell-check, korean-character-count 스킬만 골라 설치해줘.\nhttps://github.com/NomaDamas/k-skill\n설치 뒤 각 스킬이 무엇을 하는지 한 줄씩 알려줘."},
+
+    {"id": "neis-counter", "name": "neis-counter", "kind": "웹 계산기", "area": "hangul", "repo": "hjh010501/neis-counter", "url": "https://github.com/hjh010501/neis-counter", "cost": "무료",
+     "desc": "설치 없이 브라우저에서 NEIS 방식 글자 수·Byte를 세는 계산기. 줄바꿈을 2Byte로 세므로 기재요령(엔터 1Byte)보다 줄바꿈마다 1Byte 많게 나와요. 마지막 기준은 NEIS 화면."},
+    {"id": "kordoc", "name": "kordoc", "kind": "프로그램", "area": "hangul", "repo": "chrisryugj/kordoc", "url": "https://github.com/chrisryugj/kordoc", "cost": "무료",
+     "desc": "한글(HWP·HWPX) 공문을 AI가 읽기 좋은 마크다운·JSON으로 바꾸는 도구. 공무원이 만들어 공유했고, k-skill의 hwp 스킬과 코난쌤 hwpx-skill도 이 설계를 참고해요.", "make": "공문에서 기한·대상·양식 뽑기"},
+    {"id": "doc-coauthoring", "name": "doc-coauthoring", "kind": "스킬", "area": "office", "repo": "anthropics/skills · skills/doc-coauthoring", "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring", "cost": "무료",
+     "desc": "문서를 바로 쓰지 않고 질문 먼저 → 절별로 함께 쓰기 → 읽기 시험 순서로 공동 작성하는 공식 스킬.", "make": "안전 안내문, 계획서를 함께 쓰기"},
+    {"id": "discernment-nudge", "name": "discernment-nudge", "kind": "스킬", "area": "work", "repo": "anthropics/skills · skills/discernment-nudge", "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge", "cost": "무료",
+     "desc": "AI 답 끝에 '다시 확인해 볼 곳'을 붙여 그대로 믿지 않게 돕는 공식 스킬.", "make": "검증 습관 들이기"},
 
     # 문서 도구
     {"id": "markitdown", "name": "MarkItDown", "kind": "프로그램", "area": "office", "repo": "microsoft/markitdown", "url": "https://github.com/microsoft/markitdown", "stars": "194k", "cost": "무료",
