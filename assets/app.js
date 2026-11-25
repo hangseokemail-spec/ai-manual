@@ -54,8 +54,8 @@
     return `<header class="top"><div class="top-in">
       <a class="brand" href="#/"><span class="brand-mark">AI</span>AI 사용설명서</a>
       <nav class="top-nav" aria-label="주 메뉴">
-        <a class="navbtn ${active === 'home' ? 'on' : ''}" href="#/">카드<span class="l">&nbsp;모음</span></a>
-        <a class="navbtn ${active === 'lib' ? 'on' : ''}" href="#/lib">도구·스킬<span class="l">&nbsp;도서관</span></a>
+        <a class="navbtn ${active === 'home' ? 'on' : ''}" href="#/">카드<span class="l"> 모음</span></a>
+        <a class="navbtn ${active === 'lib' ? 'on' : ''}" href="#/lib">도구·스킬<span class="l"> 도서관</span></a>
         <a class="navbtn ${active === 'about' ? 'on' : ''}" href="#/about">안내</a>
       </nav></div></header>`;
   }

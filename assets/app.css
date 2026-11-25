@@ -243,3 +243,4 @@ details.faq div { padding: 0 0 14px; color: var(--muted); }
   .top, .feedback, .donebtn, .copybtn, .navrow, .stepmode-btn { display: none !important; }
   .step, .card, .result { box-shadow: none; }
 }
+.result .rmedia .media { margin: 0; border: none; border-radius: 0; }
