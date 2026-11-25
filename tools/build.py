@@ -9,10 +9,10 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, "content"))
-import catalog, m_basic, m_skills, m_video, m_github, m_work  # noqa: E402
+import catalog, m_basic, m_skills, m_video, m_github, m_work, m_app, m_research  # noqa: E402
 
 MANUALS = {}
-for mod in (m_basic, m_skills, m_video, m_github, m_work):
+for mod in (m_basic, m_skills, m_video, m_github, m_work, m_app, m_research):
     MANUALS.update(mod.M)
 
 warn = []
@@ -68,12 +68,11 @@ def main():
         "updated": catalog.CHECKED,
         "starsAt": catalog.CHECKED,
         "hero": {"title": "대단해 보이는 것도, 카드 한 장씩이면 됩니다.",
-                 "sub": "AI로 수업 영상·발표자료·한글 문서·웹앱을 만드는 과정을 30분짜리 카드로 쪼갰어요. 이걸 하면 무엇을 얻는지 먼저 보고, 번호대로 따라 하세요. 요청문은 복사 버튼 하나로."},
-        "ladder": catalog.LADDER,
+                 "sub": "AI로 수업 자료·웹앱·논문 지도·학교 업무·영상을 만드는 과정을 30분짜리 카드로 쪼갰어요. 아래 탭에서 코스를 고르고, 카드의 번호대로 따라 하세요. 요청문은 복사 버튼 하나로."},
         "courses": catalog.COURSES,
         "cards": cards,
         "areas": catalog.AREAS,
-        "footer": "AI 사용설명서 · 영상 코스 내용 출처: ray수학 연수 「질문으로 완성하는 AI 수업 영상」 · 도구·스킬의 저작권은 각 저장소에 있어요 · [저장소](https://github.com/hangseokemail-spec/ai-manual)",
+        "footer": "AI 사용설명서 · 영상·업무 코스 출처: ray수학 · 도구·스킬의 저작권은 각 저장소에 있어요 · [저장소](https://github.com/hangseokemail-spec/ai-manual)",
         "about": {
             "title": "이 사이트 사용법",
             "sub": "처음 하는 사람이 번호대로 따라 하도록 만든 AI 활용 매뉴얼이에요.",
@@ -82,7 +81,7 @@ def main():
                 {"h": "요청문 복사와 빈칸", "p": ["노란 칸이 있는 요청문은 위쪽 입력칸에 내 내용(주제·학년 등)을 쓰면 요청문에 바로 들어가요. [[복사]]를 눌러 AI 앱에 붙여넣으세요. 입력값은 이 기기에 기억돼요."]},
                 {"h": "영상은 실제 화면 녹화", "p": ["어려운 화면 조작은 20초 이내 녹화로 넣었어요. 한 장면을 3초 안팎 보여 주며 위쪽 자막으로 설명하고, 주황 동그라미가 누르는 곳, 주황 상자가 볼 곳이에요."]},
                 {"h": "도구·스킬 도서관", "p": ["카드에서 쓴 스킬·앱과 함께 볼 만한 자료(Claude 활용 매뉴얼, 하네스, 디자인, 한글 스킬)를 모았어요. 어느 카드에서 썼는지, 어디서 받는지, 설치 요청문까지 있어요. 별 수는 확인 날짜 기준이에요."]},
-                {"h": "출처", "li": ["영상 코스: ray수학 연수 「질문으로 완성하는 AI 수업 영상」(교사를 위한 Codex · grill-me · Remotion · VoiceStudio). 연수 자료의 그림은 쓰지 않고 이 사이트에 맞게 새로 그렸어요.",
+                {"h": "출처", "li": ["영상·업무 코스: ray수학. 그림은 이 사이트에 맞게 새로 그렸어요.",
                                      "한글 문서: [코난쌤 hwpx-skill](https://github.com/jkf87/hwpx-skill)", "공식 스킬: [anthropics/skills](https://github.com/anthropics/skills)", "일하는 방식: [mattpocock/skills](https://github.com/mattpocock/skills)",
                                      "도구 정보는 각 저장소 README와 공식 문서를 " + catalog.CHECKED + "에 확인했어요. 화면·가격은 바뀔 수 있어요."]},
                 {"h": "이 사이트를 고치려면", "p": ["카드 내용은 저장소의 `tools/content/*.py`에 있고 `python3 tools/build.py`로 `data/`를 만들어요. AI 앱에 '이 저장소에서 ○○ 카드를 추가해줘'라고 하면 됩니다. 자세한 방법은 [GitHub 코스](#/c/gh-ai)."]},

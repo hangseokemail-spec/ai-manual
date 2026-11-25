@@ -8,7 +8,7 @@
    "caption": "일의 모양으로 출발점을 정하고, 같은 입력으로 비교해 확정합니다."
   }
  },
- "intro": "모델 이름과 메뉴는 자주 바뀌어요. 이 카드의 이름은 2026-11-25 공식 문서 기준이고, 연수 자료(2026-10)와도 이미 조금 달라요.",
+ "intro": "모델 이름과 메뉴는 자주 바뀌어요. 이 카드의 이름은 2026-11-25 공식 문서 기준이고, ray수학 자료(2026-10)와도 이미 조금 달라요.",
  "prep": [
   {
    "t": "Codex 또는 Claude Code",
@@ -95,6 +95,6 @@
  "caution": [
   "점수표(벤치마크)가 높다고 학교 문서도 더 잘 만드는 건 아니에요. 내 업무의 입력으로 직접 비교한 결과를 믿으세요."
  ],
- "source": "[OpenAI 모델 안내(Codex)](https://learn.chatgpt.com/codex/models) · [최신 모델 안내](https://developers.openai.com/api/docs/guides/latest-model) (2026-11-25 확인) · ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」 15·43~50쪽",
+ "source": "[OpenAI 모델 안내(Codex)](https://learn.chatgpt.com/codex/models) · [최신 모델 안내](https://developers.openai.com/api/docs/guides/latest-model) (2026-11-25 확인) · ray수학",
  "id": "w-model"
 }

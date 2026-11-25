@@ -1,7 +1,7 @@
 {
  "result": {
   "big": "ZIP 하나 받아 Codex에 <b>'설치해줘.'</b> 한마디 → 한글(hwpx) 문서를 읽고, 고치고, 저장할 준비가 된 <b>교사용 업무 폴더</b>.",
-  "sub": "ray수학(김회창 선생님)이 공개한 교사용 업무 하네스를 씁니다. 하네스는 규칙(AGENTS.md)·업무별 절차(스킬)·실행 도구를 한 폴더에 묶은 작업 환경이에요.",
+  "sub": "ray수학이 공개한 교사용 업무 하네스를 씁니다. 하네스는 규칙(AGENTS.md)·업무별 절차(스킬)·실행 도구를 한 폴더에 묶은 작업 환경이에요.",
   "media": {
    "type": "img",
    "src": "media/fig/harness-folder.svg",
@@ -114,6 +114,6 @@
   "설치 확인이 '모든 업무 사례가 검증됐다'는 뜻은 아니에요. 실제 한글 화면의 쪽 나눔은 결과를 열어 확인해요."
  ],
  "next": "[작년 문서에 올해 내용 채우기](#/c/w-fill)로 첫 업무를 맡겨 봅니다.",
- "source": "[ray-math/teacher-harness-release](https://github.com/ray-math/teacher-harness-release) README·INSTALL.md(2026-11-25 확인) · ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」 12~21쪽",
+ "source": "[ray-math/teacher-harness-release](https://github.com/ray-math/teacher-harness-release) README·INSTALL.md(2026-11-25 확인) · ray수학",
  "id": "w-install"
 }

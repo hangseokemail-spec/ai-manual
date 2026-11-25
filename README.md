@@ -12,13 +12,15 @@ https://hangseokemail-spec.github.io/ai-manual/ — 처음 하는 사람도 번�
 |---|---|---|
 | 처음이라면 여기부터 | 6 | 작업 폴더, 스킬 설치 3가지(설치 전 안전 점검), 요청문·주문서, API 키, 결과 검증, 대화 정리·프로젝트 지침 |
 | 실무 스킬로 일 끝내기 | 13 | PPT, 엑셀+워드, 한글(코난쌤 hwpx-skill), 상장 일괄, skill-creator, 디자인, grill-me, 매트포콕 스킬, 세특 다듬기·점검, Marp·Slidev 슬라이드, MarkItDown·Docling 자료 변환, Excalidraw 도식, harness 에이전트 팀 |
-| 학교 업무 하네스로 반복 업무 끝내기 | 4 | ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기」 바탕. 교사용 업무 하네스 설치, 작년 양식에 올해 내용 채우기, 반복 업무를 스킬로, 모델·생각 깊이 고르기 |
-| AI 수업 영상 만들기 | 9 | ray수학 연수 「질문으로 완성하는 AI 수업 영상」 바탕. 그림은 새로 그림. Codex·Canva는 실제 화면 녹화 |
+| 수업 웹앱 만들기 | 4 | 검증표로 확인하는 시뮬레이터(연습용 `media/sample/enzyme-sim.html`), 형성평가 퀴즈, 오류 고치기, 학생에게 나눠 주기 |
+| 논문·R&E 지도 | 5 | 질문 카드·검색식, 논문 깊이 읽기, 참고문헌 확인, 근거 묶인 미니 리뷰, R&E 튜터 지도 |
+| 학교 업무 하네스로 반복 업무 끝내기 | 4 | 출처: ray수학. 교사용 업무 하네스 설치, 작년 양식에 올해 내용 채우기, 반복 업무를 스킬로, 모델·생각 깊이 고르기 |
+| AI 수업 영상 만들기 | 9 | 출처: ray수학. 그림은 새로 그림. Codex·Canva는 실제 화면 녹화 |
 | GitHub 제대로 쓰기 | 8 | 저장소 읽기, 폴더 뜻, 버전·릴리스, Pages, Actions, 구글 시트 DB, 키 관리, AI와 GitHub |
 
-화면 녹화 19편(모두 20초 이내, 한 장면 3초, 자막은 위쪽). 연습용 재료는 `media/sample/`.
+화면 녹화 19편. 첫 화면은 코스별 탭(넓은 화면 한 줄, 좁은 화면 4칸 격자)(모두 20초 이내, 한 장면 3초, 자막은 위쪽). 연습용 재료는 `media/sample/`.
 
-도구·스킬 도서관(`#/lib`)에는 카드에서 쓴 도구와 함께 볼 자료(Claude 활용 매뉴얼, 하네스, 디자인, 한글 스킬) 57개가 있고, '쓴 곳'은 카드에서 자동으로 거꾸로 찾아 보여 줍니다.
+도구·스킬 도서관(`#/lib`)에는 카드에서 쓴 도구와 함께 볼 자료(Claude 활용 매뉴얼, 하네스, 디자인, 한글 스킬) 59개가 있고, '쓴 곳'은 카드에서 자동으로 거꾸로 찾아 보여 줍니다.
 
 ## 구조
 
@@ -30,7 +32,7 @@ assets/config.js           SHEET_API (구글 시트 연결 주소, 비워 두면
 data/catalog.json          코스·카드 목록      ← tools/build.py 가 만듦
 data/tools.json            도구·스킬 도서관     ← tools/build.py 가 만듦
 data/manuals/<id>.json     카드 하나의 매뉴얼   ← tools/build.py 가 만듦
-tools/content/*.py         ★ 원본: 카드 목록(catalog.py)과 매뉴얼(m_basic·m_skills·m_work·m_video·m_github)
+tools/content/*.py         ★ 원본: 카드 목록(catalog.py)과 매뉴얼(m_basic·m_skills·m_app·m_research·m_work·m_video·m_github)
 tools/build.py             원본 → data/*.json (없는 그림·영상은 빼고 경고)
 tools/figs.py              설명 그림(SVG) → media/fig/
 tools/mkvideo.py           화면 캡처 여러 장 → 20초 이내 mp4 (한 장면 2.4~3초, 클릭 표시·위쪽 자막)
@@ -58,5 +60,5 @@ apps-script/Code.gs        구글 시트 연결(피드백 쓰기, 추가 자료 
 
 ## 출처
 
-- 영상 코스: ray수학 연수 「질문으로 완성하는 AI 수업 영상」(교사를 위한 Codex · grill-me · Remotion · VoiceStudio). 연수 자료의 그림·화면은 쓰지 않았습니다.
+- 영상·업무 코스: ray수학. 원자료의 그림·화면은 쓰지 않고 새로 그렸습니다.
 - 각 도구·스킬의 저작권과 라이선스는 해당 저장소에 있습니다. 별 수·가격은 2026-11-25 확인 기준.

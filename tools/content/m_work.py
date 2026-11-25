@@ -1,13 +1,13 @@
-# 학교 업무 하네스 코스 — 내용 출처: ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기」(김회창, 2026).
+# 학교 업무 하네스 코스 — 출처: ray수학.
 # 사실은 ray-math/teacher-harness-release의 README·INSTALL.md·AGENTS.md와 OpenAI 공식 문서로 2026-11-25에 다시 확인했다.
 M = {}
 
 HARNESS = "https://github.com/ray-math/teacher-harness-release"
-SRC = "ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」"
+SRC = "ray수학"
 
 M["w-install"] = {
     "result": {"big": "ZIP 하나 받아 Codex에 <b>'설치해줘.'</b> 한마디 → 한글(hwpx) 문서를 읽고, 고치고, 저장할 준비가 된 <b>교사용 업무 폴더</b>.",
-               "sub": "ray수학(김회창 선생님)이 공개한 교사용 업무 하네스를 씁니다. 하네스는 규칙(AGENTS.md)·업무별 절차(스킬)·실행 도구를 한 폴더에 묶은 작업 환경이에요.",
+               "sub": "ray수학이 공개한 교사용 업무 하네스를 씁니다. 하네스는 규칙(AGENTS.md)·업무별 절차(스킬)·실행 도구를 한 폴더에 묶은 작업 환경이에요.",
                "media": {"type": "img", "src": "media/fig/harness-folder.svg", "caption": "폴더 전체가 한 묶음. '설치해줘'는 점검 → 설치 → 예제 시험 → 연결 → 보고까지 해요(INSTALL.md, 2026-11-25 확인)."}},
     "intro": "이 배포본은 **Windows + Codex 앱** 기준이에요(INSTALL.md). Mac이거나 Claude Code를 쓴다면 [한글(hwpx)로 가정통신문·공문 만들기](#/c/hwpx)의 코난쌤 스킬을 쓰세요.",
     "prep": [
@@ -50,7 +50,7 @@ M["w-install"] = {
     "caution": ["남에게 폴더를 줄 때는 개인 업무자료가 들어가는 <code>.agent/private/</code>를 꼭 빼세요(INSTALL.md).",
                 "설치 확인이 '모든 업무 사례가 검증됐다'는 뜻은 아니에요. 실제 한글 화면의 쪽 나눔은 결과를 열어 확인해요."],
     "next": "[작년 문서에 올해 내용 채우기](#/c/w-fill)로 첫 업무를 맡겨 봅니다.",
-    "source": "[ray-math/teacher-harness-release](" + HARNESS + ") README·INSTALL.md(2026-11-25 확인) · " + SRC + " 12~21쪽",
+    "source": "[ray-math/teacher-harness-release](" + HARNESS + ") README·INSTALL.md(2026-11-25 확인) · " + SRC + "",
 }
 
 M["w-fill"] = {
@@ -96,7 +96,7 @@ M["w-fill"] = {
     "caution": ["서명·결재·실제 제출은 선생님이 해요. 날짜·이름·금액은 꼭 확인하고 쓰세요(README).",
                 "학생 개인정보가 든 명단은 꼭 필요한 열만 남겨 넣으세요."],
     "next": "이 일을 다음 주에도 한다면 [내 반복 업무를 스킬로](#/c/w-skill) 만들어 둡니다.",
-    "source": "[teacher-harness-release](" + HARNESS + ") README·AGENTS.md(2026-11-25 확인) · " + SRC + " 22~34쪽",
+    "source": "[teacher-harness-release](" + HARNESS + ") README·AGENTS.md(2026-11-25 확인) · " + SRC + "",
 }
 
 M["w-skill"] = {
@@ -122,7 +122,7 @@ M["w-skill"] = {
          "copy": [{"label": "스킬 실행", "text": "{{스킬 이름|school-notice}} 스킬로 안내문을 만들어 줘.\n이번 입력: input/{{입력 파일|행사메모.txt}}\n양식: templates/{{양식|안내문.md}}\n결과: output/{{결과 파일|환경행사_안내문.md}}"}],
          "do": ["결과를 열어 원문과 대조합니다. 지어낸 곳은 '확인 필요로 고쳐줘'."]},
         {"title": "다른 자료로 다시 돌려 규칙을 채웁니다",
-         "why": "한 번 잘 된 건 운일 수 있어요. 다른 입력에서도 같은 규칙이 지켜져야 내 스킬이에요. 특히 앞 자료의 날짜·대상이 새 결과에 남는 실수가 흔해요(연수 자료 73쪽).",
+         "why": "한 번 잘 된 건 운일 수 있어요. 다른 입력에서도 같은 규칙이 지켜져야 내 스킬이에요. 특히 앞 자료의 날짜·대상이 새 결과에 남는 실수가 흔해요.",
          "copy": [{"label": "재사용 시험", "text": "같은 스킬로 input/{{두 번째 자료|독서행사메모.txt}}를 처리해 줘.\n끝나면 앞 자료의 내용(날짜·대상·행사 이름)이 새 결과에 남아 있지 않은지 확인하고,\n놓친 확인 절차가 있으면 SKILL.md에 한 줄씩 보태 줘. 보탠 줄을 보여 줘."}],
          "see": "'앞 행사 날짜가 남아 있었음 → 절차 5. 결과의 날짜·대상이 이번 입력에만 근거하는지 확인' 같은 보완 줄.",
          "tip": {"kind": "ok", "text": "다음부터는 <b>이번 입력·저장 위치·달라진 조건</b>만 말하면 돼요. 절차는 다시 설명하지 않아요."}},
@@ -137,14 +137,14 @@ M["w-skill"] = {
     ],
     "caution": ["스킬은 남이 만든 것도 그대로 실행돼요. 받은 스킬은 [설치 전 30초 점검](#/c/install-skill)부터."],
     "next": "더 일반적인 스킬 만들기는 [5 · 내가 하는 일을 스킬로](#/c/skill-creator)에 있어요.",
-    "source": SRC + " 51~55·73~76쪽 · Codex 스킬 위치(.agents/skills)는 연수 자료 51쪽의 OpenAI 문서 화면 기준",
+    "source": SRC + " · Codex 스킬 위치(.agents/skills)는 OpenAI 문서 기준",
 }
 
 M["w-model"] = {
     "result": {"big": "같은 일을 <b>두 설정으로 돌려</b> 정확도·시간·사용량을 비교하고, <b>내 업무별 기본 설정 한 줄</b>을 남깁니다.",
                "sub": "좋은 설정은 '가장 센 것'이 아니라 필요한 품질에 닿으면서 사용량이 덜 드는 곳이에요.",
                "media": {"type": "img", "src": "media/fig/model-pick.svg", "caption": "일의 모양으로 출발점을 정하고, 같은 입력으로 비교해 확정합니다."}},
-    "intro": "모델 이름과 메뉴는 자주 바뀌어요. 이 카드의 이름은 2026-11-25 공식 문서 기준이고, 연수 자료(2026-10)와도 이미 조금 달라요.",
+    "intro": "모델 이름과 메뉴는 자주 바뀌어요. 이 카드의 이름은 2026-11-25 공식 문서 기준이고, ray수학 자료(2026-10)와도 이미 조금 달라요.",
     "prep": [
         {"t": "Codex 또는 Claude Code", "tool": "codex-app"},
         {"t": "자주 하는 업무 하나와 입력 자료", "d": "앞 카드의 안내문 만들기면 충분해요"},
@@ -177,5 +177,5 @@ M["w-model"] = {
         {"q": "메뉴에 카드의 모델 이름이 없어요", "a": "요금제·시기에 따라 보이는 모델이 달라요. 이름보다 '작은·중간·큰 모델'과 생각 깊이의 원칙으로 고르세요."},
     ],
     "caution": ["점수표(벤치마크)가 높다고 학교 문서도 더 잘 만드는 건 아니에요. 내 업무의 입력으로 직접 비교한 결과를 믿으세요."],
-    "source": "[OpenAI 모델 안내(Codex)](https://learn.chatgpt.com/codex/models) · [최신 모델 안내](https://developers.openai.com/api/docs/guides/latest-model) (2026-11-25 확인) · " + SRC + " 15·43~50쪽",
+    "source": "[OpenAI 모델 안내(Codex)](https://learn.chatgpt.com/codex/models) · [최신 모델 안내](https://developers.openai.com/api/docs/guides/latest-model) (2026-11-25 확인) · " + SRC + "",
 }

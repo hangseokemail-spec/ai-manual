@@ -3,18 +3,12 @@
  "starsAt": "2026-11-25",
  "hero": {
   "title": "대단해 보이는 것도, 카드 한 장씩이면 됩니다.",
-  "sub": "AI로 수업 영상·발표자료·한글 문서·웹앱을 만드는 과정을 30분짜리 카드로 쪼갰어요. 이걸 하면 무엇을 얻는지 먼저 보고, 번호대로 따라 하세요. 요청문은 복사 버튼 하나로."
+  "sub": "AI로 수업 자료·웹앱·논문 지도·학교 업무·영상을 만드는 과정을 30분짜리 카드로 쪼갰어요. 아래 탭에서 코스를 고르고, 카드의 번호대로 따라 하세요. 요청문은 복사 버튼 하나로."
  },
- "ladder": [
-  "스킬 하나 설치",
-  "요청문 한 번",
-  "결과 보고 고치기",
-  "내 스킬로 저장",
-  "다음 영상은 한 줄로"
- ],
  "courses": [
   {
    "id": "basic",
+   "tab": "처음 시작",
    "title": "처음이라면 여기부터",
    "short": "기본",
    "color": "basic",
@@ -23,6 +17,7 @@
   },
   {
    "id": "skills",
+   "tab": "실무 스킬",
    "title": "실무 스킬로 일 끝내기",
    "short": "스킬",
    "color": "github",
@@ -30,25 +25,46 @@
    "goal": "수업 발표자료, 가정통신문, 상장 묶음, 학교 웹앱 디자인을 AI에게 맡기고 직접 검수할 수 있습니다."
   },
   {
+   "id": "app",
+   "tab": "수업 웹앱",
+   "title": "수업 웹앱 만들기",
+   "short": "웹앱",
+   "color": "app",
+   "note": "검증표로 확인한 시뮬레이터, 퀴즈, 오류 고치기, 학생에게 나눠 주기.",
+   "goal": "계산이 맞는지 검증표로 확인한 수업 시뮬레이터와 퀴즈를 만들고, 고장 나면 원인부터 고치고, 학생 기기에서 주소·QR로 엽니다."
+  },
+  {
+   "id": "research",
+   "tab": "논문·R&E",
+   "title": "논문·R&E 지도",
+   "short": "논문",
+   "color": "research",
+   "note": "논문 찾기·읽기·인용 확인·미니 리뷰·R&E 지도.",
+   "goal": "질문 카드에서 검색식, 깊이 읽기, 참고문헌 확인까지 밟아 근거가 묶인 미니 리뷰를 쓰고, 학생 R&E는 대신 쓰지 않고 지도합니다."
+  },
+  {
    "id": "work",
+   "tab": "학교 업무",
    "title": "학교 업무 하네스로 반복 업무 끝내기",
    "short": "업무",
    "color": "work",
    "note": "작년 양식 + 올해 메모 → 한글 초안. 반복 업무는 스킬로.",
    "goal": "교사용 업무 하네스를 설치하고, 기존 양식에 올해 내용을 채운 한글 문서를 받고, 내 반복 업무를 스킬로 만들어 다른 자료로 다시 씁니다.",
-   "source": "내용 출처: ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」(김회창). 그림은 이 매뉴얼에 맞게 새로 그렸어요."
+   "source": "출처: ray수학. 그림은 이 매뉴얼에 맞게 새로 그렸어요."
   },
   {
    "id": "video",
+   "tab": "수업 영상",
    "title": "AI 수업 영상 만들기",
    "short": "영상",
    "color": "video",
    "note": "얼굴 촬영 없이, 목소리·자막·가로/세로 영상까지.",
    "goal": "내 수업 자료로 1분 안팎의 설명 영상(가로·쇼츠 2개)을 만들고, 내 취향을 스킬로 남깁니다.",
-   "source": "내용 출처: ray수학 연수 「질문으로 완성하는 AI 수업 영상」. 그림은 이 매뉴얼에 맞게 새로 그렸어요."
+   "source": "출처: ray수학. 그림은 이 매뉴얼에 맞게 새로 그렸어요."
   },
   {
    "id": "github",
+   "tab": "GitHub",
    "title": "GitHub 제대로 쓰기",
    "short": "GitHub",
    "color": "github",
@@ -508,6 +524,223 @@
     "하네스",
     "harness",
     "자동화"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "app-sim",
+   "course": "app",
+   "no": "1",
+   "title": "검증표부터 쓰고 수업 시뮬레이터 만들기",
+   "result": "단원 하나 → 슬라이더·그래프 시뮬레이터(HTML 한 파일). '이 값이면 이 결과' 검증표로 계산까지 확인.",
+   "time": "30분",
+   "level": 2,
+   "cost": "무료",
+   "tool": "Claude 앱 · Claude Code · Codex",
+   "uses": [
+    "claude-app",
+    "claude-code"
+   ],
+   "tags": [
+    "시뮬레이터",
+    "웹앱",
+    "검증표",
+    "효소",
+    "생명과학"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "app-quiz",
+   "course": "app",
+   "no": "2",
+   "title": "형성평가 퀴즈 웹앱 만들기",
+   "result": "단원 하나 → 휴대폰에서 열리는 5문항 퀴즈. 정답·해설, 점수, 오답만 다시 풀기까지.",
+   "time": "30분",
+   "level": 2,
+   "cost": "무료",
+   "tool": "Claude Code · Codex · Claude 앱",
+   "uses": [
+    "claude-code",
+    "frontend-design"
+   ],
+   "tags": [
+    "퀴즈",
+    "형성평가",
+    "웹앱"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "app-fix",
+   "course": "app",
+   "no": "3",
+   "title": "만든 웹앱 오류 고치기",
+   "result": "'단추가 안 눌려요' → 원인 한 곳만 고친 웹앱과 고친 기록.",
+   "time": "20분",
+   "level": 2,
+   "cost": "무료",
+   "tool": "Claude Code · Codex",
+   "uses": [
+    "claude-code",
+    "github"
+   ],
+   "tags": [
+    "오류",
+    "버그",
+    "콘솔",
+    "고치기"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "app-share",
+   "course": "app",
+   "no": "4",
+   "title": "학생에게 웹앱 나눠 주기",
+   "result": "다 만든 웹앱 → 점검을 마치고 주소·QR로 학생 기기에서 바로 열기.",
+   "time": "20분",
+   "level": 1,
+   "cost": "무료",
+   "tool": "GitHub Pages",
+   "uses": [
+    "github-pages",
+    "claude-code"
+   ],
+   "tags": [
+    "배포",
+    "qr",
+    "pages",
+    "학생"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "rs-search",
+   "course": "research",
+   "no": "1",
+   "title": "질문 카드와 검색식 만들기",
+   "result": "막연한 관심 주제 → 질문 카드, PubMed 검색식, 검색 기록표 첫 줄.",
+   "time": "25분",
+   "level": 1,
+   "cost": "무료",
+   "tool": "Claude 앱 + PubMed",
+   "uses": [
+    "claude-app",
+    "pubmed"
+   ],
+   "tags": [
+    "논문",
+    "검색식",
+    "pubmed",
+    "pico",
+    "r&e"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "rs-read",
+   "course": "research",
+   "no": "2",
+   "title": "영어 논문 한 편 제대로 읽기",
+   "result": "논문 한 편 → 원문 위치가 붙은 10칸 요약과 '주장의 강도 사다리', 학생용 읽기 자료 초안.",
+   "time": "25분",
+   "level": 1,
+   "cost": "무료",
+   "tool": "Claude 앱",
+   "uses": [
+    "claude-app",
+    "pubmed"
+   ],
+   "tags": [
+    "논문",
+    "읽기",
+    "요약",
+    "수업 자료"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "rs-refcheck",
+   "course": "research",
+   "no": "3",
+   "title": "참고문헌 진짜인지 확인하기",
+   "result": "AI·학생이 가져온 문헌 목록 → 있는가·서지·그 말을 하는가·철회를 확인한 표.",
+   "time": "20분",
+   "level": 2,
+   "cost": "무료",
+   "tool": "Claude 앱 · Claude Code",
+   "uses": [
+    "claude-app",
+    "crossref"
+   ],
+   "tags": [
+    "참고문헌",
+    "인용",
+    "doi",
+    "crossref",
+    "환각"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "rs-review",
+   "course": "research",
+   "no": "4",
+   "title": "근거가 묶인 미니 리뷰 쓰기",
+   "result": "찾고 읽은 논문들 → 문장마다 근거 논문이 붙은 미니 리뷰 초안과 AI 사용 공개 문구.",
+   "time": "40분",
+   "level": 3,
+   "cost": "무료",
+   "tool": "Claude 앱",
+   "uses": [
+    "claude-app"
+   ],
+   "tags": [
+    "리뷰",
+    "종합 표",
+    "prisma",
+    "논문"
+   ],
+   "status": "ready",
+   "checked": "2026-11-25",
+   "videos": 0
+  },
+  {
+   "id": "rs-rne",
+   "course": "research",
+   "no": "5",
+   "title": "학생 R&E를 대신 쓰지 않고 지도하기",
+   "result": "AI는 튜터로만, 학생에게는 AI 사용 기록표가 남는 선행 연구 지도 흐름.",
+   "time": "20분",
+   "level": 1,
+   "cost": "무료",
+   "tool": "Claude 앱",
+   "uses": [
+    "claude-app",
+    "grill-me"
+   ],
+   "tags": [
+    "r&e",
+    "지도",
+    "기록표",
+    "연구 윤리"
    ],
    "status": "ready",
    "checked": "2026-11-25",
@@ -1037,6 +1270,10 @@
    "name": "하네스·에이전트"
   },
   {
+   "id": "research",
+   "name": "논문·연구"
+  },
+  {
    "id": "guide",
    "name": "활용 매뉴얼·자료"
   },
@@ -1045,7 +1282,7 @@
    "name": "기타"
   }
  ],
- "footer": "AI 사용설명서 · 영상 코스 내용 출처: ray수학 연수 「질문으로 완성하는 AI 수업 영상」 · 도구·스킬의 저작권은 각 저장소에 있어요 · [저장소](https://github.com/hangseokemail-spec/ai-manual)",
+ "footer": "AI 사용설명서 · 영상·업무 코스 출처: ray수학 · 도구·스킬의 저작권은 각 저장소에 있어요 · [저장소](https://github.com/hangseokemail-spec/ai-manual)",
  "about": {
   "title": "이 사이트 사용법",
   "sub": "처음 하는 사람이 번호대로 따라 하도록 만든 AI 활용 매뉴얼이에요.",
@@ -1078,7 +1315,7 @@
    {
     "h": "출처",
     "li": [
-     "영상 코스: ray수학 연수 「질문으로 완성하는 AI 수업 영상」(교사를 위한 Codex · grill-me · Remotion · VoiceStudio). 연수 자료의 그림은 쓰지 않고 이 사이트에 맞게 새로 그렸어요.",
+     "영상·업무 코스: ray수학. 그림은 이 사이트에 맞게 새로 그렸어요.",
      "한글 문서: [코난쌤 hwpx-skill](https://github.com/jkf87/hwpx-skill)",
      "공식 스킬: [anthropics/skills](https://github.com/anthropics/skills)",
      "일하는 방식: [mattpocock/skills](https://github.com/mattpocock/skills)",

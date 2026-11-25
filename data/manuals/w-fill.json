@@ -111,6 +111,6 @@
   "학생 개인정보가 든 명단은 꼭 필요한 열만 남겨 넣으세요."
  ],
  "next": "이 일을 다음 주에도 한다면 [내 반복 업무를 스킬로](#/c/w-skill) 만들어 둡니다.",
- "source": "[teacher-harness-release](https://github.com/ray-math/teacher-harness-release) README·AGENTS.md(2026-11-25 확인) · ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」 22~34쪽",
+ "source": "[teacher-harness-release](https://github.com/ray-math/teacher-harness-release) README·AGENTS.md(2026-11-25 확인) · ray수학",
  "id": "w-fill"
 }

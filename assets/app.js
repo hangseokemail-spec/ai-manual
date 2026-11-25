@@ -84,47 +84,36 @@
   }
 
   function home() {
-    const q = (store.get('q', '') || '').trim().toLowerCase();
-    const f = store.get('filter', 'all');
     const courses = S.catalog.courses;
-    const match = (c) => !q || [c.title, c.result, (c.uses || []).map((u) => (toolOf(u) || {}).name).join(' '), (c.tags || []).join(' ')].join(' ').toLowerCase().includes(q);
-    let body = '';
-    courses.forEach((co) => {
-      if (f !== 'all' && f !== co.id) return;
-      const cards = S.catalog.cards.filter((c) => c.course === co.id && match(c));
-      if (!cards.length) return;
-      const ready = cards.filter((c) => c.status === 'ready');
-      const nDone = ready.filter(isCardDone).length;
-      body += `<section class="section ${co.id === 'basic' ? 'basic' : ''}" id="course-${esc(co.id)}">
-        <div class="section-head"><h2>${esc(co.title)}</h2><span class="note">${esc(co.note || '')}</span></div>
-        ${co.goal ? `<div class="course-goal"><span class="lab">이 코스를 다 하면</span><span class="goal">${esc(co.goal)}</span>
-          ${ready.length > 1 ? `<span class="progress" title="${nDone}/${ready.length} 카드 끝냄"><i style="width:${Math.round(100 * nDone / ready.length)}%"></i></span>` : ''}
-          ${co.source ? `<span class="src">${rich(co.source)}</span>` : ''}</div>` : ''}
-        <div class="grid">${cards.map(cardHTML).join('')}</div></section>`;
-    });
-    if (!body) body = '<p class="empty">찾는 카드가 없어요. 다른 낱말로 찾아보세요.</p>';
-    const ladder = S.catalog.ladder || [];
+    let t = store.get('tab', courses[0].id);
+    if (!courses.find((c) => c.id === t)) t = courses[0].id;
+    const co = courseOf(t);
+    const cards = S.catalog.cards.filter((c) => c.course === co.id);
+    const ready = cards.filter((c) => c.status === 'ready');
+    const nDone = ready.filter(isCardDone).length;
+    const tabs = courses.map((c) => {
+      const n = S.catalog.cards.filter((x) => x.course === c.id).length;
+      return `<button class="tab c-${esc(c.color || '')} ${c.id === t ? 'on' : ''}" role="tab" aria-selected="${c.id === t}" aria-controls="course-${esc(c.id)}" data-t="${esc(c.id)}">
+        <span class="tab-name">${esc(c.tab || c.short || c.title)}</span><span class="tab-n">${n}</span></button>`;
+    }).join('');
     app.innerHTML = header('home') + `<main id="main" class="wrap">
       <section class="hero">
         <h1>${esc(S.catalog.hero.title)}</h1>
         <p>${esc(S.catalog.hero.sub)}</p>
-        <div class="ladder" aria-label="큰 프로젝트를 작은 카드로 쪼갠 예">
-          ${ladder.map((r, i) => `<div class="rung"><b>${i === ladder.length - 1 ? '완성' : '카드 ' + (i + 1)}</b>${esc(r)}</div>`).join('')}
-        </div>
       </section>
-      <div class="searchbar">
-        <input id="q" type="search" placeholder="무엇을 하고 싶나요? 예: 한글, PPT, 영상, 깃허브" value="${esc(store.get('q', ''))}" aria-label="카드 찾기">
-      </div>
-      <div class="chips" role="tablist" aria-label="코스 고르기">
-        <button class="chip ${f === 'all' ? 'on' : ''}" data-f="all">전체</button>
-        ${courses.map((c) => `<button class="chip ${f === c.id ? 'on' : ''}" data-f="${esc(c.id)}">${esc(c.title)}</button>`).join('')}
-      </div>
-      ${body}
+      <nav class="tabs" role="tablist" aria-label="코스">${tabs}</nav>
+      <section class="section c-${esc(co.color || '')}" id="course-${esc(co.id)}" role="tabpanel">
+        <div class="section-head"><h2>${esc(co.title)}</h2><span class="note">${esc(co.note || '')}</span></div>
+        ${co.goal ? `<div class="course-goal"><span class="lab">이 코스를 다 하면</span><span class="goal">${esc(co.goal)}</span>
+          ${ready.length > 1 ? `<span class="progress" title="${nDone}/${ready.length} 카드 끝냄"><i style="width:${Math.round(100 * nDone / ready.length)}%"></i></span>` : ''}
+          ${co.source ? `<span class="src">${rich(co.source)}</span>` : ''}</div>` : ''}
+        <div class="grid">${cards.map(cardHTML).join('')}</div></section>
       ${footer()}
     </main>`;
-    const qi = document.getElementById('q');
-    qi.addEventListener('input', () => { store.set('q', qi.value); const pos = qi.selectionStart; home(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); });
-    app.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { store.set('filter', b.dataset.f); home(); }));
+    app.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+      store.set('tab', b.dataset.t); home();
+      const tb = document.querySelector('.tabs'); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' });
+    }));
   }
 
   function footer() {
@@ -260,7 +249,7 @@
       }), { rootMargin: '-30% 0px -60% 0px' });
       app.querySelectorAll('.step').forEach((el) => io.observe(el));
     }
-    app.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', () => store.set('filter', a.dataset.goto)));
+    app.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', () => store.set('tab', a.dataset.goto)));
     app.querySelectorAll('.donebtn').forEach((b) => b.addEventListener('click', () => toggleStep(id, +b.dataset.step)));
     app.querySelectorAll('[data-prep]').forEach((b) => b.addEventListener('change', () => {
       const cur = new Set(store.get('prep:' + id, [])); b.checked ? cur.add(+b.dataset.prep) : cur.delete(+b.dataset.prep); store.set('prep:' + id, [...cur]);

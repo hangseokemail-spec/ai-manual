@@ -177,7 +177,7 @@ M["skill-creator"] = {
                 "동료와 나누기: 스킬 폴더를 GitHub 저장소에 올리고 주소를 공유(GitHub 코스)."]},
     ],
     "better": [{"sym": "스킬이 엉뚱한 요청에도 끼어들어요", "ask": "이 스킬의 description을 좁혀줘. '{{쓰는 경우|수업 발표자료 PPT를 만들 때}}'만 쓰고 다른 문서에는 쓰지 않게.", "chg": "필요할 때만 불립니다."}],
-    "source": "[anthropics/skills · skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) · ray수학 연수 '내 취향은 대화에서 찾아 스킬로'",
+    "source": "[anthropics/skills · skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) · ray수학 '내 취향은 대화에서 찾아 스킬로'",
 }
 
 M["design"] = {

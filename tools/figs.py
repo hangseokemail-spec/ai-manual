@@ -1,5 +1,5 @@
 """매뉴얼 그림(SVG)을 만듭니다.  python3 tools/figs.py  →  media/fig/*.svg
-연수 자료의 그림을 옮기지 않고, 이 사이트의 단순한 선·상자 그림으로 새로 그립니다."""
+원자료의 그림을 옮기지 않고, 이 사이트의 단순한 선·상자 그림으로 새로 그립니다."""
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "media", "fig")
@@ -171,7 +171,7 @@ def main():
     f.rect(220, 186, 120, 34, C["green"][1], C["green"][0], 8)
     f.text(280, 203, "🔑 .env", 13.5, C["green"][0], weight=700)
     f.arrow(280, 184, 280, 164, dash=True)
-    f.text(400, 36, "사이트에서 누르던 '생성'을 AI 대화에서 맡깁니다 · 5초 1개 약 3분 · 약 3,500크레딧(연수 기록)", 13, MUTED)
+    f.text(400, 36, "사이트에서 누르던 '생성'을 AI 대화에서 맡깁니다 · 5초 1개 약 3분 · 약 3,500크레딧(ray수학 기록)", 13, MUTED)
     f.save("api-flow")
 
     # 앱 시작
@@ -195,7 +195,7 @@ def main():
 
     # 목소리 속도
     f = F(800, 260)
-    f.text(400, 26, "음성 10초를 만드는 데 걸린 시간 (같은 PC · 로딩 제외 · 연수 기록)", 14, MUTED, weight=600)
+    f.text(400, 26, "음성 10초를 만드는 데 걸린 시간 (같은 PC · 로딩 제외 · ray수학 기록)", 14, MUTED, weight=600)
     data = [("Windows 기본 음성", 0.6, "약 0.6초", "green"), ("Supertonic", 9.6, "약 9.6초", "blue"), ("OmniVoice", 41, "약 34~41초", "pink")]
     for i, (nm, v, lab, col) in enumerate(data):
         y = 60 + i * 62
@@ -446,6 +446,47 @@ def main():
         f.text(x + 88, 186, b, 14, INK, weight=600)
     f.text(400, 258, "출발점일 뿐 — 같은 입력으로 두 설정을 비교해 정합니다", 13, MUTED, weight=600)
     f.save("model-pick")
+
+    # 수업 웹앱
+    flow("sim-verify", [("검증표 먼저", "이 값을 넣으면\n이 결과"), ("만들기", "HTML 한 파일\n+ 검증 모드"), ("새 대화 채점", "만든 대화가\n아닌 곳에서"), ("내가 3개만", "핵심 값 직접\n넣어 보기"), ("불합격만", "그 항목만\n돌려보내기")],
+         colors=["orange", "blue", "purple", "green", "red"])
+    flow("quiz-flow", [("문항 5개", "정답 근거\n한 줄씩"), ("한 파일 퀴즈", "index.html"), ("휴대폰으로", "엄지로\n눌러 보기"), ("고칠 곳만", "범위를 좁혀\n요청"), ("오답만 다시", "기능 하나씩\n더하기")],
+         colors=["gray", "green", "blue", "orange", "purple"])
+    flow("app-fix", [("증상·재현", "무엇을 하면\n무엇이 안 되나"), ("콘솔 오류", "F12 → Console\n빨간 줄"), ("원인 후보", "2~3개와\n확인 방법"), ("가장 작은 수정", "원인 한 곳만"), ("같은 순서로", "다시 눌러\n확인")],
+         colors=["gray", "red", "orange", "blue", "green"])
+    flow("app-share", [("배포 전 점검", "한 파일·외부 통신\n개인정보 칸 없음"), ("GitHub Pages", "누구나 여는\n주소"), ("QR 코드", "칠판·학습지에"), ("학교 기기로", "크롬북·태블릿\n와이파이에서")],
+         colors=["red", "purple", "blue", "green"])
+
+    # 논문·R&E
+    flow("rs-search", [("관심 주제", "막연해도 OK"), ("질문 카드", "PICO 칸 채우기"), ("검색식 3단계", "넓게·중간·좁게"), ("직접 실행", "PubMed 고급 검색"), ("검색 기록표", "날짜·식·건수")],
+         colors=["gray", "blue", "purple", "orange", "green"])
+    f = F(800, 270)
+    f.text(400, 24, "주장의 강도 사다리 — 위로 갈수록 원문에서 멀어집니다", 14, MUTED, weight=700)
+    for i, (a, b, col) in enumerate([("③ 흔히 부풀려지는 말", "\"사람의 우울증을 고친다\" — 예상일 뿐", "red"), ("② 저자가 해석한 것", "\"장-뇌 축의 관련을 시사한다\"", "orange"), ("① 실제로 측정한 것", "쥐 12마리, 행동 점수 차이와 p값", "green")]):
+        y = 44 + i * 74
+        w = 460 + i * 120
+        f.box(400 - w / 2, y, w, 62, a, b, col, tsize=15)
+    f.save("claim-ladder")
+    f = F(800, 250)
+    for i, (a, b, c, col) in enumerate([("① 있는가", "DOI·PubMed로", "기록 없음 ≠ 가짜\nKCI·RISS도 찾기", "blue"), ("② 서지가 맞는가", "제목·저자·연도·학술지", "DOI는 진짜인데\n다른 논문일 때", "purple"), ("③ 그 말을 하는가", "본문 문장 ↔ 원문", "사람이 원문을\n직접 연다", "orange"), ("④ 철회되지 않았나", "Crossref 기록", "updated-by에\nRetraction?", "red")]):
+        x = 20 + i * 192
+        f.rect(x, 24, 176, 200, C[col][1], C[col][0], 14)
+        f.text(x + 88, 58, a, 16, C[col][0], weight=800)
+        f.text(x + 88, 88, b, 12.5, MUTED)
+        f.text(x + 88, 160, c, 13, INK, weight=600)
+    f.save("ref-check")
+    flow("mini-review", [("종합 표", "논문 × 하위 질문"), ("합의·불일치·공백", "근거 논문 ID"), ("근거 묶인 초안", "문장마다 [ID]"), ("새 대화 심사", "적대적 심사자"), ("AI 사용 공개", "방법·감사의 글")],
+         colors=["blue", "purple", "green", "red", "gray"])
+    f = F(800, 260)
+    cols = [("AI가", "튜터만", "질문하기 · 점검하기\n원문 위치 알려 주기", "green"), ("학생이", "직접", "검색 · 읽기 · 요약\n보고서 문장", "blue"), ("교사가", "확인", "기준표 · 면담\n생명윤리 심의", "orange"), ("하지 않음", "", "대필 · 판별기 점수로\n학생 판정", "red")]
+    for i, (a, b, c, col) in enumerate(cols):
+        x = 20 + i * 192
+        f.rect(x, 30, 176, 200, C[col][1], C[col][0], 14)
+        f.text(x + 88, 64, a, 18, C[col][0], weight=800)
+        if b:
+            f.text(x + 88, 92, b, 12.5, MUTED)
+        f.text(x + 88, 160, c, 13, INK, weight=600)
+    f.save("rne-roles")
     print("그림", len(os.listdir(OUT)), "개")
 
 

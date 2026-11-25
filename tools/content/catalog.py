@@ -2,26 +2,31 @@
 CHECKED = "2026-11-25"
 
 COURSES = [
-    {"id": "basic", "title": "처음이라면 여기부터", "short": "기본", "color": "basic",
+    {"id": "basic", "tab": "처음 시작", "title": "처음이라면 여기부터", "short": "기본", "color": "basic",
      "note": "모든 카드의 바탕. 한 장에 10~20분.",
      "goal": "AI 앱에 폴더를 주고, 스킬을 설치하고, 고쳐 달라고 말하고, 결과를 확인하는 법을 익힙니다."},
-    {"id": "skills", "title": "실무 스킬로 일 끝내기", "short": "스킬", "color": "github",
+    {"id": "skills", "tab": "실무 스킬", "title": "실무 스킬로 일 끝내기", "short": "스킬", "color": "github",
      "note": "PPT·워드·엑셀·한글 문서·디자인을 스킬로 만들어요.",
      "goal": "수업 발표자료, 가정통신문, 상장 묶음, 학교 웹앱 디자인을 AI에게 맡기고 직접 검수할 수 있습니다."},
-    {"id": "work", "title": "학교 업무 하네스로 반복 업무 끝내기", "short": "업무", "color": "work",
+    {"id": "app", "tab": "수업 웹앱", "title": "수업 웹앱 만들기", "short": "웹앱", "color": "app",
+     "note": "검증표로 확인한 시뮬레이터, 퀴즈, 오류 고치기, 학생에게 나눠 주기.",
+     "goal": "계산이 맞는지 검증표로 확인한 수업 시뮬레이터와 퀴즈를 만들고, 고장 나면 원인부터 고치고, 학생 기기에서 주소·QR로 엽니다."},
+    {"id": "research", "tab": "논문·R&E", "title": "논문·R&E 지도", "short": "논문", "color": "research",
+     "note": "논문 찾기·읽기·인용 확인·미니 리뷰·R&E 지도.",
+     "goal": "질문 카드에서 검색식, 깊이 읽기, 참고문헌 확인까지 밟아 근거가 묶인 미니 리뷰를 쓰고, 학생 R&E는 대신 쓰지 않고 지도합니다."},
+    {"id": "work", "tab": "학교 업무", "title": "학교 업무 하네스로 반복 업무 끝내기", "short": "업무", "color": "work",
      "note": "작년 양식 + 올해 메모 → 한글 초안. 반복 업무는 스킬로.",
      "goal": "교사용 업무 하네스를 설치하고, 기존 양식에 올해 내용을 채운 한글 문서를 받고, 내 반복 업무를 스킬로 만들어 다른 자료로 다시 씁니다.",
-     "source": "내용 출처: ray수학 연수 「반복하는 학교 업무, AI와 함께 만들기 — 스킬과 하네스로 만드는 나만의 업무 템플릿」(김회창). 그림은 이 매뉴얼에 맞게 새로 그렸어요."},
-    {"id": "video", "title": "AI 수업 영상 만들기", "short": "영상", "color": "video",
+     "source": "출처: ray수학. 그림은 이 매뉴얼에 맞게 새로 그렸어요."},
+    {"id": "video", "tab": "수업 영상", "title": "AI 수업 영상 만들기", "short": "영상", "color": "video",
      "note": "얼굴 촬영 없이, 목소리·자막·가로/세로 영상까지.",
      "goal": "내 수업 자료로 1분 안팎의 설명 영상(가로·쇼츠 2개)을 만들고, 내 취향을 스킬로 남깁니다.",
-     "source": "내용 출처: ray수학 연수 「질문으로 완성하는 AI 수업 영상」. 그림은 이 매뉴얼에 맞게 새로 그렸어요."},
-    {"id": "github", "title": "GitHub 제대로 쓰기", "short": "GitHub", "color": "github",
+     "source": "출처: ray수학. 그림은 이 매뉴얼에 맞게 새로 그렸어요."},
+    {"id": "github", "tab": "GitHub", "title": "GitHub 제대로 쓰기", "short": "GitHub", "color": "github",
      "note": "저장소·버전·Pages·Actions·DB·키 관리까지.",
      "goal": "이 사이트 같은 웹앱을 내 GitHub에 올리고, 자동으로 배포하고, 구글 시트와 연결하고, 키를 안전하게 관리합니다."},
 ]
 
-LADDER = ["스킬 하나 설치", "요청문 한 번", "결과 보고 고치기", "내 스킬로 저장", "다음 영상은 한 줄로"]
 
 # status: ready = 매뉴얼 있음, soon = 준비 중
 CARDS = [
@@ -48,7 +53,20 @@ CARDS = [
     {"id": "diagram", "course": "skills", "no": "12", "title": "수업 도식 그리기: Excalidraw", "result": "개념 설명 몇 줄 → 손그림 느낌의 도식. 마우스로 고쳐 PNG·SVG로 저장해요.", "time": "15분", "level": 1, "cost": "무료", "tool": "어느 AI든 + excalidraw.com", "uses": ["excalidraw", "excalidraw-mcp"], "tags": ["도식", "그림", "excalidraw", "mermaid", "개념도"]},
     {"id": "agent-team", "course": "skills", "no": "13", "title": "에이전트 팀 꾸리기: harness", "result": "반복되는 큰 일 한 줄 → 조사·작성·검수로 역할이 나뉜 AI 팀 파일. 써 보고 회고로 고쳐요.", "time": "30분", "level": 3, "cost": "무료(사용량 많음)", "tool": "Claude Code (harness 플러그인)", "uses": ["harness", "claude-code"], "tags": ["에이전트", "팀", "하네스", "harness", "자동화"]},
 
-    # 학교 업무 하네스 (ray수학 연수 2)
+    # 수업 웹앱
+    {"id": "app-sim", "course": "app", "no": "1", "title": "검증표부터 쓰고 수업 시뮬레이터 만들기", "result": "단원 하나 → 슬라이더·그래프 시뮬레이터(HTML 한 파일). '이 값이면 이 결과' 검증표로 계산까지 확인.", "time": "30분", "level": 2, "cost": "무료", "tool": "Claude 앱 · Claude Code · Codex", "uses": ["claude-app", "claude-code"], "tags": ["시뮬레이터", "웹앱", "검증표", "효소", "생명과학"]},
+    {"id": "app-quiz", "course": "app", "no": "2", "title": "형성평가 퀴즈 웹앱 만들기", "result": "단원 하나 → 휴대폰에서 열리는 5문항 퀴즈. 정답·해설, 점수, 오답만 다시 풀기까지.", "time": "30분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex · Claude 앱", "uses": ["claude-code", "frontend-design"], "tags": ["퀴즈", "형성평가", "웹앱"]},
+    {"id": "app-fix", "course": "app", "no": "3", "title": "만든 웹앱 오류 고치기", "result": "'단추가 안 눌려요' → 원인 한 곳만 고친 웹앱과 고친 기록.", "time": "20분", "level": 2, "cost": "무료", "tool": "Claude Code · Codex", "uses": ["claude-code", "github"], "tags": ["오류", "버그", "콘솔", "고치기"]},
+    {"id": "app-share", "course": "app", "no": "4", "title": "학생에게 웹앱 나눠 주기", "result": "다 만든 웹앱 → 점검을 마치고 주소·QR로 학생 기기에서 바로 열기.", "time": "20분", "level": 1, "cost": "무료", "tool": "GitHub Pages", "uses": ["github-pages", "claude-code"], "tags": ["배포", "qr", "pages", "학생"]},
+
+    # 논문·R&E
+    {"id": "rs-search", "course": "research", "no": "1", "title": "질문 카드와 검색식 만들기", "result": "막연한 관심 주제 → 질문 카드, PubMed 검색식, 검색 기록표 첫 줄.", "time": "25분", "level": 1, "cost": "무료", "tool": "Claude 앱 + PubMed", "uses": ["claude-app", "pubmed"], "tags": ["논문", "검색식", "pubmed", "pico", "r&e"]},
+    {"id": "rs-read", "course": "research", "no": "2", "title": "영어 논문 한 편 제대로 읽기", "result": "논문 한 편 → 원문 위치가 붙은 10칸 요약과 '주장의 강도 사다리', 학생용 읽기 자료 초안.", "time": "25분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app", "pubmed"], "tags": ["논문", "읽기", "요약", "수업 자료"]},
+    {"id": "rs-refcheck", "course": "research", "no": "3", "title": "참고문헌 진짜인지 확인하기", "result": "AI·학생이 가져온 문헌 목록 → 있는가·서지·그 말을 하는가·철회를 확인한 표.", "time": "20분", "level": 2, "cost": "무료", "tool": "Claude 앱 · Claude Code", "uses": ["claude-app", "crossref"], "tags": ["참고문헌", "인용", "doi", "crossref", "환각"]},
+    {"id": "rs-review", "course": "research", "no": "4", "title": "근거가 묶인 미니 리뷰 쓰기", "result": "찾고 읽은 논문들 → 문장마다 근거 논문이 붙은 미니 리뷰 초안과 AI 사용 공개 문구.", "time": "40분", "level": 3, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app"], "tags": ["리뷰", "종합 표", "prisma", "논문"]},
+    {"id": "rs-rne", "course": "research", "no": "5", "title": "학생 R&E를 대신 쓰지 않고 지도하기", "result": "AI는 튜터로만, 학생에게는 AI 사용 기록표가 남는 선행 연구 지도 흐름.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app", "grill-me"], "tags": ["r&e", "지도", "기록표", "연구 윤리"]},
+
+    # 학교 업무 하네스 (출처: ray수학)
     {"id": "w-install", "course": "work", "no": "1", "title": "교사용 업무 하네스 설치하기", "result": "ZIP 하나 받아 Codex에 '설치해줘.' 한마디 → 한글 문서를 읽고 고치고 저장할 준비가 된 업무 폴더.", "time": "20분", "level": 1, "cost": "무료(Codex는 유료 요금제)", "tool": "Codex 앱 (Windows)", "uses": ["teacher-harness", "codex-app"], "tags": ["하네스", "설치", "한글", "hwpx", "업무", "ray수학"]},
     {"id": "w-fill", "course": "work", "no": "2", "title": "작년 문서에 올해 내용 채우기", "result": "작년 안내문·공문(.hwpx) + 올해 메모 → 서식은 그대로, 내용만 바뀐 한글 초안.", "time": "25분", "level": 1, "cost": "무료(Codex는 유료 요금제)", "tool": "Codex 앱 + 업무 하네스", "uses": ["teacher-harness", "codex-app"], "tags": ["공문", "안내문", "한글", "양식", "준비물표"]},
     {"id": "w-skill", "course": "work", "no": "3", "title": "내 반복 업무를 스킬로 만들고 다시 쓰기", "result": "다음 주에도 할 일 하나 → SKILL.md 한 장. 다른 자료로 다시 돌려 빠진 확인 규칙까지 채워요.", "time": "30분", "level": 2, "cost": "무료(앱은 유료 요금제)", "tool": "Codex · Claude Code", "uses": ["skill-creator", "codex-app", "claude-code"], "tags": ["스킬", "skill.md", "반복 업무", "재사용"]},
@@ -85,6 +103,7 @@ AREAS = [
     {"id": "video", "name": "영상·음성"},
     {"id": "github", "name": "GitHub·배포"},
     {"id": "harness", "name": "하네스·에이전트"},
+    {"id": "research", "name": "논문·연구"},
     {"id": "guide", "name": "활용 매뉴얼·자료"},
     {"id": "etc", "name": "기타"},
 ]
@@ -101,7 +120,7 @@ TOOLS = [
      "desc": "대화창에서 파일을 만들고(PPT·워드·엑셀), 내 컴퓨터 폴더를 연결해 일하는 Claude 앱. Code 탭에서 Claude Code도 쓸 수 있어요.",
      "make": "발표자료, 보고서, 웹앱, 스킬"},
     {"id": "codex-app", "name": "Codex 앱", "kind": "앱", "area": "basic", "url": "https://openai.com/codex/", "cost": "유료 요금제",
-     "desc": "OpenAI의 코딩·작업 에이전트 앱. 폴더를 프로젝트로 추가하고 새 채팅에서 일을 맡깁니다. ray수학 연수의 영상 코스가 이 앱 기준이에요.",
+     "desc": "OpenAI의 코딩·작업 에이전트 앱. 폴더를 프로젝트로 추가하고 새 채팅에서 일을 맡깁니다. 이 매뉴얼의 영상 코스가 이 앱 기준이에요.",
      "make": "수업 영상, 웹앱, 스킬"},
     {"id": "claude-code", "name": "Claude Code", "kind": "앱", "area": "basic", "repo": "anthropics/claude-code", "url": "https://code.claude.com/docs/ko/overview", "cost": "유료 요금제",
      "desc": "폴더 안의 파일을 직접 읽고 고치고, 명령을 실행하고, GitHub에 올리는 Claude. 데스크톱 앱의 Code 탭·터미널·VS Code에서 씁니다.",
@@ -164,6 +183,12 @@ TOOLS = [
     {"id": "ui-ux-pro-max", "name": "UI UX Pro Max", "kind": "스킬", "area": "design", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "stars": "152k", "cost": "무료",
      "desc": "화면 스타일·색 조합·글꼴 짝·차트 종류를 골라 주는 디자인 지식 스킬.", "make": "디자인 방향 정하기, 색·글꼴 조합",
      "install": inst("https://github.com/nextlevelbuilder/ui-ux-pro-max-skill")},
+    {"id": "pubmed", "name": "PubMed (고급 검색·Claude 커넥터)", "kind": "서비스", "area": "research", "url": "https://pubmed.ncbi.nlm.nih.gov/advanced/", "cost": "무료",
+     "desc": "미국 국립의학도서관의 생명과학·의학 논문 데이터베이스. 고급 검색에 검색식을 넣고 결과를 CSV로 저장합니다. Claude 앱의 PubMed 커넥터로 같은 검색을 교차 확인할 수 있어요.", "make": "검색 기록표, 논문 목록",
+     "links": [{"label": "MeSH Browser", "url": "https://meshb.nlm.nih.gov"}]},
+    {"id": "crossref", "name": "Crossref", "kind": "서비스", "area": "research", "url": "https://search.crossref.org/", "cost": "무료",
+     "desc": "논문 DOI의 서지 기록을 모은 곳. DOI로 제목·저자·연도·철회(Retraction) 여부를 확인합니다. AI 앱이 API(api.crossref.org)로 목록을 한꺼번에 조회할 수도 있어요.", "make": "참고문헌 확인표",
+     "links": [{"label": "API", "url": "https://api.crossref.org"}]},
     {"id": "excalidraw", "name": "Excalidraw", "kind": "서비스", "area": "design", "repo": "excalidraw/excalidraw", "url": "https://excalidraw.com/", "stars": "134.5k", "cost": "무료",
      "desc": "손그림 느낌의 도식을 그리는 화이트보드. 웹에서 바로 씁니다.", "make": "수업 도식, 개념도",
      "links": [{"label": "GitHub", "url": "https://github.com/excalidraw/excalidraw"}]},
@@ -194,17 +219,17 @@ TOOLS = [
      "desc": "대본을 AI 목소리로 만드는 내 컴퓨터용 앱(Windows·macOS·Linux). 그래픽카드가 없어도 느리지만 됩니다.", "make": "내레이션, 더빙",
      "install": "VoiceStudio를 공식 설치 안내대로 설치해줘.\nhttps://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md\n설치 뒤 한국어 목소리 두 개로 같은 문장을 만들어 비교할 수 있게 해줘."},
     {"id": "omnivoice", "name": "OmniVoice", "kind": "음성 모델", "area": "video", "repo": "k2-fsa/OmniVoice", "url": "https://github.com/k2-fsa/OmniVoice", "cost": "무료",
-     "desc": "음질이 좋은 대신 느리고 메모리를 많이 쓰는 음성 모델. 연수 기록에서 10초 음성에 약 34~41초 걸렸고, 메모리 부족으로 실패한 적도 있어요."},
+     "desc": "음질이 좋은 대신 느리고 메모리를 많이 쓰는 음성 모델. ray수학 기록에서 10초 음성에 약 34~41초 걸렸고, 메모리 부족으로 실패한 적도 있어요."},
     {"id": "supertonic", "name": "Supertonic", "kind": "음성 모델", "area": "video", "repo": "supertone-inc/supertonic", "url": "https://github.com/supertone-inc/supertonic", "cost": "무료",
-     "desc": "가볍고 빠른 음성 모델. 연수 기록에서 10초 음성에 약 9.6초."},
+     "desc": "가볍고 빠른 음성 모델. ray수학 기록에서 10초 음성에 약 9.6초."},
     {"id": "video-shotcraft", "name": "video-shotcraft", "kind": "스킬", "area": "video", "repo": "Vincentwei1021/video-shotcraft", "url": "https://github.com/Vincentwei1021/video-shotcraft", "cost": "무료",
-     "desc": "영상 장면 구성(샷) 예제를 담은 저장소. 연수에서 '주소를 알 때' 예로 쓴 레포예요.", "install": "이 레포를 받아 예제를 지금 영상에 적용해줘.\nhttps://github.com/Vincentwei1021/video-shotcraft\n받았다는 말 대신, 바뀐 장면을 미리보기로 보여줘."},
+     "desc": "영상 장면 구성(샷) 예제를 담은 저장소. ray수학 예시에서 '주소를 알 때' 예로 쓴 레포예요.", "install": "이 레포를 받아 예제를 지금 영상에 적용해줘.\nhttps://github.com/Vincentwei1021/video-shotcraft\n받았다는 말 대신, 바뀐 장면을 미리보기로 보여줘."},
     {"id": "canva", "name": "Canva", "kind": "서비스", "area": "video", "url": "https://www.canva.com/", "cost": "무료~유료",
      "desc": "웹에서 영상을 자르고 자막·음성을 맞추는 편집 서비스. 교사용 무료 요금제가 있어요.", "links": [{"label": "영상 편집 도움말", "url": "https://www.canva.com/help/"}]},
     {"id": "magnific", "name": "Magnific API", "kind": "API(유료)", "area": "video", "url": "https://www.magnific.ai/", "cost": "유료",
-     "desc": "이미지·영상 생성 서비스. API 키를 연결하면 AI 앱이 대신 생성 요청을 보냅니다. 연수 기록: 5초 영상 1개 약 3분, 예상 3,500크레딧(1080p).", "make": "수업 영상 속 짧은 생성 장면"},
+     "desc": "이미지·영상 생성 서비스. API 키를 연결하면 AI 앱이 대신 생성 요청을 보냅니다. ray수학 기록: 5초 영상 1개 약 3분, 예상 3,500크레딧(1080p).", "make": "수업 영상 속 짧은 생성 장면"},
     {"id": "higgsfield", "name": "Higgsfield", "kind": "서비스", "area": "video", "url": "https://higgsfield.ai/", "cost": "유료",
-     "desc": "이미지·영상 생성 서비스. Blender로 잡은 3D 구도를 생성 영상으로 바꾸는 연동이 공개돼 있지만, 연수에서는 'PC 연동 미검증'으로 소개됐어요."},
+     "desc": "이미지·영상 생성 서비스. Blender로 잡은 3D 구도를 생성 영상으로 바꾸는 연동이 공개돼 있지만, ray수학 예시에서는 'PC 연동 미검증'으로 소개됐어요."},
     {"id": "blender", "name": "Blender", "kind": "프로그램", "area": "video", "url": "https://www.blender.org/", "cost": "무료",
      "desc": "무료 3D 프로그램. 장면 구도·동작을 먼저 잡는 데 씁니다."},
 
