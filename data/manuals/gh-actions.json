@@ -1,0 +1,91 @@
+{
+ "result": {
+  "big": "올릴 때마다 <b>로봇이 검사하고 사이트를 다시 만들어</b> 줍니다. 깨진 채로 학생에게 가는 일이 없어요.",
+  "sub": "정해진 시간마다 데이터를 새로 받아 오는 일(매일 아침 시세·뉴스 갱신)도 같은 방법이에요.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/actions-flow.svg",
+   "caption": "언제(on) → 어디서(runs-on) → 무엇을(steps). 결과는 Actions 탭에 ✓ 또는 ✗"
+  }
+ },
+ "prep": [
+  {
+   "t": "Pages가 켜진 내 저장소",
+   "d": "4번 카드"
+  },
+  {
+   "t": "AI 앱"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Actions 탭에서 결과 읽는 법",
+   "do": [
+    "저장소 [[Actions]] 탭 → 실행 목록. 초록 ✓ 성공, 빨강 ✗ 실패, 노랑 ● 진행 중.",
+    "하나를 누르고 단계 이름을 누르면 무슨 일이 있었는지 기록이 펼쳐져요."
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/actions.mp4",
+    "caption": "Actions 탭 → 실행 하나 → 단계별 기록"
+   }
+  },
+  {
+   "title": "설정 파일의 생김새",
+   "do": [
+    "`.github/workflows/이름.yml` 파일 하나가 자동 작업 하나예요."
+   ],
+   "copy": [
+    {
+     "label": "예: 올릴 때마다 JSON 검사",
+     "code": true,
+     "text": "name: 매뉴얼 검사\non:\n  push:\n    branches: [main]\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: JSON 문법 검사\n        run: python3 tools/check.py"
+    }
+   ],
+   "tip": {
+    "kind": "info",
+    "text": "<b>on</b> 언제 실행할지(push, 매일 몇 시 schedule, 수동 workflow_dispatch) · <b>runs-on</b> 어떤 컴퓨터에서 · <b>steps</b> 할 일 순서"
+   }
+  },
+  {
+   "title": "AI에게 만들게 합니다",
+   "copy": [
+    {
+     "label": "검사 자동화 요청",
+     "text": "이 저장소에 GitHub Actions를 만들어줘.\nmain에 올릴 때마다 {{검사할 것|모든 JSON 문법과, 매뉴얼이 가리키는 그림·영상 파일이 실제로 있는지}} 검사하고,\n실패하면 어느 파일 몇 번째 줄인지 알 수 있게 메시지를 남겨줘."
+    }
+   ]
+  },
+  {
+   "title": "일부러 실패시켜 봅니다",
+   "do": [
+    "JSON 파일에 쉼표 하나를 지우고 올립니다.",
+    "Actions 탭에 빨강 ✗가 뜨고, 기록에 어느 줄인지 나오는지 확인.",
+    "되돌려 올리면 다시 초록 ✓."
+   ],
+   "see": "깨진 내용이 올라가면 바로 알 수 있다는 걸 눈으로 확인합니다."
+  },
+  {
+   "title": "정해진 시간에 실행하기 (선택)",
+   "copy": [
+    {
+     "label": "예약 실행",
+     "code": true,
+     "text": "on:\n  schedule:\n    - cron: '0 21 * * *'   # 매일 한국시간 06:00 (UTC 21:00)\n  workflow_dispatch:       # Actions 탭의 'Run workflow' 버튼으로도 실행"
+    }
+   ],
+   "tip": {
+    "kind": "warn",
+    "text": "cron 시간은 <b>세계 표준시(UTC)</b>예요. 한국 시간에서 9시간을 빼세요."
+   }
+  }
+ ],
+ "trouble": [
+  {
+   "q": "빨간 ✗가 계속 떠요",
+   "a": "실패한 실행을 눌러 빨간 단계의 기록을 복사해 AI에게 주세요: '이 Actions 오류를 고쳐줘'."
+  }
+ ],
+ "source": "이 사이트(AI 사용설명서)가 바로 이 카드들의 방법으로 만들어졌어요. [저장소](https://github.com/hangseokemail-spec/ai-manual)를 열어 같이 보면 이해가 빨라요. · [GitHub Actions 문서](https://docs.github.com/ko/actions)",
+ "id": "gh-actions"
+}

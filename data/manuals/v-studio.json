@@ -1,0 +1,68 @@
+{
+ "result": {
+  "big": "방금 만든 영상을 <b>Remotion 화면에서 열어</b> 제목 위치·크기·색을 마우스로 고치고 MP4로 저장합니다.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/remotion-studio.svg",
+   "caption": "Remotion Studio 화면 구성 ①~⑥"
+  }
+ },
+ "prep": [
+  {
+   "t": "Remotion으로 만든 영상 프로젝트",
+   "tool": "remotion"
+  }
+ ],
+ "steps": [
+  {
+   "title": "AI에게 Studio를 열어 달라고 합니다",
+   "copy": [
+    {
+     "label": "열기 요청",
+     "text": "방금 만든 영상을 Remotion에서 열어줘.\n미리보기 서버를 켜고 이 앱(또는 브라우저)에서 보여줘."
+    }
+   ],
+   "see": "브라우저에 Remotion Studio 화면이 열립니다."
+  },
+  {
+   "title": "화면 여섯 곳을 익힙니다",
+   "do": [
+    "① 목록: 가로·세로 버전 고르기",
+    "② 화면: 지금 장면",
+    "③ ▶: 재생·멈춤",
+    "④ 타임바: 시점 옮기기",
+    "⑤ 트랙: 배경·제목·음성 층",
+    "⑥ [[Render]]: MP4로 저장"
+   ]
+  },
+  {
+   "title": "제목을 눌러 오른쪽에서 고칩니다",
+   "do": [
+    "제목을 누르면 파란 테두리가 생겨요. 끌어서 위치를 옮깁니다.",
+    "오른쪽 [[Scale]]은 크기, [[Color]]는 글자색, [[Text align]]은 정렬."
+   ],
+   "tip": {
+    "kind": "info",
+    "text": "회색으로 막힌 값은 코드에서 정해진 값이에요. 그런 건 AI에게 맡기세요."
+   }
+  },
+  {
+   "title": "회색 값과 '지금 바꾼 것 저장'은 AI에게",
+   "copy": [
+    {
+     "label": "저장 요청",
+     "text": "오프닝 제목을 10% 줄이고, 내가 지금 바꾼 위치까지 코드에 저장해줘."
+    }
+   ]
+  },
+  {
+   "title": "Render로 MP4를 저장합니다",
+   "do": [
+    "⑥ [[Render]] → 형식 MP4 → 저장 위치 확인 → 시작.",
+    "저장된 파일을 다시 열어 소리·자막을 확인합니다."
+   ]
+  }
+ ],
+ "source": "ray수학 연수 「질문으로 완성하는 AI 수업 영상」(교사를 위한 Codex · grill-me · Remotion · VoiceStudio). 요청문은 연수 내용을 바탕으로 다듬었고 그림은 새로 그렸습니다. · [Remotion 문서](https://www.remotion.dev/docs)",
+ "id": "v-studio"
+}

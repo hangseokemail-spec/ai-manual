@@ -1,0 +1,58 @@
+# AI 사용설명서
+
+https://hangseokemail-spec.github.io/ai-manual/ — 처음 하는 사람도 번호대로 따라 하는 AI 활용 매뉴얼 웹앱.
+
+> 대단해 보이는 것도, 카드 한 장씩이면 됩니다.
+
+카드 하나 = 30분 안팎의 결과물 하나. 카드를 열면 **이걸 하면 무엇을 얻는지**가 먼저 나오고, 준비물 → 따라하기(복사 버튼 요청문, 20초 이내 화면 녹화) → 더 잘하기 → 막혔을 때 순서로 이어집니다.
+
+## 코스 (2026-11-25)
+
+| 코스 | 카드 | 내용 |
+|---|---|---|
+| 처음이라면 여기부터 | 4 | 작업 폴더, 스킬 설치 3가지, 요청문 고치기, API 키 |
+| 실무 스킬로 일 끝내기 | 8 (+준비 중 4) | PPT, 엑셀+워드, 한글(코난쌤 hwpx-skill), 상장 일괄, skill-creator, 디자인, grill-me, 매트포콕 스킬 |
+| AI 수업 영상 만들기 | 9 | ray수학 연수 「질문으로 완성하는 AI 수업 영상」 바탕. 그림은 새로 그림 |
+| GitHub 제대로 쓰기 | 8 | 저장소 읽기, 폴더 뜻, 버전·릴리스, Pages, Actions, 구글 시트 DB, 키 관리, AI와 GitHub |
+
+도구·스킬 도서관(`#/lib`)에는 카드에서 쓴 도구와 함께 볼 자료(Claude 활용 매뉴얼, 하네스, 디자인, 한글 스킬) 51개가 있고, '쓴 곳'은 카드에서 자동으로 거꾸로 찾아 보여 줍니다.
+
+## 구조
+
+```
+index.html                 앱 껍데기 (석스 가판대 단추 한 줄 포함 — 지우지 마세요)
+assets/app.js              대시보드·카드·한 단계씩 보기·도서관 화면
+assets/app.css             디자인 (밝은·어두운 화면)
+assets/config.js           SHEET_API (구글 시트 연결 주소, 비워 두면 시트 없이 동작)
+data/catalog.json          코스·카드 목록      ← tools/build.py 가 만듦
+data/tools.json            도구·스킬 도서관     ← tools/build.py 가 만듦
+data/manuals/<id>.json     카드 하나의 매뉴얼   ← tools/build.py 가 만듦
+tools/content/*.py         ★ 원본: 카드 목록(catalog.py)과 매뉴얼(m_basic·m_skills·m_video·m_github)
+tools/build.py             원본 → data/*.json (없는 그림·영상은 빼고 경고)
+tools/figs.py              설명 그림(SVG) → media/fig/
+tools/mkvideo.py           화면 캡처 여러 장 → 20초 이내 mp4 (정지 2초 초과 없음, 클릭 표시·자막)
+tools/check.py             검사 (JSON, 파일 참조, 영상 길이, 키 노출)
+media/fig/*.svg            설명 그림
+media/video/*.mp4|jpg      화면 녹화와 썸네일
+apps-script/Code.gs        구글 시트 연결(피드백 쓰기, 추가 자료 읽기)
+.github/workflows/check.yml 올릴 때마다 검사
+```
+
+## 고치는 법
+
+1. `tools/content/` 의 파이썬 파일에서 글을 고칩니다(카드 = `catalog.py`의 `CARDS`, 매뉴얼 = `m_*.py`의 `M["카드id"]`).
+2. `python3 tools/build.py` → `python3 tools/check.py`
+3. 커밋·푸시하면 Pages가 1~10분 뒤 반영합니다.
+
+글 안에서 쓸 수 있는 표시: `**굵게**`, `` `코드` ``, `[[버튼 이름]]`, `{{kbd:Ctrl}}`, `[링크](주소)`.
+요청문 속 `{{이름|기본값}}`은 화면에서 입력칸이 되고, 입력값이 요청문에 들어갑니다.
+
+## 구글 시트 연결 (선택)
+
+카드 아래 '따라 했어요/막혔어요'를 시트에 모으고, 시트 '추가자료' 탭에 적은 자료를 도서관에 띄웁니다.
+방법은 카드 **GitHub 6 · 구글 시트를 DB로**와 `apps-script/Code.gs` 맨 위 설명을 따르세요. 연결 주소는 `assets/config.js`의 `SHEET_API`.
+
+## 출처
+
+- 영상 코스: ray수학 연수 「질문으로 완성하는 AI 수업 영상」(교사를 위한 Codex · grill-me · Remotion · VoiceStudio). 연수 자료의 그림·화면은 쓰지 않았습니다.
+- 각 도구·스킬의 저작권과 라이선스는 해당 저장소에 있습니다. 별 수·가격은 2026-11-25 확인 기준.

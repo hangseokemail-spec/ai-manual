@@ -1,0 +1,97 @@
+{
+ "result": {
+  "big": "'AI가 만든 티'가 나던 학교 웹앱 → <b>색·글꼴·여백이 정돈된 화면</b>. 전·후를 나란히 비교합니다.",
+  "sub": "공식 frontend-design 스킬 + 디자인 규칙 파일(DESIGN.md) + 점검 스킬(impeccable)을 차례로 씁니다.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/design-flow.svg",
+   "caption": "진단 → 분위기 고르기(DESIGN.md) → 다시 만들기 → 점검·마무리"
+  }
+ },
+ "prep": [
+  {
+   "t": "고칠 웹앱 폴더",
+   "d": "내가 만든 HTML 웹앱(시뮬레이터, 안내 페이지 등)"
+  },
+  {
+   "t": "Claude Code 또는 Codex",
+   "tool": "claude-code"
+  },
+  {
+   "t": "frontend-design 스킬",
+   "tool": "frontend-design"
+  },
+  {
+   "t": "impeccable (선택)",
+   "tool": "impeccable"
+  }
+ ],
+ "steps": [
+  {
+   "title": "지금 화면을 찍어 두고 진단부터 받습니다",
+   "copy": [
+    {
+     "label": "진단 요청",
+     "text": "이 폴더의 웹앱을 브라우저로 열어 PC·휴대폰 크기 화면을 찍어 'before' 폴더에 저장해줘.\n그리고 디자인 문제를 중요한 순서로 5개만 알려줘(글자 크기, 색 대비, 여백, 정렬, 'AI가 만든 티').\n아직 고치지는 마."
+    }
+   ],
+   "see": "before 폴더에 화면 그림 2장과 문제 5가지 목록."
+  },
+  {
+   "title": "원하는 분위기를 DESIGN.md로 고릅니다",
+   "why": "'예쁘게'는 기준이 없어요. 유명 사이트의 디자인 규칙을 정리한 파일을 고르면 AI가 그 분위기를 따라 합니다.",
+   "do": [
+    "[awesome-design-md](https://github.com/VoltAgent/awesome-design-md)에서 마음에 드는 사이트 폴더를 엽니다.",
+    "그 안의 `DESIGN.md` 주소를 복사합니다."
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/design-md.mp4",
+    "caption": "awesome-design-md에서 사이트 하나를 골라 DESIGN.md를 찾는 과정"
+   }
+  },
+  {
+   "title": "그 규칙으로 다시 만들게 합니다",
+   "copy": [
+    {
+     "label": "다시 만들기",
+     "text": "frontend-design 스킬을 써서 이 웹앱의 디자인을 바꿔줘.\n분위기 기준: {{DESIGN.md 주소|https://github.com/VoltAgent/awesome-design-md 에서 고른 DESIGN.md}} (프로젝트 폴더에 받아 두고 따라줘)\n- 기능과 글 내용은 바꾸지 마\n- 학생이 휴대폰으로 볼 때 글자 16px 이상\n- 다 되면 같은 크기로 'after' 화면을 찍어 before와 나란히 보여줘"
+    }
+   ],
+   "see": "before·after 비교 그림이 나옵니다."
+  },
+  {
+   "title": "점검 스킬로 마무리합니다",
+   "copy": [
+    {
+     "label": "impeccable 점검",
+     "text": "impeccable 스킬로 지금 화면을 점검(audit)해줘. 'AI가 만든 티'가 나는 곳과 접근성 문제를 찾아 고치고, 고친 전·후를 보여줘."
+    }
+   ],
+   "do": [
+    "impeccable이 없다면 [[도구·스킬 도서관]]의 설치 요청문으로 먼저 설치합니다."
+   ]
+  },
+  {
+   "title": "학생 눈으로 확인합니다",
+   "do": [
+    "휴대폰으로 직접 열어 봅니다.",
+    "버튼이 손가락으로 누르기 쉬운지, 글자가 읽히는지, 어두운 화면 설정에서도 보이는지."
+   ]
+  }
+ ],
+ "better": [
+  {
+   "sym": "색이 너무 많아 산만해요",
+   "ask": "강조색은 한 가지만 남기고, 나머지는 회색 계열로 바꿔줘. 강조색은 '눌러야 하는 것'에만 써줘.",
+   "chg": "눈이 갈 곳이 분명해져요."
+  },
+  {
+   "sym": "다 예쁜데 우리 학교 느낌이 아니에요",
+   "ask": "우리 학교 상징색 {{학교 색|#1d4e89}}을 강조색으로 하고, DESIGN.md의 나머지 규칙은 유지해줘.",
+   "chg": "분위기는 살리고 정체성은 우리 것."
+  }
+ ],
+ "source": "[frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) · [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) · [impeccable](https://github.com/pbakaus/impeccable) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)",
+ "id": "design"
+}

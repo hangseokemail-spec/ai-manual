@@ -1,0 +1,119 @@
+{
+ "result": {
+  "big": "GitHub에 있는 스킬을 내 AI에 들여서 <b>'○○ 스킬로 해줘' 한 줄</b>로 그 일을 시킵니다.",
+  "sub": "스킬 = AI용 업무 매뉴얼 폴더. 핵심은 SKILL.md 파일 하나예요.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/skill-anatomy.svg",
+   "caption": "스킬 폴더의 구조와 설치하는 세 가지 길"
+  }
+ },
+ "prep": [
+  {
+   "t": "0-1 카드를 끝낸 AI 앱",
+   "d": "폴더가 연결된 상태"
+  },
+  {
+   "t": "설치할 스킬의 GitHub 주소",
+   "d": "이 카드에서는 매트포콕의 grill-me로 연습합니다.",
+   "tool": "grill-me"
+  }
+ ],
+ "steps": [
+  {
+   "title": "스킬 폴더 주소를 찾습니다",
+   "why": "스킬은 GitHub 저장소 안의 'SKILL.md가 들어 있는 폴더'예요. 저장소 첫 화면이 아니라 그 폴더 주소를 집어 와야 정확합니다.",
+   "do": [
+    "[mattpocock/skills](https://github.com/mattpocock/skills)를 엽니다.",
+    "[[skills]] → [[productivity]] → [[grill-me]] 폴더 순서로 누릅니다.",
+    "안에 `SKILL.md`가 있으면 맞는 폴더예요. 브라우저 주소창의 주소를 복사합니다."
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/skillpath.mp4",
+    "caption": "저장소 → skills → productivity → grill-me. SKILL.md가 보이면 그 폴더가 스킬입니다."
+   },
+   "see": "주소가 <code>…/skills/productivity/grill-me</code>로 끝납니다."
+  },
+  {
+   "title": "길 ① AI에게 요청문으로 설치시킵니다 (Claude Code·Codex)",
+   "why": "가장 쉬운 방법이에요. AI가 알맞은 폴더에 받아 넣고, 필요한 프로그램까지 챙깁니다.",
+   "copy": [
+    {
+     "label": "설치 요청문",
+     "text": "이 GitHub 주소의 스킬을 설치해줘.\n{{스킬 주소|https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me}}\n스킬 안에서 다른 스킬을 부르면 그것도 같이 설치해줘.\n설치한 뒤 스킬 목록에 보이는지 확인하고, 이 스킬로 할 수 있는 일을 세 줄로 알려줘."
+    }
+   ],
+   "tip": {
+    "kind": "info",
+    "text": "grill-me의 SKILL.md는 'grilling 스킬을 불러라' 한 줄뿐이에요. 그래서 <b>grilling도 같이</b> 설치해야 동작합니다. 위 요청문의 둘째 줄이 그 일을 해요."
+   },
+   "see": "AI가 '설치했어요' 대신 스킬 목록에 grill-me·grilling이 보인다고 확인해 줍니다."
+  },
+  {
+   "title": "길 ② Claude 앱에 ZIP으로 올립니다 (claude.ai·데스크톱 채팅)",
+   "why": "Claude 앱의 일반 채팅에서 쓰려면 스킬을 ZIP으로 올립니다. Claude Code에는 같은 계정이면 자동으로 따라와요.",
+   "do": [
+    "설정 → [[Capabilities]]에서 '코드 실행 및 파일 생성(Create and edit files)'을 켭니다.",
+    "스킬 폴더를 ZIP으로 만듭니다. GitHub 저장소 첫 화면 [[Code]] → [[Download ZIP]]으로 받은 뒤 필요한 스킬 폴더만 다시 압축하세요.",
+    "[[Customize]] → [[Skills]] → [[+]] → [[Create skill]] → [[Upload a skill]] → ZIP 선택."
+   ],
+   "tip": {
+    "kind": "warn",
+    "text": "ZIP 안에 <b>폴더째</b> 들어 있어야 해요. <code>grill-me.zip → grill-me/SKILL.md</code> (O), <code>grill-me.zip → SKILL.md</code> (X)"
+   },
+   "see": "Skills 목록에 새 스킬이 보이고 켜짐 상태입니다."
+  },
+  {
+   "title": "길 ③ 플러그인 마켓플레이스로 설치합니다 (여러 스킬 묶음)",
+   "why": "스킬이 많은 저장소는 '플러그인'으로 한 번에 들일 수 있어요.",
+   "copy": [
+    {
+     "label": "Claude Code에서 입력",
+     "code": true,
+     "text": "/plugin marketplace add {{저장소|revfactory/harness}}\n/plugin"
+    }
+   ],
+   "do": [
+    "두 번째 줄 `/plugin`을 입력하면 설치할 수 있는 목록이 나와요. 원하는 것을 골라 설치합니다.",
+    "Codex는 `codex plugin marketplace add 저장소` 처럼 씁니다. 저장소 README의 설치 줄을 그대로 따라 하세요."
+   ]
+  },
+  {
+   "title": "써 봅니다",
+   "copy": [
+    {
+     "label": "Claude Code",
+     "code": true,
+     "text": "/grill-me 학급 문집을 웹페이지로 만들고 싶어"
+    },
+    {
+     "label": "Codex",
+     "code": true,
+     "text": "$grill-me 학급 문집을 웹페이지로 만들고 싶어"
+    }
+   ],
+   "see": "AI가 바로 만들지 않고 '누가 볼 건가요?' 같은 질문을 하나씩 던지기 시작합니다."
+  }
+ ],
+ "trouble": [
+  {
+   "q": "스킬을 설치했는데 안 불러져요",
+   "a": "새 대화를 여세요. 스킬 목록은 대화를 시작할 때 읽어요. Claude 앱은 Customize → Skills에서 켜짐인지 확인합니다."
+  },
+  {
+   "q": "남이 만든 스킬, 믿어도 되나요?",
+   "a": "스킬은 AI에게 명령을 주는 파일이라 아무거나 넣으면 안 돼요. 별이 많고 오래 관리된 저장소를 고르고, 설치 전에 '이 SKILL.md가 무엇을 시키는지 위험한 것 없는지 읽어줘'라고 먼저 물어보세요."
+  },
+  {
+   "q": "Download ZIP 버튼이 안 보여요",
+   "a": "저장소 첫 화면(Code 탭)의 초록색 [[Code]] 버튼을 누르면 맨 아래에 있어요. 하위 폴더 화면에서는 안 보입니다."
+  }
+ ],
+ "caution": [
+  "스킬 설치 요청에 <b>비밀번호·API 키</b>를 함께 붙이지 마세요. 키가 필요한 스킬은 [0-4 카드](#/c/keys)의 방법을 씁니다."
+ ],
+ "next": "[요청문 쓰고 고치는 법](#/c/ask-fix)에서 방금 설치한 grill-me를 실제로 써 봅니다.",
+ "source": "[Claude 도움말: 스킬 사용](https://support.claude.com/ko/articles/12512180) · [mattpocock/skills](https://github.com/mattpocock/skills)",
+ "id": "install-skill"
+}

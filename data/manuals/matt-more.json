@@ -1,0 +1,75 @@
+{
+ "result": {
+  "big": "새 개념을 <b>여러 번에 나눠 배우고</b>, 긴 작업을 <b>다음 대화로 넘기고</b>, 남에게 물을 것을 <b>설문지로</b> 만듭니다.",
+  "sub": "매트포콕 productivity 스킬 중 학교 일에 바로 쓰기 좋은 세 가지예요.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/matt.svg",
+   "caption": "teach · handoff · to-questionnaire"
+  }
+ },
+ "prep": [
+  {
+   "t": "매트포콕 productivity 스킬",
+   "d": "도서관의 설치 요청문으로 한 번에",
+   "tool": "mattpocock-skills"
+  }
+ ],
+ "steps": [
+  {
+   "title": "한 번에 설치합니다",
+   "copy": [
+    {
+     "label": "설치 요청문",
+     "text": "이 저장소의 skills/productivity 폴더에 있는 grill-me, grilling, teach, handoff, to-questionnaire, wait-what 스킬을 설치해줘.\nhttps://github.com/mattpocock/skills/tree/main/skills/productivity\n설치 뒤 목록을 보여줘."
+    }
+   ]
+  },
+  {
+   "title": "teach: 새 개념을 여러 번에 나눠 배우기",
+   "why": "지금 폴더를 '공부방'으로 써서 어디까지 배웠는지 기록하며 가르쳐 줘요. 다음에 이어서 배울 수 있어요.",
+   "copy": [
+    {
+     "label": "teach 시작",
+     "code": true,
+     "text": "/teach {{배울 것|GitHub Actions. 나는 GitHub에 파일 올리는 것까지만 할 줄 알아}}"
+    }
+   ],
+   "see": "폴더에 진도 기록 파일이 생기고, 짧은 설명 → 확인 질문 순서로 진행돼요."
+  },
+  {
+   "title": "handoff: 긴 작업을 다음 대화로 넘기기",
+   "why": "대화가 길어지면 AI가 앞 내용을 흐리게 기억해요. 그때 지금까지를 인수인계서로 압축해 새 대화에 넘깁니다.",
+   "copy": [
+    {
+     "label": "handoff",
+     "code": true,
+     "text": "/handoff"
+    }
+   ],
+   "do": [
+    "만들어진 인수인계 문서를 새 대화 첫 메시지에 붙이거나, '이 파일을 읽고 이어서 해줘'라고 합니다."
+   ]
+  },
+  {
+   "title": "to-questionnaire: 남에게 물어야 할 결정을 설문지로",
+   "why": "내가 혼자 정할 수 없는 일(교장·학부모·동료의 결정)을 질문지로 만들어 줘요. 미리 채워 달라고 보내거나 회의에서 같이 채웁니다.",
+   "copy": [
+    {
+     "label": "to-questionnaire",
+     "code": true,
+     "text": "/to-questionnaire {{결정할 것|과학의 날 행사를 운동장에서 할지 강당에서 할지, 예산 범위}}"
+    }
+   ],
+   "see": "선택지와 이유가 적힌 마크다운 설문지가 나옵니다. 한글로 보내려면 hwpx 스킬로 바꿔 달라고 하세요."
+  },
+  {
+   "title": "wait-what: 말이 안 통할 때",
+   "do": [
+    "AI의 설명이 이해가 안 되면 `/wait-what`을 부르세요. 같은 내용을 다른 방식(비유, 그림, 짧게)으로 다시 설명해 줍니다."
+   ]
+  }
+ ],
+ "source": "[mattpocock/skills · productivity](https://github.com/mattpocock/skills/tree/main/skills/productivity) README의 스킬 설명",
+ "id": "matt-more"
+}

@@ -1,0 +1,77 @@
+{
+ "result": {
+  "big": "남이 공개한 저장소에서 <b>README·폴더·파일</b>을 읽고, 필요한 주소를 정확히 집어 옵니다.",
+  "sub": "스킬 설치, 영상 도구 찾기, 내 웹앱 올리기 모두 이 '읽는 힘'에서 시작해요.",
+  "media": {
+   "type": "img",
+   "src": "media/fig/repo-anatomy.svg",
+   "caption": "저장소 첫 화면에서 볼 곳 다섯 군데"
+  }
+ },
+ "intro": "용어 세 개만: **저장소(repository, 레포)** = 프로젝트 폴더 하나. **커밋(commit)** = 저장 기록 한 번. **README** = 그 폴더의 설명서.",
+ "prep": [
+  {
+   "t": "웹 브라우저",
+   "d": "구경만 할 땐 로그인 없어도 돼요."
+  },
+  {
+   "t": "GitHub 계정 (내 것을 올릴 때)",
+   "d": "github.com에서 무료 가입",
+   "tool": "github"
+  }
+ ],
+ "steps": [
+  {
+   "title": "저장소 첫 화면의 다섯 곳을 봅니다",
+   "do": [
+    "① 이름: `만든사람/저장소이름` (예: anthropics/skills)",
+    "② ⭐ Star 수: 많이 쓰는지",
+    "③ 파일 목록 위 줄: 마지막 커밋 시간(최근에 관리되는지)",
+    "④ 오른쪽 About: 한 줄 설명·라이선스",
+    "⑤ 아래 README: 설치·사용법"
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/repo-read.mp4",
+    "caption": "별 수 → 최근 커밋 → 라이선스 → README 순서로 읽기"
+   }
+  },
+  {
+   "title": "폴더를 들어갔다 나오며 길을 익힙니다",
+   "do": [
+    "폴더 이름을 누르면 들어가고, 위쪽 경로(`skills / productivity /`)의 앞 이름을 누르면 나와요.",
+    "왼쪽 [[Files]] 트리를 펼치면 전체 구조가 보입니다."
+   ],
+   "media": {
+    "type": "video",
+    "src": "media/video/anthropic-skills.mp4",
+    "caption": "anthropics/skills → skills → pptx 폴더 → SKILL.md"
+   }
+  },
+  {
+   "title": "파일 하나를 열어 봅니다",
+   "do": [
+    "`.md` 파일은 보기 좋게 정리돼 보여요([[Preview]]). [[Code]]를 누르면 원래 글자가 보입니다.",
+    "[[Raw]]는 내용만 보여 주는 주소. AI에게 파일을 줄 때 이 주소가 편해요."
+   ]
+  },
+  {
+   "title": "필요한 주소를 정확히 복사합니다",
+   "do": [
+    "저장소 주소: `https://github.com/만든사람/저장소`",
+    "폴더 주소: `…/tree/main/폴더경로` (스킬 설치에 씀)",
+    "파일 주소: `…/blob/main/파일경로`"
+   ],
+   "see": "AI에게 '이 주소의 ○○을 설치해줘'라고 정확히 말할 수 있어요."
+  },
+  {
+   "title": "좋은 저장소엔 별을, 관심 있으면 Watch를",
+   "do": [
+    "⭐ [[Star]]: 즐겨찾기. 내 프로필 Stars 목록에 모여요.",
+    "[[Watch]]: 업데이트 알림."
+   ]
+  }
+ ],
+ "next": "[폴더와 파일 이름의 의미](#/c/gh-folders)로 이어집니다.",
+ "id": "gh-start"
+}
