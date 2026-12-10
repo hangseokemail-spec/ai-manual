@@ -32,3 +32,5 @@ https://hangseokemail-spec.github.io/ai-manual/ 은 처음 하는 사람이 번�
 - 저장소의 `apps-script/Code.gs`는 `SHEET_ID = ''`로 둔다. 실제 ID는 Apps Script 편집기에만 적는다.
 - 스크립트를 고치면 [배포 → 배포 관리 → 연필 → 새 버전]으로 다시 배포해야 반영된다(주소는 그대로).
 - 카드를 더하거나 바꾸면 시트 `카드목록` 탭도 같이 맞춘다.
+
+- **본문 문단은 공용 `core/ui/textfit.js` 한 줄로 짠다(지우지 말 것)** — 2026-12-10 석스님 "양쪽 정렬 + 글자 사이 고르게, 앞으로 모든 글". 화면 끝 `<script src="/core/ui/textfit.js?v=3" defer>` 한 줄, 직접 흉내 내지 않는다.
