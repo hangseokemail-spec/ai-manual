@@ -323,7 +323,10 @@
       <div class="lib" style="margin-top:16px">${list.map((t) => itemHTML(t)).join('') || '<p class="empty">찾는 도구가 없어요.</p>'}</div>
       ${footer()}</main>`;
     const li = document.getElementById('lq');
-    li.addEventListener('input', () => { store.set('lq', li.value); const p = li.selectionStart; library(); const n = document.getElementById('lq'); n.focus(); n.setSelectionRange(p, p); });
+    const search = () => { store.set('lq', li.value); const p = li.selectionStart; library(); const n = document.getElementById('lq'); n.focus(); n.setSelectionRange(p, p); };
+    // 한글 조합 중에 화면을 다시 그리면 글자가 깨지므로(ㅎ하한한) 조합이 끝난 뒤에 찾는다
+    li.addEventListener('input', (e) => { if (!e.isComposing) search(); });
+    li.addEventListener('compositionend', search);
     app.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => { store.set('larea', b.dataset.a); library(); }));
     wireCopies(app);
     if (focusId) { const el = document.getElementById('t-' + focusId); if (el) { el.scrollIntoView({ block: 'center' }); el.style.outline = '3px solid var(--accent)'; } } else window.scrollTo(0, 0);
