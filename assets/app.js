@@ -75,6 +75,7 @@
       <span class="no">${esc(co.short || '')} ${esc(c.no || '')}</span>
       <h3>${esc(c.title)}</h3>
       <p class="res">${esc(c.result)}</p>
+      ${c.steps ? `<ol class="steps-in">${c.steps.map((s) => `<li>${rich(s)}</li>`).join('')}</ol>` : ''}
       <div class="meta">
         <span class="pill">${esc(c.time || '')}</span>
         <span class="pill">${levelName(c.level)}</span>
@@ -82,6 +83,9 @@
         ${c.videos ? `<span class="pill vid">▶ 영상 ${c.videos}</span>` : ''}
       </div></a>`;
   }
+
+  // 넓은 화면의 한 줄 카드 수 — 마지막 줄이 비지 않게 장수에 맞춘다
+  function gridCols(n) { return n <= 5 ? n : n === 6 || n === 9 ? 3 : 4; }
 
   function home() {
     const courses = S.catalog.courses;
@@ -107,7 +111,7 @@
         ${co.goal ? `<div class="course-goal"><span class="lab">이 코스를 다 하면</span><span class="goal">${esc(co.goal)}</span>
           ${ready.length > 1 ? `<span class="progress" title="${nDone}/${ready.length} 카드 끝냄"><i style="width:${Math.round(100 * nDone / ready.length)}%"></i></span>` : ''}
           ${co.source ? `<span class="src">${rich(co.source)}</span>` : ''}</div>` : ''}
-        <div class="grid">${cards.map(cardHTML).join('')}</div></section>
+        <div class="grid${cards.length <= 6 ? ' few' : ''}" style="--cols:${gridCols(cards.length)}">${cards.map(cardHTML).join('')}</div></section>
       ${footer()}
     </main>`;
     app.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
@@ -348,9 +352,9 @@
   // ---------- 안내 ----------
   function about() {
     const a = S.catalog.about;
-    app.innerHTML = header('about') + `<main id="main" class="wrap narrow"><section class="hero"><h1>${esc(a.title)}</h1><p>${esc(a.sub)}</p></section>
-      <div class="prose">${a.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.p ? s.p.map((p) => `<p>${rich(p)}</p>`).join('') : ''}${s.li ? `<ul>${s.li.map((l) => `<li>${rich(l)}</li>`).join('')}</ul>` : ''}`).join('')}
-      <h2>내 기록 지우기</h2><p>체크 표시와 빈칸 입력값은 이 기기 브라우저에만 저장돼요(서버로 보내지 않음).</p><button class="navbtn" id="reset">이 기기의 기록 모두 지우기</button></div>
+    app.innerHTML = header('about') + `<main id="main" class="wrap about"><section class="hero"><h1>${esc(a.title)}</h1><p>${esc(a.sub)}</p></section>
+      <div class="prose">${a.sections.map((s) => `<section><h2>${esc(s.h)}</h2>${s.p ? s.p.map((p) => `<p>${rich(p)}</p>`).join('') : ''}${s.li ? `<ul>${s.li.map((l) => `<li>${rich(l)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+      <section><h2>내 기록 지우기</h2><p>체크 표시와 빈칸 입력값은 이 기기 브라우저에만 저장돼요(서버로 보내지 않음).</p><button class="navbtn" id="reset">이 기기의 기록 모두 지우기</button></section></div>
       ${footer()}</main>`;
     document.getElementById('reset').onclick = () => { if (confirm('체크 표시와 입력값을 모두 지울까요?')) { Object.keys(localStorage).filter((k) => k.startsWith('aim:')).forEach((k) => localStorage.removeItem(k)); toast('지웠어요.'); } };
     window.scrollTo(0, 0);

@@ -60,6 +60,7 @@ def main():
                     if p.get("tool") and p["tool"] not in tool_ids:
                         warn.append(f"{c['id']}: 준비물 도구 없음 {p['tool']}")
                 c["videos"] = nvid
+                c["steps"] = [s["title"] for s in m["steps"]]   # 카드 수가 적은 탭은 넓은 화면에서 따라 할 차례를 카드에 보여 준다
                 with open(os.path.join(ROOT, "data", "manuals", c["id"] + ".json"), "w", encoding="utf-8") as f:
                     json.dump(m, f, ensure_ascii=False, indent=1)
         cards.append(c)
