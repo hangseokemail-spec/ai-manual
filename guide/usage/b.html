@@ -1,0 +1,3346 @@
+<p>조사 기준일은 2026-11-22다. 조건 칸에 날짜가 따로 없으면 2026-11-22에 열람·확인한 것이다. 판정은 다섯 단어(확인됨 / 과장(부분 사실 포함) / 확인 불가 / 틀림 / 의견)만 쓴다. "틀림"은 그 주장이 틀렸다는 뜻이고, 본문에서는 흔한 실수로 바로잡았다. 본문에 쓰지 않기로 한 항목은 "본문 미수록"을 붙였다. 리포트 판정을 편집장이 정정한 항목은 조건 칸에 적었다.</p>
+<p>둘째 판(2026-11-22)에서 B.0(둘째 판 편집 때 다시 확인한 것)과 B.8~B.12(8·9장, 저장소, 부록 C, 1~7장 깃허브 절)를 더했다. 첫 판의 B.0은 B.0a로, B.8(확인하지 못한 것)은 B.13으로 옮겼다. 새 표의 번호 머리: R8a(리포트 1 기업), R8b(리포트 2 산업), R9a(리포트 3 세특 규정), R9b(리포트 4 세특 도구), RG5(리포트 5), RG6(리포트 6), RC(리포트 7). 리포트 판정은 그대로 옮겼고, 지시서가 정정한 쪽수는 조건 칸에 적었다. "확인됨(보도)"는 "확인됨"으로 쓰고 조건 칸에 보도 기준임을 적었다.</p>
+<h2>B.0 둘째 판 편집 때 다시 확인한 것(2026-11-22, 편집장 스팟 체크)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장(리포트)</th>
+<th>판정</th>
+<th>확인한 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-1</td>
+<td>1~7장 저장소 별·갱신·라이선스(r5·r6)</td>
+<td>확인됨</td>
+<td>mattpocock/skills 329,807 · 11-19 · MIT / anthropics/skills 198,512 · 11-16 · 저장소 라이선스 표기 없음 / anthropics/knowledge-work-plugins 36,653 · 11-21 · Apache-2.0 / chrisryugj/kordoc 3,090 · 11-21 · MIT / K-Dense-AI/scientific-agent-skills 58,033 · 11-16 · MIT / openai/codex-plugin-cc 35,334 · 07-08 · Apache-2.0 / heygen-com/hyperframes 87,878 · 11-22 · Apache-2.0 / remotion-dev/remotion 74,770 · 11-20 · 자체 라이선스 / obra/superpowers 323,773 · 11-03 · MIT</td>
+</tr>
+<tr>
+<td>B-2</td>
+<td>8·9장·부록 C 저장소(r1·r2·r4·r7)</td>
+<td>확인됨</td>
+<td>anthropics/financial-services 41,441 · 11-12 · Apache-2.0 / OpenBB 75,623 · 11-18(검색 결과의 저장소 이름은 openbq-org/OpenBB, 2020-12-20 생성, 사본 아님, 홈페이지 openbb.co) / NomaDamas/k-skill 8,487 · 11-18 · MIT / hjh010501/neis-counter 148 · 08-08 · MIT / modelcontextprotocol/servers 92,148 · 11-19</td>
+</tr>
+<tr>
+<td>B-3</td>
+<td>금융 저장소의 마켓 이름은 claude-for-financial-services, 플러그인 19개, <code>/earnings</code>·<code>/thesis</code>·<code>/sector</code>·<code>/comps</code>·<code>/dcf</code> 명령이 있다(r1)</td>
+<td>확인됨</td>
+<td>marketplace.json(이름·19개·financial-analysis·equity-research·market-researcher 경로), 명령 파일 다섯 개가 equity-research/commands, financial-analysis/commands에 있음</td>
+</tr>
+<tr>
+<td>B-4</td>
+<td>hyperframes·superpowers·mattpocock-skills·skill-creator가 Anthropic 공식 마켓에 올라 있다(r5·r6)</td>
+<td>확인됨</td>
+<td>claude-plugins-official의 marketplace.json에 네 이름 모두 있음. remotion은 없음(r6 서술과 일치)</td>
+</tr>
+<tr>
+<td>B-5</td>
+<td>K-Dense 보안 보고서: 177개 검사, Critical 32, citation-management·literature-review CRITICAL, paper-lookup·peer-review SAFE(r6)</td>
+<td>확인됨</td>
+<td>docs/security-report.md(2026-11-16 생성): 177개, Critical 32·High 21, 안전 159. citation-management 사유는 "환경변수 접근 + 네트워크 호출" 형태</td>
+</tr>
+<tr>
+<td>B-6</td>
+<td>claude.ai 도움말은 스킬 설명문 200자, 이름 64자(r7)</td>
+<td>확인됨</td>
+<td>도움말 「How to create custom skills」: 이름 최대 64자, 설명 최대 200자. ZIP 맨 위는 스킬 폴더</td>
+</tr>
+<tr>
+<td>B-7</td>
+<td>Agent Skills 사양의 설명문 한도는 1,024자(r7)</td>
+<td>확인됨</td>
+<td>agentskills.io 사양: name 64자, description 1,024자</td>
+</tr>
+<tr>
+<td>B-8</td>
+<td>공식 예시 스킬의 설명문이 200자를 넘는다(r7: doc-coauthoring 428자)</td>
+<td>확인됨</td>
+<td>anthropics/skills의 doc-coauthoring SKILL.md를 직접 셈: 428자. 19개 전체는 다시 세지 않음</td>
+</tr>
+<tr>
+<td>B-9</td>
+<td>openbb-mcp-server 2.0.1, Apache-2.0, 홈페이지 openbb.co(r2)</td>
+<td>확인됨</td>
+<td>PyPI 패키지 정보. Repository 칸은 github.com/OpenBB-finance/OpenBB</td>
+</tr>
+<tr>
+<td>B-10</td>
+<td>2026학년도 기재요령 유의사항 5-다: AI 생성 자료를 서술형 항목에 그대로 입력하는 행위 금지 + 윤문 보조 때 입력 전 확인(r3·r4)</td>
+<td>확인됨</td>
+<td>원문 PDF 인쇄 19쪽. 5-가(허위 기재는 감경 제외), 5-나(학생에게 작성 요구 금지)도 같은 쪽</td>
+</tr>
+<tr>
+<td>B-11</td>
+<td>과목별 세특 500자, 공통과목 1·2 합산 500자, 행특 300자(r3·r4)</td>
+<td>확인됨</td>
+<td>원문 인쇄 208쪽 표와 각주</td>
+</tr>
+<tr>
+<td>B-12</td>
+<td>Byte 규칙: 한글 3, 영문·숫자 1, 엔터 1(r3)</td>
+<td>확인됨</td>
+<td>원문 각주는 인쇄 208쪽. 학생 작성 자료 다섯 가지 문장도 원문에서 확인</td>
+</tr>
+<tr>
+<td>B-12a</td>
+<td>쪽수 207쪽(r4)</td>
+<td>틀림</td>
+<td>원문 각주는 인쇄 208쪽</td>
+</tr>
+<tr>
+<td>B-13</td>
+<td>Claude for Excel은 Pro·Max·Team·Enterprise 정식 제공(r1)</td>
+<td>확인됨</td>
+<td>claude.com 문서 「Use Claude for Excel」: generally available. 믿을 수 있는 파일에만 쓰라는 경고, 2026년 9·10월 윈도 업데이트 뒤 기록 사라짐 안내도 같은 문서</td>
+</tr>
+<tr>
+<td>B-14</td>
+<td>코워크 "Allow network egress"·"Domain allowlist"(r6)</td>
+<td>확인됨</td>
+<td>claude.com 문서 「network access」: 꺼짐이면 anthropic.com·claude.com, Package managers only는 패키지 저장소와 github.com 추가, 커넥터·로컬 MCP에는 적용 안 됨</td>
+</tr>
+<tr>
+<td>B-15</td>
+<td>Remotion: 교육기관은 서면 허가 필요(r6)</td>
+<td>확인됨</td>
+<td>Remotion 라이선스 FAQ: 교육기관·정부·공공기관은 무료 라이선스에 서면 허가 필요, 비영리 단체는 대체로 무료</td>
+</tr>
+<tr>
+<td>B-16</td>
+<td>감사원: 서울 고교 239곳, 교원 803명이 51명 이상에게 같은 내용(r3)</td>
+<td>확인됨</td>
+<td>뉴시스 2026-07-20 기사. 감사 보고서 원문은 미열람(보도 기준)</td>
+</tr>
+<tr>
+<td>B-17</td>
+<td>학생부 상업적 이용 금지 2026-07-29 시행, 위반 시 징역·벌금(r3) / 전북 AI 교육 가이드라인(r3·r4)</td>
+<td>확인됨</td>
+<td>보도 기준(원문 법령·가이드라인은 미열람). 한국교육신문 2026-07-30: 학생부를 취득해 영업 목적으로 거래·이용하면 5년 이하 징역 또는 5천만 원 이하 벌금, 학생이 동의해도 금지. 한국교육신문 2026-08-04: 「전북 AI 리터러시 교육 가이드라인」은 2026-09-01부터 적용하는 권고 기준이고 학생부 등 정성적 기록 작성에 AI 서비스를 쓰지 않도록 함. 편집장이 2026-11-22 두 기사 본문을 열어 확인</td>
+</tr>
+<tr>
+<td>B-18</td>
+<td>k-skill의 SKILL.md는 실행 때 <code>npx -y @nomadamas/k-skill@0 instruct …</code>를 먼저 돌리게 한다(r1·r2·r4) / r4 스크립트가 돈다</td>
+<td>확인됨</td>
+<td>korean-character-count/SKILL.md 원문(자동 생성 껍데기, "required first step"). <code>seteuk_check.py</code>를 가상 두 줄로 실행: "63자 · 157Byte(엔터1) · 확인 필요[대회·수상]" 출력</td>
+</tr>
+<tr>
+<td>B-19</td>
+<td>Vals AI Finance Agent 1위 64.37%(2026-06-04)(r1)</td>
+<td>확인됨</td>
+<td>vals.ai: Claude Opus 4.7 64.37%, 2026-06-04 갱신. "셋 중 하나꼴로 틀린다"는 이 수치의 풀이로 쓸 수 있다. "그 뒤 모델은 확인하지 못했다"를 붙인다</td>
+</tr>
+<tr>
+<td>#</td>
+<td>충돌</td>
+<td>판정</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>B.0a 첫 판 편집장 스팟 체크(2026-11-22)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td>'스타일'이 스킬로 옮겨진다</td>
+<td>확인됨</td>
+<td>리포트 판정 '과장'을 정정. 맞춤 스타일은 자동으로 스킬이 되고 켜기 전까지 꺼져 있다. Concise·Explanatory·Formal은 없어지고 Learning은 스킬로 남는다. 이전이 끝나면 스타일 메뉴가 없어진다. 날짜·요금제 범위는 문서에 없다; 리포트 r2-15</td>
+<td>https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>claude.ai 스킬 설명문 200자, 이름 64자, ZIP 맨 위는 스킬 폴더</td>
+<td>확인됨</td>
+<td>리포트 r2-12, r7-2 · 둘째 판 정정: claude.ai 도움말 200자, 공개 사양(Agent Skills) 1,024자, 공식 예시 doc-coauthoring 428자. 200자 넘는 스킬이 실제로 거부되는지는 확인하지 못했다(지시서 A-3)</td>
+<td>https://support.claude.com/en/articles/12512198-creating-custom-skills</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>'Record a skill'은 Mac 코워크, Pro·Max·Ultra·Team, 약 10분. 채팅·Windows·Free·Enterprise 불가</td>
+<td>확인됨</td>
+<td>리포트 r2-14, r7-8; 같은 문서</td>
+<td>같은 문서</td>
+</tr>
+<tr>
+<td>E04</td>
+<td>코워크·클라우드 세션(클라우드 예약 작업 포함)은 내 컴퓨터 <code>~/.claude/skills/</code>를 읽지 않고 계정에 켠 스킬을 쓴다. 데스크톱 예약 작업은 읽는다</td>
+<td>확인됨</td>
+<td>리포트 r7-6</td>
+<td>https://code.claude.com/docs/en/skills</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>계정 스킬이 Claude Code 터미널로 한 방향 동기화(v2.1.273 이상), 설명+when_to_use 1,536자, SKILL.md 500줄 미만</td>
+<td>확인됨</td>
+<td>리포트 r7-3·4·9, r2-35; 같은 문서</td>
+<td>같은 문서</td>
+</tr>
+<tr>
+<td>E06</td>
+<td>Canva 커넥터의 디자인 생성 도구는 영상을 만들지 못한다</td>
+<td>확인됨</td>
+<td>create-design 설명 끝에 영상·화이트보드는 대상이 아니라고 적혀 있다; 리포트 r6-1; Canva 커넥터 도구 설명(편집장 세션 도구 목록)</td>
+<td>Canva 커넥터 도구 설명(편집장 세션 도구 목록)</td>
+</tr>
+<tr>
+<td>E07</td>
+<td>Canva 커넥터로 MP4 내보내기가 된다(지원 형식 먼저 확인)</td>
+<td>확인됨</td>
+<td>export-design 형식 목록에 mp4가 있고, 지원 형식을 먼저 확인하라고 적혀 있다; 리포트 r6-2; 같은 곳</td>
+<td>같은 곳</td>
+</tr>
+<tr>
+<td>E08</td>
+<td>색맹 예시 (가) 1/4 (나) 1/2 (다) 1/2</td>
+<td>확인됨</td>
+<td>재계산; 리포트 r3 예시 1; 편집장 코드 실행</td>
+<td>편집장 코드 실행</td>
+</tr>
+<tr>
+<td>E09</td>
+<td>하디-바인베르크 검증표(0.04→0.2·0.8·0.32·0.64, 0.09→0.3·0.7·0.42·0.49, 0, 1)</td>
+<td>확인됨</td>
+<td>재계산; 리포트 r3 예시 8; 편집장 코드 실행</td>
+<td>편집장 코드 실행</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>무작위 10개 오류 0개여도 95% 상한 약 26%</td>
+<td>확인됨</td>
+<td>25.9%; 리포트 r3-26; 편집장 코드 실행</td>
+<td>편집장 코드 실행</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>Anthropic 문서의 기본 세 기법, 2만 토큰 넘는 문서에 인용 먼저, "완전히 없애지 못한다"</td>
+<td>확인됨</td>
+<td>리포트 r3-1·2·3</td>
+<td>https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>Claude 2가 RCT 10편·160항목 추출에서 96.3%</td>
+<td>확인됨</td>
+<td>오류 6개, 가장 흔한 것은 빠뜨린 항목 4개; 리포트 r5-10; PMID 38432227</td>
+<td>PMID 38432227</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>Claude 2의 RoB 2 전체 판정 일치 41%, κ 0.22</td>
+<td>확인됨</td>
+<td>RCT 100편, Claude 3으로도 큰 차이 없음; 리포트 r5-11; PMID 41626932</td>
+<td>PMID 41626932</td>
+</tr>
+<tr>
+<td>E14</td>
+<td>제목·초록 선별 민감도 0.73(흉부외과 메타분석 6편)</td>
+<td>확인됨</td>
+<td>특이도 0.99, 원래 프롬프트. 0.98은 전문 선별·사후 수정 프롬프트 값; 리포트 r5-8</td>
+<td>https://jmir.org/2025/1/e67488</td>
+</tr>
+<tr>
+<td>E15</td>
+<td>2023년 연구: GPT-3.5 인용 55%, GPT-4 인용 18%가 가짜</td>
+<td>확인됨</td>
+<td>주제 42개, 인용 636개; 리포트 r3-9, r5-5; PMID 37679503</td>
+<td>PMID 37679503</td>
+</tr>
+<tr>
+<td>E16</td>
+<td>2026 감사: 10개 모델 가짜 인용 11.4~56.8%, 3개 이상 일치 시 95.6%</td>
+<td>확인됨</td>
+<td>프리프린트, 단독 저자; 리포트 r3-11·12</td>
+<td>https://arxiv.org/abs/2603.03299</td>
+</tr>
+<tr>
+<td>E17</td>
+<td>인용 URL의 3~13%가 지어낸 것, 딥리서치 10.7% 대 검색형 4.8%</td>
+<td>확인됨</td>
+<td>초록은 3~13%, 본문 4.2절이 10.7%·4.8%. 프리프린트 2026-04-03; 리포트 r5-6·7</td>
+<td>https://arxiv.org/abs/2604.03173</td>
+</tr>
+<tr>
+<td>E18</td>
+<td>ICMJE 권고 2026-01판: 글쓰기 도움은 감사의 글, 자료 수집·분석·그림은 방법, 투고 편지에도</td>
+<td>확인됨</td>
+<td>표지 "Updated January 2026", II.A.4·IV.A.3.d; 리포트 r5-2</td>
+<td>https://www.icmje.org/icmje-recommendations.pdf</td>
+</tr>
+<tr>
+<td>E19</td>
+<td>2026-09-28 국가R&amp;D AI 연구윤리 가이드는 공개를 '권고'</td>
+<td>확인됨</td>
+<td>기사 본문 기준, 가이드 원문 미열람. 도구·모델·버전·사용 내용·기간을 밝히도록 권고; 리포트 r5-17</td>
+<td>https://www.fnnews.com/news/202609281035598851</td>
+</tr>
+<tr>
+<td>E20</td>
+<td>여러 턴에 나눠 주면 평균 39% 하락, 시뮬레이션 20만 건 이상</td>
+<td>확인됨</td>
+<td>2025-05-09 프리프린트, 여섯 가지 생성 과제; 리포트 r1-7</td>
+<td>https://arxiv.org/abs/2505.06120</td>
+</tr>
+<tr>
+<td>E21</td>
+<td>메모리 요금제·설정 경로·대화별 끄기·민감 주제 기본 제외·프로젝트 메모리</td>
+<td>확인됨</td>
+<td>리포트 r2-2·4·5·6·7</td>
+<td>https://support.claude.com/en/articles/11817273</td>
+</tr>
+<tr>
+<td>E22</td>
+<td>예약 작업은 유료 전 요금제, 원격 실행, 주기 다섯 가지</td>
+<td>확인됨</td>
+<td>다만 "Require this computer" 문구는 이 문서에서 확인하지 못함(문서 표현: 로컬 파일·앱이 필요하면 로컬에서만 실행); 리포트 r2-17·18</td>
+<td>https://support.claude.com/en/articles/13854387</td>
+</tr>
+<tr>
+<td>E23</td>
+<td>아티팩트 템플릿 요금제(Docs·Slides·Design 전 요금제 / Data Pro 이상 / Sheets·Whiteboards Pro 이상 베타 / Motion Team·Enterprise 베타)와 내보내기 형식</td>
+<td>확인됨</td>
+<td>리포트 r2-22·23, r6</td>
+<td>https://support.claude.com/en/articles/17153992</td>
+</tr>
+<tr>
+<td>E24</td>
+<td>Gemini 앱 영상: 18세 이상, 3~10초(AI Ultra 15초), 모델 이름은 Veo가 아님</td>
+<td>확인됨</td>
+<td>도움말 표기 "Gemini Omni 1.2 Flash"; 리포트 r6-17·18</td>
+<td>https://support.google.com/gemini/answer/16126339</td>
+</tr>
+<tr>
+<td>E25</td>
+<td>Stop 훅은 도구 호출 없이 8번 연속 막으면 무시된다. 에이전트 훅은 실험 기능</td>
+<td>확인됨</td>
+<td>리포트 r7-14·15</td>
+<td>https://code.claude.com/docs/en/hooks-guide</td>
+</tr>
+<tr>
+<td>E26</td>
+<td>Retraction Watch 데이터베이스를 Crossref가 인수해 공개</td>
+<td>확인됨</td>
+<td>리포트 판정 '확인 불가'를 정정, 2023-09-12; 리포트 r4-21</td>
+<td>https://www.crossref.org/blog/news-crossref-and-retraction-watch/</td>
+</tr>
+<tr>
+<td>E27</td>
+<td>깃허브: k12-teacher-skills(별 635, Apache-2.0), paper-qa(9,634, Apache-2.0), hyperframes(87,847, Apache-2.0), anthropics/skills(저장소 단위 라이선스 없음)</td>
+<td>확인됨</td>
+<td>리포트 r5-21, r6-22, r7-24; gh api search/repositories</td>
+<td>gh api search/repositories · 둘째 판 정정: K-Dense 저장소 이름은 <code>K-Dense-AI/scientific-agent-skills</code>(별 약 5.8만, MIT), HyperFrames는 Anthropic 공식 마켓 목록에 올라 있다(2026-11-22, 지시서 A-17)</td>
+</tr>
+</tbody>
+</table>
+<h2>B.1 1장 질문하는 법(리포트 1)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1-01</td>
+<td>Anthropic 공식 가이드는 예시 3~5개를 권한다</td>
+<td>확인됨</td>
+<td>Prompting best practices의 Use examples effectively(2026-11-22)</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-02</td>
+<td>Anthropic 블로그는 예시 1개로 시작해 부족할 때 늘리라고 한다</td>
+<td>확인됨</td>
+<td>claude.com/blog/best-practices-for-prompt-engineering(2025-11-10). 문서와 충돌한다기보다 시작점과 목표치의 차이로 읽는다(의견)</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-03</td>
+<td>긴 자료를 위에, 질문을 끝에 두면 품질이 최대 30% 좋아진다</td>
+<td>확인됨</td>
+<td>Anthropic 자체 테스트; Prompting best practices의 Long context prompting. 시험 조건은 공개되지 않았다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-04</td>
+<td>"전문가 역할을 주면 더 정확해진다"</td>
+<td>틀림</td>
+<td>정확도 기준; arXiv 2512.05858(6개 모델, 일관된 이득 없음), 2311.10054(질문 2,410개). 어조·관점을 정하는 효과는 별개이고, Anthropic도 역할 지정을 여전히 권한다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-05</td>
+<td>"단계별로 생각하라"는 최신 추론 모델에서 효과가 작다</td>
+<td>확인됨</td>
+<td>arXiv 2506.07142, OpenAI Reasoning best practices, Prompting Claude Opus 5.5(채팅에서 생각 지시를 빼도 품질 저하가 뚜렷하지 않음)</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-06</td>
+<td>팁을 주겠다·협박하면 성능이 오른다</td>
+<td>틀림</td>
+<td>arXiv 2508.00614(GPQA·MMLU-Pro에서 유의한 효과 없음)</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-07</td>
+<td>정보를 여러 턴에 나눠 주면 성능이 평균 39% 떨어진다</td>
+<td>확인됨</td>
+<td>arXiv 2505.06120(2025년 상위 모델, 시뮬레이션 20만 건 이상). 2026-11 모델에서 같은 크기인지는 확인 불가</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-08</td>
+<td>예시 순서만 바꿔도 결과가 크게 달라진다</td>
+<td>과장(부분 사실 포함)</td>
+<td>최신 모델에 그대로 적용하면; arXiv 2104.08786, 2102.09690은 GPT-3 시대 연구다. 2411.10541은 큰 모델일수록 형식 변화에 덜 민감했다. 그래도 순서를 섞어 두는 것은 비용이 없다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-09</td>
+<td>예시에서 중요한 것은 정답보다 형식과 입력 분포다</td>
+<td>확인됨</td>
+<td>분류·객관식 과제 한정; arXiv 2202.12837</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-10</td>
+<td>Opus 5.5는 claude.ai에서 생각을 끌 수 없고, 노력 수준으로 조절한다</td>
+<td>확인됨</td>
+<td>Claude 도움말 8664678(2026-11-22 열람)</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-11</td>
+<td>응답 본문에 추론 과정을 그대로 쓰게 하면 거절될 수 있다</td>
+<td>확인됨</td>
+<td>API 맥락; Prompting Claude Opus 5.5: <code>reasoning_extraction</code> 거절 범주. 채팅에서 "근거를 표로 달라"는 요청과는 다르다(의견)</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-12</td>
+<td>claude.ai는 긴 대화를 자동 요약해 이어 가고, 이런 대화는 사용량을 더 쓴다</td>
+<td>확인됨</td>
+<td>Claude 도움말 11647753. 코드 실행이 켜져 있어야 한다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-13</td>
+<td>AI가 만든 프롬프트가 사람이 쓴 것만큼 좋다</td>
+<td>과장(부분 사실 포함)</td>
+<td>부분 사실; arXiv 2211.01910: 2022년 모델로 24개 과제 중 19개에서 같거나 나았다. 교사 업무 프롬프트에 대한 증거는 아니다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-14</td>
+<td>AI가 만든 시험 문항이 전문가 문항만큼 좋다</td>
+<td>과장(부분 사실 포함)</td>
+<td>부분 사실; arXiv 2508.08314(미국 대학, 반복 비평·수정 거침), 2505.06591(한 강좌). 한국 고교 생명과학 근거는 없다. 교사 검토는 여전히 필요하다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-15</td>
+<td>같은 모델에게 외부 근거 없이 자기 답을 다시 보게 하면 좋아진다</td>
+<td>과장(부분 사실 포함)</td>
+<td>부분 사실; Self-Refine(2303.17651)은 생성 과제에서 향상을 보였다. Huang 외(2310.01798)는 추론 과제에서 향상이 없거나 하락했다. 그래서 검토에는 바깥 기준을 준다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-16</td>
+<td>XML 태그는 이제 필요 없다</td>
+<td>과장(부분 사실 포함)</td>
+<td>Anthropic 블로그는 대부분 덜 필요하다고 한다. 공식 문서는 지시·자료·예시가 섞인 복잡한 프롬프트에 여전히 권한다. Gemini 가이드도 태그나 제목으로 구획하라고 한다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-17</td>
+<td>GPT-5.5 가이드는 ALWAYS/NEVER 같은 절대어를 진짜 불변 규칙에만 쓰라고 한다</td>
+<td>확인됨</td>
+<td>developers.openai.com Using GPT-5.5</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-18</td>
+<td>Gemini 공식 가이드는 예시를 늘 넣으라고, OpenAI는 추론 모델에 예시 없이 먼저 해 보라고 권한다</td>
+<td>확인됨</td>
+<td>ai.google.dev prompting-strategies, OpenAI Reasoning best practices</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-19</td>
+<td>AI Fluency의 Description은 Product·Process·Performance 세 가지다</td>
+<td>확인됨</td>
+<td>Claude Academy "A closer look at Description"</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-20</td>
+<td>The Prompt Report는 텍스트 프롬프트 기법 58개를 분류했다</td>
+<td>확인됨</td>
+<td>arXiv 2406.06608</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-21</td>
+<td>"대부분 사람에게 정교한 프롬프트 엔지니어링은 필수가 아니다"</td>
+<td>의견</td>
+<td>Mollick, 2024-11-24. 남에게 줄 프롬프트나 높은 정확도가 필요할 때는 중요하다고 덧붙인다</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-22</td>
+<td>Console의 프롬프트 생성·개선 도구 문서</td>
+<td>확인 불가</td>
+<td>2026-11-22 현재 prompt-improver·prompt-generator·prompting-tools 문서 주소가 모두 Best practices로 넘어간다. 도구 자체가 있는지는 확인하지 못했다; 본문 미수록</td>
+<td></td>
+</tr>
+<tr>
+<td>R1-23</td>
+<td>문항 변별도 0.2 미만·오답 선택률 5% 미만을 손볼 문항으로 본다</td>
+<td>확인 불가</td>
+<td>문항 분석에서 널리 쓰는 관례이지만 이번에 원문(Ebel, Haladyna 등)을 확인하지 않았다. 학교·교육청 기준을 우선한다; 본문 미수록</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>B.2 2장 일하는 법(리포트 2)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2-01</td>
+<td>계정 지침은 Settings → Your Claude → Instructions(옛 화면 Account)에 쓰고 모든 대화에 적용된다.</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/10185728</td>
+</tr>
+<tr>
+<td>R2-02</td>
+<td>메모리는 Free·Pro·Max·Ultra에서 기본으로 켜져 있고, Settings → Your Claude(옛 Settings → Memory)에서 켜고 끈다.</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/11817273</td>
+</tr>
+<tr>
+<td>R2-03</td>
+<td>저장된 기억은 Your memory → Manage → Topics에서 읽고 고치고 지울 수 있다.</td>
+<td>확인됨</td>
+<td>같은 문서. 릴리스 노트 2026-08-25</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-04</td>
+<td>프로젝트마다 메모리가 따로 있고, "Use account memory"를 끄면 완전히 분리된다.</td>
+<td>확인됨</td>
+<td>11817273, 9519177</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-05</td>
+<td>대화 하나만 메모리 없이 하려면 첫 메시지 전에 "+" → Memory를 끈다. 시작 뒤에는 못 바꾼다.</td>
+<td>확인됨</td>
+<td>11817273</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-06</td>
+<td>지난 대화 찾기는 유료 요금제 기능이고, 프로젝트 밖 대화끼리 또는 한 프로젝트 안에서만 찾는다.</td>
+<td>확인됨</td>
+<td>11817273</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-07</td>
+<td>민감 주제(건강·종교 등)는 기본으로 메모리에 저장되지 않는다.</td>
+<td>확인됨</td>
+<td>11817273</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-08</td>
+<td>무료 사용자는 프로젝트를 5개까지 만든다. 유료는 지식이 많아지면 RAG로 최대 약 10배까지 늘어난다.</td>
+<td>확인됨</td>
+<td>9517075</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-09</td>
+<td>프로젝트 이름·설명은 Claude가 읽지 못한다.</td>
+<td>확인됨</td>
+<td>9519177</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-10</td>
+<td>새 버전 프로젝트(대화 하나 + 동시 스레드)는 베타로 Claude Code부터 퍼지고, 일부 Pro·Max·Ultra의 기존 프로젝트는 지침·파일·기록·예약 작업까지 함께 옮겨지고 있다.</td>
+<td>확인됨</td>
+<td>9517075</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-11</td>
+<td>스킬은 모든 요금제(무료 포함)에서 쓰고, Create and edit files(코드 실행)를 켜야 한다.</td>
+<td>확인됨</td>
+<td>12512180, 12512198</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-12</td>
+<td>스킬 description은 200자, name은 64자 이내이며, zip의 맨 위는 스킬 폴더여야 한다.</td>
+<td>확인됨</td>
+<td>12512198</td>
+<td>· 둘째 판 정정: claude.ai 도움말 200자, 공개 사양(Agent Skills) 1,024자, 공식 예시 doc-coauthoring 428자. 200자 넘는 스킬이 실제로 거부되는지는 확인하지 못했다(지시서 A-3)</td>
+</tr>
+<tr>
+<td>R2-13</td>
+<td>대화로 스킬을 만들면 Claude가 skill-creator 스킬을 불러 SKILL.md를 만든다.</td>
+<td>확인됨</td>
+<td>Academy 'How to create a skill with Claude through conversation'</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-14</td>
+<td>'Record a skill'은 Mac 데스크톱 코워크에서 Pro·Max·Ultra·Team만 쓰고, 녹화는 약 10분까지다.</td>
+<td>확인됨</td>
+<td>12512198</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-15</td>
+<td>스타일(Styles)은 스킬로 옮겨졌다.</td>
+<td>확인됨</td>
+<td>공식 도움말 「Styles are moving to skills」(10181068)가 살아 있다. 이전 진행 중, 날짜·요금제 범위는 문서에 없음. 리포트 판정 "과장"을 편집장이 정정</td>
+<td>https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills</td>
+</tr>
+<tr>
+<td>R2-16</td>
+<td>커넥터는 Customize → Connectors 또는 대화 "+"/"/" → Connectors → Manage connectors에서 추가한다.</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/11176164</td>
+</tr>
+<tr>
+<td>R2-17</td>
+<td>예약 작업은 모든 유료 요금제에서 쓰고, 클라우드에서 돌아 컴퓨터가 잠들어 있어도 실행된다. 폴더를 고르면 Require this computer가 켜진다.</td>
+<td>확인됨</td>
+<td>요금제·원격 실행은 확인. "Require this computer" 문구는 이 도움말에서 확인하지 못했다(문서 표현: 로컬 파일·앱이 필요하면 로컬에서만 실행, E22)</td>
+<td>https://support.claude.com/en/articles/13854387</td>
+</tr>
+<tr>
+<td>R2-18</td>
+<td>예약 주기는 매시간·매일·매주·평일·수동 가운데 고른다.</td>
+<td>확인됨</td>
+<td>13854387(Set up manually)</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-19</td>
+<td>Create and edit files가 켜져 있으면 긴 대화에서 앞 메시지를 자동 요약하고, 그런 대화는 사용량을 더 쓴다.</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/11647753</td>
+</tr>
+<tr>
+<td>R2-20</td>
+<td>채팅에서 Opus 5.5·Sonnet 5.5·Fable 5.2·Haiku 5.5의 맥락 창은 100만 토큰이다(유료).</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/8606394</td>
+</tr>
+<tr>
+<td>R2-21</td>
+<td>유료 요금제 한도는 5시간 단위와 주간 단위 두 가지이고, 인증된 Ultra 계정은 5시간 한도가 없다.</td>
+<td>확인됨</td>
+<td>11647753</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-22</td>
+<td>Docs·Slides·Design 템플릿은 모든 요금제, Data는 Pro 이상, Sheets·Whiteboards는 Pro 이상 베타, Motion은 Team·Enterprise 베타다.</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/17153992</td>
+</tr>
+<tr>
+<td>R2-23</td>
+<td>Docs는 Word·PDF·Markdown·Google Docs로, 덱은 PowerPoint·PDF·Google Slides로 내보낸다.</td>
+<td>확인됨</td>
+<td>17153992</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-24</td>
+<td>AI 능력 밖 과제에서 AI를 쓴 컨설턴트는 정답률이 19%p 낮았다.</td>
+<td>확인됨</td>
+<td>(초록)</td>
+<td>https://papers.ssrn.com/abstract=4573321</td>
+</tr>
+<tr>
+<td>R2-25</td>
+<td>Anthropic 직원은 일의 0~20%만 완전히 맡길 수 있다고 답했다.</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic</td>
+</tr>
+<tr>
+<td>R2-26</td>
+<td>세계 Claude 대화의 51.4%는 증강, 48.6%는 자동화이고, 한국은 증강 56.2%다(2026-05).</td>
+<td>확인됨</td>
+<td>Anthropic Economic Index(MCP 조회); 본문 미수록</td>
+<td>https://www.anthropic.com/economic-index</td>
+</tr>
+<tr>
+<td>R2-27</td>
+<td>AI를 매주 쓰는 미국 교사는 주당 5.9시간을 아낀다.</td>
+<td>과장(부분 사실 포함)</td>
+<td>Gallup 2025-06-24: 교사의 '자기 추정'이며 미국 공립 K-12 표본이다. 측정값이 아님; 본문 미수록</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-28</td>
+<td>AI를 쓴 개인이 AI 없는 2인 팀과 같은 성과를 냈다(P&amp;G).</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.nber.org/papers/w33641</td>
+</tr>
+<tr>
+<td>R2-29</td>
+<td>AI를 더 믿을수록 비판적 사고를 덜 한다(자기 보고 연관).</td>
+<td>확인됨</td>
+<td>Lee 외 CHI 2025 초록. 인과가 아니라 연관</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-30</td>
+<td>같은 일에 형식·말투·예시를 두 번 설명했다면 스킬로 묶을 때다.</td>
+<td>의견</td>
+<td>Academy 튜토리얼의 권고(경험칙)</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-32</td>
+<td>아티팩트는 입력창의 Output이나 Artifacts 탭에서 템플릿으로 시작하고, 처음에는 만든 사람만 본다.</td>
+<td>확인됨</td>
+<td>17153992</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-33</td>
+<td>문서에서 고칠 곳을 끌어 잡고 "Edit with Claude"로 그 자리만 고치게 할 수 있다. 앞 메시지를 고치면 갈래가 생기고 이전 작업은 남는다.</td>
+<td>확인됨</td>
+<td>17153992</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-34</td>
+<td>스킬은 프로젝트 밖·안 모든 대화에서 쓰이지만, 프로젝트 지식은 그 프로젝트 안에서만 쓰인다.</td>
+<td>확인됨</td>
+<td>Academy 'Teach Claude your way of working using skills'</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-35</td>
+<td>같은 계정으로 로그인한 Claude Code(v2.1.273 이상)에는 claude.ai에서 켠 스킬이 한 방향으로 동기화된다.</td>
+<td>확인됨</td>
+<td>12512180</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-36</td>
+<td>AI 능력 안쪽 과제에서 성과가 좋은 사람들은 '켄타우로스'형과 '사이보그'형 두 방식으로 나뉘었다.</td>
+<td>확인됨</td>
+<td>HBS WP 24-013 본문</td>
+<td></td>
+</tr>
+<tr>
+<td>R2-31</td>
+<td>매시간 예약 작업은 피하는 것이 좋다.</td>
+<td>의견</td>
+<td>실행마다 사용량을 쓴다는 공식 설명에서 나온 운영 판단</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>B.3 3장 검증하는 법(리포트 3)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R3-01</td>
+<td>Anthropic은 환각을 줄이는 기본 기법으로 '모른다고 말할 권한', '긴 문서에서 인용 먼저', '인용으로 검증, 못 찾으면 철회'를 든다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations</td>
+</tr>
+<tr>
+<td>R3-02</td>
+<td>같은 문서는 이 기법들이 환각을 완전히 없애지는 못하니 중요한 정보는 검증하라고 적었다</td>
+<td>확인됨</td>
+<td>위와 같음</td>
+<td></td>
+</tr>
+<tr>
+<td>R3-03</td>
+<td>인용 먼저 기법은 2만 토큰이 넘는 긴 문서에 권한다</td>
+<td>확인됨</td>
+<td>위와 같음</td>
+<td></td>
+</tr>
+<tr>
+<td>R3-04</td>
+<td>Claude API 인용 기능의 cited_text는 넣은 문서의 유효한 위치를 가리키도록 보장된다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://platform.claude.com/docs/en/build-with-claude/citations</td>
+</tr>
+<tr>
+<td>R3-05</td>
+<td>인용 기능을 쓰면 주장이 맞다는 것까지 보장된다</td>
+<td>틀림</td>
+<td>보장 범위는 '문서 안의 실제 위치'다. 그 구절이 주장을 뒷받침하는지는 별개(같은 문서 해석)</td>
+<td></td>
+</tr>
+<tr>
+<td>R3-06</td>
+<td>Claude 웹 검색 답에는 인용이 붙고, 도움말은 출처 대조를 권한다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/10684626-enable-and-use-web-search</td>
+</tr>
+<tr>
+<td>R3-07</td>
+<td>Anthropic 교육 보고서에서 면담자의 51%가 바깥 기준과 대조했고, 장벽 1위는 전문성 부족이었다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://academy.claude.com/tutorials/discernment-toolkit</td>
+</tr>
+<tr>
+<td>R3-08</td>
+<td>AI Fluency의 분별(Discernment)은 산출물·과정·수행 세 가지로 나뉜다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment</td>
+</tr>
+<tr>
+<td>R3-09</td>
+<td>GPT-3.5 인용의 55%, GPT-4 인용의 18%가 가짜였다(2023 연구)</td>
+<td>확인됨</td>
+<td></td>
+<td>https://doi.org/10.1038/s41598-023-41032-5</td>
+</tr>
+<tr>
+<td>R3-10</td>
+<td>체계적 문헌고찰 재현에서 환각률은 GPT-3.5 39.6%, GPT-4 28.6%, Bard 91.4%였다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.jmir.org/2024/1/e53164</td>
+</tr>
+<tr>
+<td>R3-11</td>
+<td>최신 모델은 가짜 인용을 만들지 않는다</td>
+<td>틀림</td>
+<td>2026 감사에서 10개 상용 모델의 가짜 비율 11.4~56.8%, 새 모델이 늘 낫지도 않음 (프리프린트)</td>
+<td>https://arxiv.org/abs/2603.03299</td>
+</tr>
+<tr>
+<td>R3-12</td>
+<td>여러 AI가 같은 문헌을 인용하면 실재할 가능성이 높아진다</td>
+<td>확인됨</td>
+<td>조건부; 같은 감사에서 3개 넘는 모델 합의 시 95.6%. 그래도 100%는 아니고, 문항 오답은 약 60%가 같은 오답(Kim 외)</td>
+<td>https://arxiv.org/abs/2506.07962</td>
+</tr>
+<tr>
+<td>R3-13</td>
+<td>AI에게 다시 확인하라고 하면 추론 오류가 고쳐진다</td>
+<td>틀림</td>
+<td>바깥 피드백 없는 자기 교정은 효과 없고 때로 악화</td>
+<td>https://arxiv.org/abs/2310.01798</td>
+</tr>
+<tr>
+<td>R3-14</td>
+<td>AI가 말로 밝힌 확신도는 과신 경향이 있다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://arxiv.org/abs/2306.13063</td>
+</tr>
+<tr>
+<td>R3-15</td>
+<td>AI 평가자는 자기 글을 더 높게 평가하는 경향이 있다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://arxiv.org/abs/2404.13076</td>
+</tr>
+<tr>
+<td>R3-16</td>
+<td>AI 심판에는 위치·길이·자기 편향이 있다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://arxiv.org/abs/2306.05685</td>
+</tr>
+<tr>
+<td>R3-17</td>
+<td>AI가 틀린 등급을 제시하자 경험 적은 판독자의 정확도가 약 80%에서 20% 미만으로 떨어졌다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.rsna.org/news/2023/may/ai-bias-may-impair-accuracy</td>
+</tr>
+<tr>
+<td>R3-18</td>
+<td>AI가 잘 못하는 과제에서 AI를 쓴 컨설턴트는 정답 확률이 19%p 낮았다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle</td>
+</tr>
+<tr>
+<td>R3-19</td>
+<td>법원이 다룬 AI 환각 사건이 2,313건 모였다</td>
+<td>확인됨</td>
+<td>2026-11-22 열람 기준, 계속 늘어남</td>
+<td>https://www.damiencharlotin.com/hallucinations/</td>
+</tr>
+<tr>
+<td>R3-20</td>
+<td>Mata v. Avianca에서 변호사들은 5,000달러 제재를 받았다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says</td>
+</tr>
+<tr>
+<td>R3-21</td>
+<td>Deloitte는 가짜 인용이 든 호주 정부 보고서 대금 일부를 돌려주기로 했다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/</td>
+</tr>
+<tr>
+<td>R3-22</td>
+<td>뉴펀들랜드 교육 계획의 가짜 출처는 AI 때문이었다</td>
+<td>확인 불가</td>
+<td>가짜 출처 최소 15개는 확인. 2025-09-15 기준 당국은 AI 사용 여부에 답하지 않음; 본문 미수록</td>
+<td>https://www.plagiarismtoday.com/2025/09/15/education-plan-cites-nonexistent-sources/</td>
+</tr>
+<tr>
+<td>R3-23</td>
+<td>2023년 ChatGPT가 만든 의대 면역학 문항 중 문항·정답·해설이 모두 맞은 것은 32%였다</td>
+<td>확인됨</td>
+<td>2023 모델</td>
+<td>https://www.bumc.bu.edu/camed/2023/12/20/study-finds-ai-language-model-failed-to-produce-appropriate-questions-answers-for-medical-school-exam</td>
+</tr>
+<tr>
+<td>R3-24</td>
+<td>Crossref API는 철회된 논문 기록에 Retraction Watch 출처의 철회 표시를 담는다</td>
+<td>확인됨</td>
+<td>직접 실행; )11096-0 의 updated-by</td>
+<td>https://api.crossref.org/works/10.1016/S0140-6736(97</td>
+</tr>
+<tr>
+<td>R3-25</td>
+<td>Crossref에 기록이 없으면 그 문헌은 가짜다</td>
+<td>틀림</td>
+<td>오래된 책·국내 학회지 등은 없을 수 있음. 도구 README도 '날조 증명 아님' 명시</td>
+<td>https://github.com/Altman-conquer/bibtex-verifier</td>
+</tr>
+<tr>
+<td>R3-26</td>
+<td>무작위 10개를 봐서 오류가 0개면 전체 오류율이 낮다고 말할 수 있다</td>
+<td>과장(부분 사실 포함)</td>
+<td>95% 상한이 약 26%(직접 계산, 3의 법칙). 표본은 불합격 찾기용</td>
+<td></td>
+</tr>
+<tr>
+<td>R3-27</td>
+<td>Gemini에는 지금도 '답변 재확인(double-check)' 버튼이 있다</td>
+<td>확인 불가</td>
+<td>2026-11-22 도움말 페이지에는 'Sources' 안내만 있음; 본문 미수록</td>
+<td>https://support.google.com/gemini/answer/14143489</td>
+</tr>
+<tr>
+<td>R3-28</td>
+<td>OpenAI 연구진은 평가가 추측을 보상하는 구조가 환각이 남는 원인 중 하나라고 주장했다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://arxiv.org/abs/2509.04664</td>
+</tr>
+<tr>
+<td>R3-29</td>
+<td>국내 연구에서 교사들이 AI 채점 점수를 무의식적으로 정답처럼 받아들이는 경향이 관찰됐다</td>
+<td>확인됨</td>
+<td>기사 기준, 논문 원문 미열람</td>
+<td>https://v.daum.net/v/20251222170903210</td>
+</tr>
+</tbody>
+</table>
+<h2>B.4 4장 걸러 읽는 법(리포트 4)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R4-01</td>
+<td>Stanford 연구에서 팩트체커 10명이 역사학 박사 10명·학부생 25명보다 짧은 시간에 더 타당한 결론을 냈다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://ed.stanford.edu/news/stanford-scholars-observe-experts-see-how-they-evaluate-credibility-information-online</td>
+</tr>
+<tr>
+<td>R4-02</td>
+<td>팩트체커가 쓴 방법은 측면 읽기와 클릭 절제였고, 역사학자·학생은 로고·참고문헌·.org 주소에 속았다</td>
+<td>확인됨</td>
+<td>위와 같음</td>
+<td></td>
+</tr>
+<tr>
+<td>R4-03</td>
+<td>고교생 약 500명에게 50분 6차시 수업을 했더니 의심 사이트 판별 점수가 두 배가 됐다</td>
+<td>확인됨</td>
+<td>만점의 절반에 그침도 함께 써야 함</td>
+<td>https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds</td>
+</tr>
+<tr>
+<td>R4-04</td>
+<td>"측면 읽기 수업 한 번이면 학생이 가짜 정보를 가려낸다"</td>
+<td>과장(부분 사실 포함)</td>
+<td>위와 같음(수업 후에도 만점의 절반)</td>
+<td></td>
+</tr>
+<tr>
+<td>R4-05</td>
+<td>SIFT는 Mike Caulfield가 2019년에 정리한 네 동작이다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://hapgood.us/2019/06/19/sift-the-four-moves/ https://libguides.princeton.edu/medialiteracy/sift</td>
+</tr>
+<tr>
+<td>R4-06</td>
+<td>GPT 판별기 7종이 비원어민 TOEFL 에세이 91편을 평균 61% 오탐했다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://arxiv.org/abs/2304.02819</td>
+</tr>
+<tr>
+<td>R4-07</td>
+<td>"AI 판별기 점수로 학생의 AI 사용을 판정할 수 있다"</td>
+<td>틀림</td>
+<td>위 논문</td>
+<td>https://help.openai.com/en/articles/8313351</td>
+</tr>
+<tr>
+<td>R4-08</td>
+<td>"ChatGPT(또는 다른 챗봇)에게 물으면 자기가 쓴 글인지 알려 준다"</td>
+<td>틀림</td>
+<td></td>
+<td>https://help.openai.com/en/articles/8313351</td>
+</tr>
+<tr>
+<td>R4-09</td>
+<td>EBU·BBC 연구에서 AI 비서의 뉴스 답 45%에 중대한 문제가 있었다(출처 31%, 정확성 20%)</td>
+<td>확인됨</td>
+<td>ChatGPT·Copilot·Gemini·Perplexity 대상, Claude 제외</td>
+<td>https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste</td>
+</tr>
+<tr>
+<td>R4-10</td>
+<td>주요 챗봇 10개의 거짓 주장 반복률이 1년 사이 18%에서 35%로 늘었다</td>
+<td>확인됨</td>
+<td>NewsGuard 자체 감사 기준</td>
+<td>https://www.newsguardtech.com/ai-monitor/august-2025-ai-false-claim-monitor/</td>
+</tr>
+<tr>
+<td>R4-11</td>
+<td>Gemini 앱에서 "SynthID 없음"이 나오면 진짜 사진이다</td>
+<td>틀림</td>
+<td></td>
+<td>https://support.google.com/gemini/answer/16722517?hl=en</td>
+</tr>
+<tr>
+<td>R4-12</td>
+<td>Gemini 앱은 다른 회사 AI의 워터마크도 알아본다</td>
+<td>틀림</td>
+<td>2026-11-22 열람 기준, 구글 AI 산출물만; 위와 같음</td>
+<td></td>
+</tr>
+<tr>
+<td>R4-13</td>
+<td>한국 AI 기본법은 개인 이용자에게도 AI 생성물 표시 의무를 지운다</td>
+<td>틀림</td>
+<td>사업자 의무, 계도기간 1년 이상</td>
+<td>https://mobile.newsis.com/view/NISX20260121_0003485509</td>
+</tr>
+<tr>
+<td>R4-14</td>
+<td>대학 보도자료 462건 중 33%가 상관 연구를 인과로, 36%가 동물 연구를 사람 이야기로 과장했다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://pmc.ncbi.nlm.nih.gov/articles/PMC4262123</td>
+</tr>
+<tr>
+<td>R4-15</td>
+<td>"과장된 보도자료일수록 기사가 더 많이 나온다"</td>
+<td>확인 불가</td>
+<td>그 연구는 근거가 약하다고 함; 위와 같음</td>
+<td></td>
+</tr>
+<tr>
+<td>R4-16</td>
+<td>금감원이 2026-01-26 불법 리딩방 소비자경보(주의)를 냈고, 딥페이크로 증권사 직원을 사칭하는 수법을 경고했다</td>
+<td>확인됨</td>
+<td>언론 보도 기준, 금감원 원문 미열람</td>
+<td>https://biz.sbs.co.kr/amp/article/20000287460</td>
+</tr>
+<tr>
+<td>R4-17</td>
+<td>2024-08-14부터 유사투자자문업자는 오픈채팅방 등 양방향 채널로 유료 회원 영업을 할 수 없다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://fsc.go.kr/edu/news/83077?curPage=1</td>
+</tr>
+<tr>
+<td>R4-18</td>
+<td>깃허브에서 약 450만 개의 가짜 의심 별이 확인됐고, 대부분 단명 악성 저장소 홍보에 쓰였다</td>
+<td>확인됨</td>
+<td>v1 기준, v2 제목은 600만</td>
+<td>https://hehao98.github.io/publication/2024-github-star</td>
+</tr>
+<tr>
+<td>R4-19</td>
+<td>AI가 만든 엉터리 그림이 실린 논문이 동료 심사를 통과해 실렸다가 철회됐다(Frontiers, 2024-02)</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.popsci.com/technology/ai-rat-journal/</td>
+</tr>
+<tr>
+<td>R4-20</td>
+<td>2023-05-22 AI로 보이는 펜타곤 폭발 가짜 사진이 퍼져 증시가 잠깐 흔들렸다</td>
+<td>확인됨</td>
+<td>NPR 기사·Bloomberg 제목 기준</td>
+<td>https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai</td>
+</tr>
+<tr>
+<td>R4-21</td>
+<td>Retraction Watch 데이터베이스는 Crossref가 인수해 무료로 공개한다</td>
+<td>확인됨</td>
+<td>Crossref가 Retraction Watch 데이터베이스를 인수해 공개(2023-09-12). 리포트 판정 "확인 불가"를 편집장이 정정</td>
+<td>https://www.crossref.org/blog/news-crossref-and-retraction-watch/</td>
+</tr>
+</tbody>
+</table>
+<h2>B.5 5장 리포트 만드는 법(리포트 5)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R5-01</td>
+<td>PRISMA 2020은 2009판을 대체하고 27항목 점검표와 개정 흐름도를 낸다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://pubmed.ncbi.nlm.nih.gov/33789826/</td>
+</tr>
+<tr>
+<td>R5-02</td>
+<td>ICMJE(2026-01)는 AI 글쓰기 도움은 감사의 글에, 자료 수집·분석·그림 생성은 방법 절에, 투고 편지에도 밝히게 한다</td>
+<td>확인됨</td>
+<td>(II.A.4, V.A)</td>
+<td>https://www.icmje.org/icmje-recommendations.pdf</td>
+</tr>
+<tr>
+<td>R5-03</td>
+<td>ICMJE는 AI를 저자로 올리거나 저자로 인용하는 것, AI 생성물을 1차 출처로 인용하는 것을 받아들이지 않는다</td>
+<td>확인됨</td>
+<td>같은 PDF V.A</td>
+<td></td>
+</tr>
+<tr>
+<td>R5-04</td>
+<td>Cochrane 등 4개 기관은 판단을 하거나 제안한 AI 사용을 도구명·버전·날짜·목적·단계와 함께 보고하라고 했다(2025-11-06)</td>
+<td>확인됨</td>
+<td></td>
+<td>https://pmc.ncbi.nlm.nih.gov/articles/PMC12594113/</td>
+</tr>
+<tr>
+<td>R5-05</td>
+<td>GPT-4가 만든 인용의 18%가 가짜였다</td>
+<td>확인됨</td>
+<td>(2023년 모델 기준)</td>
+<td>https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/</td>
+</tr>
+<tr>
+<td>R5-06</td>
+<td>"지금 AI도 인용의 18~55%를 지어낸다"</td>
+<td>과장(부분 사실 포함)</td>
+<td>위 수치는 2023년 모델. 2026 연구는 URL 기준 3~13% 가짜 추정. 0은 아니므로 검증은 여전히 필수</td>
+<td>https://arxiv.org/pdf/2604.03173</td>
+</tr>
+<tr>
+<td>R5-07</td>
+<td>딥리서치 에이전트가 검색 LLM보다 가짜 URL 비율이 높았다(10.7% 대 4.8%)</td>
+<td>확인됨</td>
+<td>(심사 중 프리프린트)</td>
+<td>https://arxiv.org/pdf/2604.03173</td>
+</tr>
+<tr>
+<td>R5-08</td>
+<td>LLM 제목·초록 선별 민감도는 0.73이었다(흉부외과 6개 메타분석)</td>
+<td>확인됨</td>
+<td></td>
+<td>https://jmir.org/2025/1/e67488</td>
+</tr>
+<tr>
+<td>R5-09</td>
+<td>"LLM이 문헌 선별을 사람 대신 할 수 있다"</td>
+<td>과장(부분 사실 포함)</td>
+<td>같은 연구의 높은 수치(0.98)는 전문 선별에 사후 수정 프롬프트를 쓴 값이다(E14). 범위 고찰도 대체가 아닌 보조를 권고</td>
+<td>https://www.jmir.org/2026/1/e81597</td>
+</tr>
+<tr>
+<td>R5-10</td>
+<td>Claude 2는 RCT 10편의 160개 항목 추출에서 96.3%를 맞혔다</td>
+<td>확인됨</td>
+<td>PMID 38432227</td>
+<td></td>
+</tr>
+<tr>
+<td>R5-11</td>
+<td>Claude 2의 RoB 2 전체 판정은 Cochrane 저자와 41% 일치(κ 0.22)였다</td>
+<td>확인됨</td>
+<td>PMID 41626932</td>
+<td></td>
+</tr>
+<tr>
+<td>R5-12</td>
+<td>PubMed 커넥터는 모든 Claude 사용자에게 무료이고, 전문은 PMC 논문만 읽는다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://academy.claude.com/tutorials/using-the-pubmed-connector-in-claude</td>
+</tr>
+<tr>
+<td>R5-13</td>
+<td>Scholar Gateway는 Wiley 논문만 다루며 무료 플랜에는 월 한도가 있다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://academy.claude.com/tutorials/using-the-scholar-gateway-connector-in-claude</td>
+</tr>
+<tr>
+<td>R5-14</td>
+<td>Elsevier는 단순 문법·맞춤법 교정에는 AI 선언을 요구하지 않지만, 실질적 문장 재작성에는 요구한다(2026-06 갱신)</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals</td>
+</tr>
+<tr>
+<td>R5-15</td>
+<td>Nature 계열은 LLM 사용을 방법 절에 기록하게 하고 생성 AI 이미지를 받지 않는다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://www.nature.com/npjqi/editorial-policies/ai</td>
+</tr>
+<tr>
+<td>R5-16</td>
+<td>Science는 투고 편지와 방법·감사의 글에 AI 사용을 밝히게 하고 AI 생성 이미지를 원칙적으로 금한다</td>
+<td>확인 불가</td>
+<td>2차 요약과는 맞지만 science.org 원문은 열지 못했다; 본문 미수록</td>
+<td>https://policycheck.tools.biorender.com/journal/science</td>
+</tr>
+<tr>
+<td>R5-17</td>
+<td>국내 국가R&amp;D에서 AI 사용 공개는 의무다</td>
+<td>틀림</td>
+<td>2026-09-28 가이드는 공개를 '권고'한다. 원문 가이드는 미열람</td>
+<td>https://www.fnnews.com/news/202609281035598851</td>
+</tr>
+<tr>
+<td>R5-18</td>
+<td>AI 탐지기로 학생 글의 AI 사용을 믿을 만하게 가려낼 수 있다</td>
+<td>틀림</td>
+<td></td>
+<td>https://arxiv.org/pdf/2306.15666 https://arxiv.org/pdf/2304.02819</td>
+</tr>
+<tr>
+<td>R5-19</td>
+<td>고교생 연구자는 IRB 심의 밖에 있고, 취약 대상 보호·철회권 설명 준수가 약했다</td>
+<td>확인됨</td>
+<td>송경실 2024 초록. 법적 적용 범위는 별도 확인 필요</td>
+<td>https://scholar.kyobobook.co.kr/article/detail/4050070302490</td>
+</tr>
+<tr>
+<td>R5-20</td>
+<td>ResearchRabbit은 2025년 Litmaps에 인수되었다</td>
+<td>확인 불가</td>
+<td>2025-10-15 '제휴' 발표는 확인. 인수 여부는 보도만 있다; 본문 미수록</td>
+<td>https://aarontay.substack.com/p/researchrabbits-2025-revamp-iterative</td>
+</tr>
+<tr>
+<td>R5-21</td>
+<td>PaperQA 저장소는 별 약 9.6천, Apache-2.0이다(2026-11-22)</td>
+<td>확인됨</td>
+<td>gh api 조회</td>
+<td></td>
+</tr>
+<tr>
+<td>R5-22</td>
+<td>2026-11-22 PubMed에서 예시 검색식은 537건, 276건, 43건을 냈다</td>
+<td>확인됨</td>
+<td>E-utilities esearch 직접 실행(건수는 날마다 바뀐다)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>B.6 6장 영상 만드는 법(리포트 6)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R6-01</td>
+<td>Canva 커넥터의 디자인 생성 도구로는 영상 디자인을 바로 만들 수 없다.</td>
+<td>확인됨</td>
+<td>Canva 커넥터 create-design 도구 설명("Not for videos or whiteboards"), 2026-11-22</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-02</td>
+<td>Canva 커넥터로 디자인을 MP4로 내보낼 수 있다(지원 여부를 먼저 확인).</td>
+<td>확인됨</td>
+<td>export-design·get-export-formats 도구 설명</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-03</td>
+<td>Canva에서 MP4를 만들려면 Present and record가 아니라 동영상 편집기를 쓴다. 긴 녹화는 내보낼 수 없다.</td>
+<td>확인됨</td>
+<td>Canva Help Center 답변(help 도구) 2026-11-22</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-04</td>
+<td>Canva 자동 자막이 한국어로 MP4에 들어간다.</td>
+<td>확인 불가</td>
+<td>같은 답변이 한국어 지원을 확인하지 않음</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-05</td>
+<td>Canva for Education은 한국의 자격 있는 K-12 교사에게 무료다.</td>
+<td>확인됨</td>
+<td>Canva Help Center 답변</td>
+<td>https://www.canva.com/education/eligibility-guidelines/</td>
+</tr>
+<tr>
+<td>R6-06</td>
+<td>Canva 음원은 디자인 하나에 라이선스 하나다.</td>
+<td>확인됨</td>
+<td>Canva Help Center 답변</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-07</td>
+<td>Vrew 제공 AI 목소리는 상업 용도(유튜브 수익 포함)에 쓸 수 있고 VOICEVOX만 출처 표기가 필요하다.</td>
+<td>확인됨</td>
+<td>2026-05-21; Vrew 도움말</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-08</td>
+<td>Vrew 유료 요금제가 2026-12-01 개편되고 기존 요금제는 유지할 수 있다.</td>
+<td>확인됨</td>
+<td>Vrew 공지 a96cd304</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-09</td>
+<td>Vrew 무료판의 영상 길이·워터마크 제한.</td>
+<td>확인 불가</td>
+<td>이번에 요금 페이지 본문을 읽지 못함(자바스크립트 화면)</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-10</td>
+<td>Typecast 무료판은 개인·비상업이며 출처 표기가 필요하다.</td>
+<td>확인됨</td>
+<td>회사 블로그 기준, 약관 원문 미열람; typecast.ai 2026-09-09</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-11</td>
+<td>CLOVA Dubbing 무료 네이버판은 출처 표기와 상업 제한이 있다.</td>
+<td>확인됨</td>
+<td>문서가 stale 표시라 최신성은 확인 불가; ncloud 문서</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-12</td>
+<td>ElevenLabs는 한국어를 지원한다.</td>
+<td>확인됨</td>
+<td>ElevenLabs Models 문서(Korean (ko))</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-13</td>
+<td>ElevenLabs는 18세 미만의 목소리 녹음으로 음성 모델을 만드는 것을 금지한다.</td>
+<td>확인됨</td>
+<td>Prohibited Use Policy 2026-10-09</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-14</td>
+<td>ElevenLabs에서 살아 있는 사람 목소리 복제는 명시적·충분한 동의가 있어야 한다.</td>
+<td>확인됨</td>
+<td>같은 정책</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-15</td>
+<td>구글 Flow는 18세 이상, 지원 지역에서만 쓴다.</td>
+<td>확인됨</td>
+<td>Flow 도움말 16353333</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-16</td>
+<td>Flow 결과물에는 SynthID가 들어가고, 한국 사용자(AI Ultra 20x 제외)에게는 보이는 워터마크가 자동으로 붙는다.</td>
+<td>확인됨</td>
+<td>같은 도움말</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-17</td>
+<td>Gemini 앱 영상 생성은 18세 미만이 쓸 수 없고 한 번에 3~10초(Ultra 15초)다.</td>
+<td>확인됨</td>
+<td>Gemini 도움말 16126339</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-18</td>
+<td>지금 Gemini 앱 영상 생성 모델 이름은 Veo다.</td>
+<td>틀림</td>
+<td>2026-11-22 도움말은 Gemini Omni 1.2 Flash라고 적는다. Flow는 Veo·Omni·Nano Banana를 함께 적는다; 같은 두 도움말; 본문 미수록</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-19</td>
+<td>Runway는 13세 이상, 18세 미만은 보호자 허락이 필요하다.</td>
+<td>확인됨</td>
+<td>2026-10-23 약관; runway.com/terms-of-use</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-20</td>
+<td>Kling은 13세 미만 사용을 금지하고 미성년은 보호자 동의가 필요하다.</td>
+<td>확인됨</td>
+<td>2026-04-21; kling.ai/docs/user-policy</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-21</td>
+<td>유튜브는 비현실적인 애니메이션이나 제작 보조로만 AI를 쓴 영상에는 AI 표시를 요구하지 않는다.</td>
+<td>확인됨</td>
+<td>YouTube 도움말 14328491</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-22</td>
+<td>HyperFrames는 Node.js 22 이상과 FFmpeg가 필요하고, Claude Code 플러그인으로 설치한다.</td>
+<td>확인됨</td>
+<td>hyperframes README</td>
+<td>· 둘째 판: Anthropic 공식 마켓(claude-plugins-official) 등재 확인(2026-11-22)</td>
+</tr>
+<tr>
+<td>R6-23</td>
+<td>HyperFrames 커넥터(HeyGen 호스팅)의 요금.</td>
+<td>확인 불가</td>
+<td>README는 Studio 앱 무료·Pro 유료만 적음</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-24</td>
+<td>manim은 uv로 설치하며 LaTeX는 수식을 쓸 때만 필요하다.</td>
+<td>확인됨</td>
+<td>manim 설치 문서</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-25</td>
+<td>LLM으로 만든 manim 애니메이션 수업이 슬라이드보다 사후 시험 점수가 높았다(83% 대 78%).</td>
+<td>과장(부분 사실 포함)</td>
+<td>대학생 100명·수학·물리·단일 연구 결과다. 고교 생명과학 일반화는 근거 없음; arXiv 2604.05266; 본문 미수록</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-26</td>
+<td>렌더에 성공한 교육 애니메이션도 틀린 내용·시각 결함이 남을 수 있다.</td>
+<td>확인됨</td>
+<td>arXiv 2611.08294, 2502.19400</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-27</td>
+<td>CapCut 약관은 이용자 영상·목소리에 넓은 라이선스를 요구한다.</td>
+<td>과장(부분 사실 포함)</td>
+<td>: 넓은 라이선스 조항은 보도됐으나 CapCut은 해당 조항이 바뀌지 않았고 서비스 제공 범위로 한정된다고 반박; TechRadar 2025-06-22</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-28</td>
+<td>교과서에 실린 그림은 교과서이므로 저작권 없이 자유롭게 써도 된다.</td>
+<td>틀림</td>
+<td>한국교육신문 저작권 문답(교과서도 저작물)</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-29</td>
+<td>수업목적 이용 조항으로 만든 영상을 유튜브 전체 공개로 올려도 된다.</td>
+<td>확인 불가</td>
+<td>조문 원문 미열람. "수업목적은 직접 교수행위"라는 해설에 비추어 공개 업로드는 범위 밖으로 보는 것이 안전하다(의견); 한국교육신문, 저작권법 제25조 해설</td>
+<td></td>
+</tr>
+<tr>
+<td>R6-30</td>
+<td>Claude 채팅(개인 요금제)에서 MP4 파일을 바로 받을 수 있다.</td>
+<td>확인 불가</td>
+<td>Anthropic 기본 스킬 video-making은 있으나 채팅 환경 실행 시험 안 함(리포트 5와 같음)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>B.7 7장 에이전트·하네스 만드는 법(리포트 7)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·기준일</th>
+<th>출처 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R7-01</td>
+<td>SKILL.md의 name은 64자 이하, 영어 소문자·숫자·하이픈만, "anthropic"·"claude"는 못 쓴다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices</td>
+</tr>
+<tr>
+<td>R7-02</td>
+<td>claude.ai에 올리는 스킬의 description 상한은 200자다(개발자 문서 기준은 1,024자)</td>
+<td>확인됨</td>
+<td>문서마다 상한이 다름 → 200자 이내가 안전 · 둘째 판 정정: claude.ai 도움말 200자, 공개 사양(Agent Skills) 1,024자, 공식 예시 doc-coauthoring 428자. 200자 넘는 스킬이 실제로 거부되는지는 확인하지 못했다(지시서 A-3)</td>
+<td>https://support.claude.com/en/articles/12512198-creating-custom-skills</td>
+</tr>
+<tr>
+<td>R7-03</td>
+<td>Claude Code는 description과 when_to_use를 합쳐 1,536자에서 자른다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://code.claude.com/docs/en/skills</td>
+</tr>
+<tr>
+<td>R7-04</td>
+<td>SKILL.md 본문은 500줄 미만을 권한다</td>
+<td>확인됨</td>
+<td>모범 사례 문서</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-05</td>
+<td>공식 문서는 "평가를 먼저, 3개 이상" 만들고 스킬 없는 기준선과 비교하라고 한다</td>
+<td>확인됨</td>
+<td>모범 사례 문서, skills 문서 "Evaluate and iterate"</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-06</td>
+<td>코워크·클라우드 세션(예약 포함)은 내 컴퓨터의 <code>~/.claude/skills/</code>를 읽지 않고 계정 스킬만 쓴다. 데스크톱 예약 작업은 읽는다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://code.claude.com/docs/en/skills</td>
+</tr>
+<tr>
+<td>R7-07</td>
+<td>스킬은 Customize &gt; Skills에서 ZIP으로 올리며, 코드 실행(파일 만들기)이 켜져 있어야 한다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://support.claude.com/en/articles/12512180</td>
+</tr>
+<tr>
+<td>R7-08</td>
+<td>화면 녹화로 스킬을 만드는 기능은 Mac 코워크에서 Pro·Max·Ultra·Team만 된다(채팅·Windows·Free·Enterprise 불가). 녹화는 약 10분, 영상·음성은 남지 않고 스크린샷만 남는다</td>
+<td>확인됨</td>
+<td>도움말 12512198</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-09</td>
+<td>계정 스킬은 같은 계정으로 로그인한 Claude Code 터미널(v2.1.273 이상)에 한 방향으로 동기화된다</td>
+<td>확인됨</td>
+<td>도움말 12512180</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-10</td>
+<td>CLAUDE.md는 강제 설정이 아니라 맥락이며, 파일당 200줄 미만을 권한다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://code.claude.com/docs/en/memory</td>
+</tr>
+<tr>
+<td>R7-11</td>
+<td>CLAUDE.md를 <code>@파일</code>로 나눠 가져오면 맥락 사용량이 줄어든다</td>
+<td>틀림</td>
+<td>같은 문서: 가져온 파일도 함께 읽혀 맥락을 줄이지 않는다</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-12</td>
+<td><code>/doctor prompt-audit</code>가 지침·스킬의 낡은 지시와 충돌을 찾는다(v2.1.283 이상)</td>
+<td>확인됨</td>
+<td>memory 문서</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-13</td>
+<td>PreToolUse 훅에서 종료 코드 2를 내면 그 도구 호출이 막힌다. PostToolUse에서는 이미 실행된 뒤 오류 내용만 Claude에게 보인다</td>
+<td>확인됨</td>
+<td>hooks-guide, hooks 문서</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-14</td>
+<td>Stop 훅이 도구 호출 없이 8번 연속 막으면 Claude Code가 무시하고 멈춘다</td>
+<td>확인됨</td>
+<td>hooks-guide "Stop hook hits the block cap"</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-15</td>
+<td>에이전트형 훅은 실험 기능이다</td>
+<td>확인됨</td>
+<td>hooks-guide</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-16</td>
+<td>서브에이전트에 <code>memory: project</code>를 주면 <code>.claude/agent-memory/&lt;이름&gt;/</code>에 세션을 넘는 기억을 둔다</td>
+<td>확인됨</td>
+<td></td>
+<td>https://code.claude.com/docs/en/sub-agents</td>
+</tr>
+<tr>
+<td>R7-17</td>
+<td>Anthropic 실험에서 기능 목록은 JSON일 때 마크다운보다 모델이 함부로 고치는 일이 적었다</td>
+<td>확인됨</td>
+<td>Anthropic 자체 실험; 2025-11-26 엔지니어링 글</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-18</td>
+<td>하네스 판은 혼자 판보다 20배 넘게 비쌌다(6시간·200달러 vs 20분·9달러). 개선판 DAW 실행은 3시간 50분·124.70달러</td>
+<td>확인됨</td>
+<td>자체 실험, API 요금 기준; 2026-03-24 엔지니어링 글</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-19</td>
+<td>"하네스를 많이 붙일수록 늘 좋아진다"</td>
+<td>틀림</td>
+<td>같은 글: 부품마다 가정이 있고, 모델이 좋아지면 평가자가 불필요한 부담이 되는 과제도 생긴다</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-20</td>
+<td>skill-creator는 스킬 설명을 조금 "적극적으로" 쓰라고 권한다(덜 불리는 경향 때문)</td>
+<td>확인됨</td>
+<td>anthropics/skills의 skill-creator SKILL.md</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-21</td>
+<td>"스킬은 다른 스킬을 부를 수 없다"</td>
+<td>과장(부분 사실 포함)</td>
+<td>부분 사실; 도움말은 스킬이 다른 스킬을 명시적으로 참조할 수 없지만 Claude가 여러 스킬을 함께 쓴다고 한다. Claude Code 블로그는 스킬 끝에서 다음 스킬을 부르는 연쇄를 소개한다. 환경에 따라 다르다; 본문 미수록</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-22</td>
+<td>마켓플레이스 스킬 31,132개 중 26.1%에 취약점이 하나 이상, 스크립트 포함 스킬은 2.12배</td>
+<td>확인됨</td>
+<td>논문 초록, 외부 마켓 대상; arXiv 2601.10338</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-23</td>
+<td>Dreams는 원래 메모리 저장소를 고치지 않고 새 저장소를 만든다(연구 미리보기, API)</td>
+<td>확인됨</td>
+<td>platform.claude.com Dreams 문서</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-24</td>
+<td><code>anthropics/k12-teacher-skills</code>는 스킬 4개와 채점 기준표를 Apache-2.0으로 공개한다</td>
+<td>확인됨</td>
+<td>저장소 README(2026-11-22)</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-25</td>
+<td>코워크에서도 서브에이전트 파일(.claude/agents)을 그대로 만들어 쓸 수 있다</td>
+<td>확인 불가</td>
+<td>코워크는 스스로 일을 나누고 플러그인 안 서브에이전트는 동작한다(r3). 사용자가 직접 둔 에이전트 파일이 읽히는지는 공식 문서에서 찾지 못함</td>
+<td></td>
+</tr>
+<tr>
+<td>R7-26</td>
+<td><code>${CLAUDE_SKILL_DIR}</code>가 코워크 세션의 스킬 본문에서도 풀린다</td>
+<td>확인 불가</td>
+<td>Claude Code 문서에만 있음. 예시 스킬에 "안 풀리면 스킬 폴더의 scripts를 찾아 실행" 문장을 넣어 대비함</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>B.8 8장 기업과 산업 분석 사실표</h2>
+<h3>리포트 1(기업)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R8a-01</td>
+<td>anthropics/financial-services는 별 41,441, 포크 5,777, 최근 push 2026-11-12, Apache-2.0이다</td>
+<td>확인됨</td>
+<td>2026-11-22; GitHub 검색 API</td>
+</tr>
+<tr>
+<td>R8a-02</td>
+<td>마켓플레이스 이름은 claude-for-financial-services이고 플러그인 19개가 등록돼 있다</td>
+<td>확인됨</td>
+<td>marketplace.json 직접 열람</td>
+</tr>
+<tr>
+<td>R8a-03</td>
+<td>에이전트는 10개(Pitch, Meeting Prep, Market Researcher, Earnings Reviewer, Model Builder, Valuation Reviewer, GL Reconciler, Month-End Closer, Statement Auditor, KYC Screener)다</td>
+<td>확인됨</td>
+<td>README</td>
+</tr>
+<tr>
+<td>R8a-04</td>
+<td>financial-analysis에 데이터 커넥터가 11개 있다</td>
+<td>과장</td>
+<td>부분 불일치; README 표는 "11개", 같은 README의 MCP 표와 .mcp.json 목록은 Box 포함 12곳</td>
+</tr>
+<tr>
+<td>R8a-05</td>
+<td>claude-for-financial-advisors는 이 마켓플레이스로 설치된다</td>
+<td>틀림</td>
+<td>현재 기준; README 표에는 있으나 marketplace.json 목록에 없음. 별도 저장소 anthropics/claude-for-financial-advisors</td>
+</tr>
+<tr>
+<td>R8a-06</td>
+<td><code>/earnings</code> 기본 출력은 1쪽에 투자 등급·목표가가 있는 8~12쪽(3,000~5,000단어) DOCX, 차트 8~12개다</td>
+<td>확인됨</td>
+<td>commands/earnings.md</td>
+</tr>
+<tr>
+<td>R8a-07</td>
+<td><code>/earnings</code>는 시작 전에 최신 실적(발표 3개월 이내)인지 확인한다</td>
+<td>확인됨</td>
+<td>commands/earnings.md 2단계</td>
+</tr>
+<tr>
+<td>R8a-08</td>
+<td>earnings-reviewer는 출처 없는 숫자를 [UNSOURCED]로 표시하고, 공시·대본 속 지시를 실행하지 않으며, 외부에 게시하지 않는다</td>
+<td>확인됨</td>
+<td>agents/earnings-reviewer.md</td>
+</tr>
+<tr>
+<td>R8a-09</td>
+<td>thesis-tracker 원본에는 목표가·손절·비중 조절 칸이 있다</td>
+<td>확인됨</td>
+<td>skills/thesis-tracker/SKILL.md</td>
+</tr>
+<tr>
+<td>R8a-10</td>
+<td>comps-analysis는 웹 검색을 주 데이터로 쓰지 말라고 한다</td>
+<td>확인됨</td>
+<td>skills/comps-analysis/SKILL.md</td>
+</tr>
+<tr>
+<td>R8a-11</td>
+<td>코워크 설치 경로는 Plugins → Add → Add marketplace → Browse Anthropic sources → Financial Services이고, financial-analysis를 먼저 깐다. Team·Enterprise는 관리자가 추가한다</td>
+<td>확인됨</td>
+<td>Academy 튜토리얼</td>
+</tr>
+<tr>
+<td>R8a-12</td>
+<td>플러그인은 유료 요금제 전체에서 쓸 수 있다</td>
+<td>확인됨</td>
+<td>앞선 조사관 열람; Anthropic 2026-05-05 발표, 리포트 7 도움말 메모</td>
+</tr>
+<tr>
+<td>R8a-13</td>
+<td>Claude for Excel은 Pro·Max·Team·Enterprise에 정식 제공된다</td>
+<td>확인됨</td>
+<td>claude.com/docs/office-agents/excel</td>
+</tr>
+<tr>
+<td>R8a-14</td>
+<td>Claude for Excel은 엑셀 데이터 표와 매크로·VBA를 지원하지 않고, 아이패드·안드로이드·엑셀 2016·2019 영구 라이선스에서 돌지 않는다</td>
+<td>확인됨</td>
+<td>같은 문서</td>
+</tr>
+<tr>
+<td>R8a-15</td>
+<td>Claude for Excel은 2025-10 발표 당시 Max·Enterprise·Teams 한정 베타였다(첫 판 7장)</td>
+<td>확인됨</td>
+<td>당시 기준. 지금은 Pro 포함 정식; 첫 판 7장 출처, 같은 문서</td>
+</tr>
+<tr>
+<td>R8a-16</td>
+<td>2026-02-24 블로그는 플러그인 5개와 Excel·PowerPoint 연구 미리보기를 알렸다</td>
+<td>확인됨</td>
+<td>당시 기준. 지금 저장소는 플러그인 19개; claude.com 블로그</td>
+</tr>
+<tr>
+<td>R8a-17</td>
+<td>Vals AI Finance Agent v1.1에서 1위는 Claude Opus 4.7, 64.37%다</td>
+<td>확인됨</td>
+<td>2026-06-04 갱신 기준. 이후 모델 결과는 확인 불가; vals.ai</td>
+</tr>
+<tr>
+<td>R8a-18</td>
+<td>FinanceBench에서 GPT-4-Turbo+검색은 150문항 표본의 81%를 틀리거나 거부했다</td>
+<td>확인됨</td>
+<td>2023 옛 모델; arXiv 2311.11944(앞선 조사관 열람)</td>
+</tr>
+<tr>
+<td>R8a-19</td>
+<td>NBIM은 Claude로 직원당 주간 20% 시간을 줄였다</td>
+<td>확인됨</td>
+<td>회사 사례 페이지의 주장, 독립 검증 없음; claude.com/ko/customers/nbim</td>
+</tr>
+<tr>
+<td>R8a-20</td>
+<td>10-Q는 첫 세 분기마다 내고 재무제표는 감사받지 않은 것이다. 10-K에는 감사받은 재무제표가 있다</td>
+<td>확인됨</td>
+<td>investor.gov</td>
+</tr>
+<tr>
+<td>R8a-21</td>
+<td>미국 상장사는 분기 보고 대신 반기 보고를 고를 수 있게 됐다</td>
+<td>확인 불가</td>
+<td>2026-05 SEC 규칙안(S7-2026-15)까지만 확인, 최종 채택 미확인</td>
+</tr>
+<tr>
+<td>R8a-22</td>
+<td>한국 반기·분기보고서는 기간 끝난 뒤 45일 이내 제출이다</td>
+<td>확인됨</td>
+<td>자본시장법 제160조(해설 사이트)</td>
+</tr>
+<tr>
+<td>R8a-23</td>
+<td>사업보고서는 사업연도 끝난 뒤 90일 이내 제출이다</td>
+<td>확인 불가</td>
+<td>이번 세션 원문 미열람, 학습 지식; 자본시장법 제159조</td>
+</tr>
+<tr>
+<td>R8a-24</td>
+<td>OpenDART API는 일반적으로 2만 건 이상 요청하면 오류 020이 난다</td>
+<td>확인 불가</td>
+<td>2차 자료; k-skill 문서가 공식 가이드를 인용</td>
+</tr>
+<tr>
+<td>R8a-25</td>
+<td>NomaDamas/k-skill은 별 8,487, MIT, 최근 push 2026-11-18이다</td>
+<td>확인됨</td>
+<td>2026-11-22; GitHub 검색 API</td>
+</tr>
+<tr>
+<td>R8a-26</td>
+<td>k-skill의 SKILL.md는 실행 때 npx로 npm 패키지에서 지시문과 스크립트를 받아 온다</td>
+<td>확인됨</td>
+<td>company-analysis/SKILL.md, instruction.md</td>
+</tr>
+<tr>
+<td>R8a-27</td>
+<td>k-skill은 스킬 90개가 넘는 묶음이다</td>
+<td>과장</td>
+<td>부분 불일치; marketplace.json은 "90+", README는 134개</td>
+</tr>
+<tr>
+<td>R8a-28</td>
+<td>법원은 증권사 리서치 보고서의 창작성을 인정해 무단 유료 배포 업체에 3,000만 원 배상을 명했다</td>
+<td>확인됨</td>
+<td>보도 기준, 판결문 미열람; SBS Biz 2024-01-17</td>
+</tr>
+<tr>
+<td>R8a-29</td>
+<td>2024-08-14부터 유사투자자문업자는 SNS·오픈채팅방 같은 양방향 채널로 영업할 수 없다</td>
+<td>확인됨</td>
+<td>앞선 조사관 열람; 정책브리핑 2024-10-17</td>
+</tr>
+<tr>
+<td>R8a-30</td>
+<td>코워크는 재무 업무에서 큰 파일을 손상시키고 결과 검토 부담이 크다</td>
+<td>의견</td>
+<td>Savant Labs(경쟁 제품 판매사) 2026-04-22</td>
+</tr>
+<tr>
+<td>R8a-31</td>
+<td>금융 문서 어조 분석에는 Loughran·McDonald(2011) 단어 목록이 널리 쓰인다</td>
+<td>확인 불가</td>
+<td>학습 지식; 이번 세션 원문 미열람</td>
+</tr>
+<tr>
+<td>R8a-32</td>
+<td>바이오 사례에서 Anthropic은 문서가 뒷받침하지 않는 숫자는 추정하지 말고, 숨은 발견은 인용으로 확인하라고 안내한다</td>
+<td>확인됨</td>
+<td>Academy 사례</td>
+</tr>
+</tbody>
+</table>
+<h3>리포트 2(산업)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R8b-01</td>
+<td>Anthropic 공식 금융 저장소에 산업 개요 스킬 sector-overview가 있고, 시장 규모 출처·TAM 과장 구분·날짜 표시를 주의로 적는다</td>
+<td>확인됨</td>
+<td>SKILL.md 원문(2026-11-22)</td>
+</tr>
+<tr>
+<td>R8b-02</td>
+<td>Research는 유료 요금제(Pro·Max·Ultra·Team·Enterprise)에서 쓰고 웹 검색을 켜야 한다</td>
+<td>확인됨</td>
+<td>support.claude.com 11088861</td>
+</tr>
+<tr>
+<td>R8b-03</td>
+<td>Research는 데스크톱에 설정한 로컬 MCP 서버 도구를 쓰지 못한다</td>
+<td>확인됨</td>
+<td>같은 도움말</td>
+</tr>
+<tr>
+<td>R8b-04</td>
+<td>Research 중에는 커넥터 도구를 매번 승인 없이 쓴다</td>
+<td>확인됨</td>
+<td>같은 도움말</td>
+</tr>
+<tr>
+<td>R8b-05</td>
+<td>데스크톱 로컬 MCP는 Developer &gt; Edit Config로 claude_desktop_config.json을 고치고 완전히 종료 후 다시 열어 연결한다</td>
+<td>확인됨</td>
+<td>modelcontextprotocol.io 문서</td>
+</tr>
+<tr>
+<td>R8b-06</td>
+<td>로컬 MCP 서버는 내 계정 권한으로 돈다</td>
+<td>확인됨</td>
+<td>같은 문서의 보안 경고</td>
+</tr>
+<tr>
+<td>R8b-07</td>
+<td>OpenBB 본 저장소 라이선스는 Apache-2.0이다(깃허브 표기 NOASSERTION)</td>
+<td>확인됨</td>
+<td>LICENSE 원문</td>
+</tr>
+<tr>
+<td>R8b-08</td>
+<td>OpenBB 본 저장소가 openbq-org로 옮겨졌다</td>
+<td>과장(부분 사실 포함)</td>
+<td>: 검색 색인에서는 그렇게 보이나 README·PyPI는 옛 주소, 이유 미확인; gh 검색 2026-11-22</td>
+</tr>
+<tr>
+<td>R8b-09</td>
+<td>openbb-mcp-server 최신판은 2.0.1(2026-09-28), openbb는 5.0.0(2026-09-29)</td>
+<td>확인됨</td>
+<td>PyPI JSON</td>
+</tr>
+<tr>
+<td>R8b-10</td>
+<td>OpenBB MCP는 Claude Desktop에 uvx 명령과 stdio로 연결한다</td>
+<td>확인됨</td>
+<td>MCP 서버 README</td>
+</tr>
+<tr>
+<td>R8b-11</td>
+<td>OpenBB 데이터 제공자 대부분은 키가 필요하다</td>
+<td>확인됨</td>
+<td>문서 표현; docs.openbb.co API keys</td>
+</tr>
+<tr>
+<td>R8b-12</td>
+<td>k-skill의 KOSIS 일반 조회는 제3자 프록시 서버를 거친다</td>
+<td>확인됨</td>
+<td>kosis-stats 문서</td>
+</tr>
+<tr>
+<td>R8b-13</td>
+<td>k-skill은 CLI 사용량 통계를 모으며 환경 변수로 끌 수 있다</td>
+<td>확인됨</td>
+<td>k-skill README</td>
+</tr>
+<tr>
+<td>R8b-14</td>
+<td>ECOS는 데모 키 sample로 가입 없이 호출된다(10행 제한)</td>
+<td>확인됨</td>
+<td>직접 호출 성공, 10행 제한은 k-skill 문서 기준</td>
+</tr>
+<tr>
+<td>R8b-15</td>
+<td>FRED API는 모든 요청에 키가 필요하다</td>
+<td>확인됨</td>
+<td>fred.stlouisfed.org API key 문서</td>
+</tr>
+<tr>
+<td>R8b-16</td>
+<td>ClinicalTrials.gov API v2는 키 없이 쓸 수 있다</td>
+<td>확인됨</td>
+<td>직접 호출 성공(2026-11-22)</td>
+</tr>
+<tr>
+<td>R8b-17</td>
+<td>관세청 수출입실적 API는 무료이고 개발계정 트래픽 10,000이다</td>
+<td>확인됨</td>
+<td>공공데이터포털 상세 페이지</td>
+</tr>
+<tr>
+<td>R8b-18</td>
+<td>KOSIS 공유서비스에 분당 호출 건수 제한이 생겼다</td>
+<td>확인됨</td>
+<td>공지 제목; KOSIS 공지 2026-07-09, 본문 미열람</td>
+</tr>
+<tr>
+<td>R8b-19</td>
+<td>WSTS 2026 봄 전망: 2026년 1조 5,112억 달러, 메모리 +249.5%</td>
+<td>확인됨</td>
+<td>WSTS PDF 2026-06-02</td>
+</tr>
+<tr>
+<td>R8b-20</td>
+<td>WSTS 2025 가을 전망의 2026년 값은 9,750억 달러였다</td>
+<td>확인됨</td>
+<td>WSTS 보도 페이지</td>
+</tr>
+<tr>
+<td>R8b-21</td>
+<td>2026년 10월 한국 반도체 수출 564.4억 달러(+259.4%)</td>
+<td>확인됨</td>
+<td>보도 기준; 메트로신문 2026-11-01, 정부 보도자료 원문 미열람</td>
+</tr>
+<tr>
+<td>R8b-22</td>
+<td>IEA: 데이터센터 전력 2024년 415TWh → 2030년 945TWh</td>
+<td>확인됨</td>
+<td>2차 보도 기준; DatacenterDynamics, IEA 원문 열기 실패</td>
+</tr>
+<tr>
+<td>R8b-23</td>
+<td>IQVIA: 비만 치료제 시장(정가) 2025년 660억 달러, 2026년 920억 달러</td>
+<td>확인됨</td>
+<td>IQVIA 블로그 2026-04-21</td>
+</tr>
+<tr>
+<td>R8b-24</td>
+<td>IEA GEVO 2026: 2025년 전기차 판매 2,000만 대 이상</td>
+<td>확인됨</td>
+<td>2차 보도 기준; Electrek 2026-05-19</td>
+</tr>
+<tr>
+<td>R8b-25</td>
+<td>LLM 투자 전략의 우위는 기간·종목을 넓히면 크게 준다</td>
+<td>확인됨</td>
+<td>FINSABER 초록</td>
+</tr>
+<tr>
+<td>R8b-26</td>
+<td>GPT-4-Turbo+검색이 FinanceBench 질문의 81%를 틀리거나 거부했다</td>
+<td>확인됨</td>
+<td>옛 모델; arXiv 2311.11944</td>
+</tr>
+<tr>
+<td>R8b-27</td>
+<td>TradingAgents는 백테스트 재현을 보장하지 않는다고 스스로 적는다</td>
+<td>확인됨</td>
+<td>README</td>
+</tr>
+<tr>
+<td>R8b-28</td>
+<td>ai-hedge-fund는 실제 매매용이 아니며 유료 데이터 키가 필요하다</td>
+<td>확인됨</td>
+<td>README</td>
+</tr>
+<tr>
+<td>R8b-29</td>
+<td>2026년 세마글루타이드 독점이 끝나는 시장이 세계 비만 성인의 38%다</td>
+<td>확인됨</td>
+<td>IQVIA 블로그</td>
+</tr>
+<tr>
+<td>R8b-30</td>
+<td>HS 8542.32는 메모리, 8507.60은 리튬이온 축전지, 89류는 선박이다</td>
+<td>확인 불가</td>
+<td>학습 지식, 이번에 관세청 품목분류 미열람; 집필 때 관세청 품목분류 재확인</td>
+</tr>
+<tr>
+<td>R8b-31</td>
+<td>SIPRI 무기 이전 데이터베이스는 무료다</td>
+<td>확인 불가</td>
+<td>학습 지식; —</td>
+</tr>
+<tr>
+<td>R8b-32</td>
+<td>미국 생물보안법(BIOSECURE Act)의 현재 법적 상태</td>
+<td>확인 불가</td>
+<td>3-3 프롬프트가 원문 확인을 시킨다</td>
+</tr>
+<tr>
+<td>R8b-33</td>
+<td>예약 작업에서 로컬 MCP 서버를 쓸 수 있다</td>
+<td>확인 불가</td>
+<td>공식 문서 미확인</td>
+</tr>
+<tr>
+<td>R8b-34</td>
+<td>AI로 증권사 직원을 사칭하는 리딩방에 금감원이 '주의' 소비자경보를 냈다</td>
+<td>확인됨</td>
+<td>보도 기준; SBS Biz 2026-01-26</td>
+</tr>
+<tr>
+<td>R8b-35</td>
+<td>"산업 분석을 AI에게 맡기면 리포트 작성 시간이 크게 준다"</td>
+<td>의견</td>
+<td>측정 근거 없음; 이 리포트는 시간 약속을 하지 않는다</td>
+</tr>
+</tbody>
+</table>
+<h2>B.9 9장 생기부 세특 사실표</h2>
+<h3>리포트 3(규정·절차)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R9a-01</td>
+<td>2026학년도 기재요령은 AI로 생성한 자료를 서술형 항목에 그대로 입력하는 행위를 신뢰도 저하 사례로 명시한다</td>
+<td>확인됨</td>
+<td>기재요령 19쪽 5-다(원문 PDF)</td>
+</tr>
+<tr>
+<td>R9a-02</td>
+<td>같은 조항은 윤문 등 보조 수단으로 생성형 AI를 쓰면 최종 입력 전 허위·과장·유의사항 준수를 철저히 확인하라고 한다</td>
+<td>확인됨</td>
+<td>기재요령 19쪽 ※</td>
+</tr>
+<tr>
+<td>R9a-03</td>
+<td>학생부 허위 기재는 '학생성적 관련 비위'로 징계 감경에서 제외된다</td>
+<td>확인됨</td>
+<td>기재요령 19쪽 5-가 ※</td>
+</tr>
+<tr>
+<td>R9a-04</td>
+<td>서술형 항목 내용을 학생에게 작성·제출하게 하는 행위는 금지 사례다</td>
+<td>확인됨</td>
+<td>기재요령 19쪽 5-나</td>
+</tr>
+<tr>
+<td>R9a-05</td>
+<td>세특 근거로 활용할 학생 작성 자료는 동료평가서·자기평가서·수업산출물·소감문·독후감 다섯 가지로 한정된다</td>
+<td>확인됨</td>
+<td>기재요령 27쪽</td>
+</tr>
+<tr>
+<td>R9a-06</td>
+<td>과목별 세특은 과목별 500자, 2022 개정 1·2학년 공통과목은 1·2 합산 500자다</td>
+<td>확인됨</td>
+<td>기재요령 208쪽</td>
+</tr>
+<tr>
+<td>R9a-07</td>
+<td>NEIS 입력 단위는 Byte이고 한글 3Byte, 영문·숫자 1Byte, 엔터 1Byte다</td>
+<td>확인됨</td>
+<td>기재요령 208쪽 각주</td>
+</tr>
+<tr>
+<td>R9a-08</td>
+<td>공백·마침표·가운뎃점의 Byte도 기재요령에 정해져 있다</td>
+<td>확인 불가</td>
+<td>208쪽에는 한글·영문·숫자·엔터만 있다. 실제 값은 NEIS 화면으로 확인</td>
+</tr>
+<tr>
+<td>R9a-09</td>
+<td>연구보고서(소논문)는 지정 과목(과학과제 연구 등)에서 실적을 빼고만 세특에 쓸 수 있다</td>
+<td>확인됨</td>
+<td>기재요령 118쪽(1·2학년), 149쪽(3학년, 윤리문제 탐구 없음)</td>
+</tr>
+<tr>
+<td>R9a-10</td>
+<td>대회 명칭을 단순 행사로 바꿔 세특에 넣을 수 있다</td>
+<td>틀림</td>
+<td>기재요령 118쪽 ※</td>
+</tr>
+<tr>
+<td>R9a-11</td>
+<td>교육부는 2025년 7월 공문으로 생성형 AI를 윤문 등 보조 수단으로만 쓰고 최종 책임은 교사라고 안내했다</td>
+<td>확인됨</td>
+<td>보도 기준, 원문 미열람; 한국경제 2025-08-10. 공문 원문은 못 봄</td>
+</tr>
+<tr>
+<td>R9a-12</td>
+<td>감사원은 서울 고교 239곳(2021~2024) 점검에서 교원 803명이 51명 이상 학생에게 같은 세특을 쓴 것을 확인했다</td>
+<td>확인됨</td>
+<td>보도 기준, 원문 미열람; 뉴시스 2026-07-20, 한국일보 2026-07-22. 감사 보고서 원문 미확인</td>
+</tr>
+<tr>
+<td>R9a-13</td>
+<td>대학(또는 대교협)이 학생부 문장 유사도를 기계로 검사해 감점한다</td>
+<td>확인 불가</td>
+<td>공식 자료 없음. 학원장 기고(2025-03-08)·업체 대표 칼럼(2026-06-12)만 있음</td>
+</tr>
+<tr>
+<td>R9a-14</td>
+<td>입학사정관이 AI 문구를 90% 이상 걸러 낸다</td>
+<td>확인 불가</td>
+<td>매일신문 칼럼(2026-06-12)의 전언, 근거 없음</td>
+</tr>
+<tr>
+<td>R9a-15</td>
+<td>2026-07-29부터 학생부를 취득해 영업 목적으로 거래·이용하면 5년 이하 징역 또는 5천만 원 이하 벌금이다</td>
+<td>확인됨</td>
+<td>보도 기준, 원문 미열람; 연합뉴스 2026-07-26, 한국교육신문 2026-07-30. 조항 번호 미확인</td>
+</tr>
+<tr>
+<td>R9a-16</td>
+<td>전북교육청 가이드라인은 학생부 등 정성적 기록 작성에 AI 서비스를 쓰지 않도록 했다</td>
+<td>확인됨</td>
+<td>보도 기준, 원문 미열람; 한국교육신문 2026-08-04. '윤문' 포함 여부는 확인 불가</td>
+</tr>
+<tr>
+<td>R9a-17</td>
+<td>강원특별자치도교육청에 학생부 작성용 생성형 AI 지침이 있다</td>
+<td>확인 불가</td>
+<td>검색으로 찾지 못함. 강원 교사 대상 석사논문(2026-02)만 확인</td>
+</tr>
+<tr>
+<td>R9a-18</td>
+<td>5개 대학 공동연구는 '탐구력'을 지적 호기심을 바탕으로 탐구하고 문제를 해결하려는 노력으로 정의한다</td>
+<td>확인됨</td>
+<td>「학생부종합전형 공통 평가요소 및 평가항목」(2022-02-18) 17쪽</td>
+</tr>
+<tr>
+<td>R9a-19</td>
+<td>3학년 2학기 세특은 대입 수시 전형자료에 반영되지 않는다</td>
+<td>확인됨</td>
+<td>기재요령 117쪽 ※</td>
+</tr>
+<tr>
+<td>R9a-20</td>
+<td>고등학생의 96.6%가 수행평가 준비에 AI를 쓴다</td>
+<td>과장(부분 사실 포함)</td>
+<td>진학사 설문 351명(2025-09) 결과를 서울신문이 보도. 표본·업체 설문이라 전체 고교생으로 일반화하기 어렵다</td>
+</tr>
+<tr>
+<td>R9a-21</td>
+<td>수행평가에서 AI 도구를 쓰면 금지 행위를 명확히 정해 학생·학부모에게 사전 안내해야 한다</td>
+<td>확인됨</td>
+<td>기재요령 101쪽(제15조 해설), 경기도교육청 2026 시행지침</td>
+</tr>
+</tbody>
+</table>
+<h3>리포트 4(도구)</h3>
+<p>리포트 4의 기재요령 쪽수(p.18·26~27·207)는 지시서 A-2에 따라 인쇄 쪽(19·27·208쪽)으로 고쳐 적었다.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R9b-01</td>
+<td>NEIS 입력 단위는 Byte, 한글 1자 3Byte, 영문·숫자 1Byte, 엔터 1Byte</td>
+<td>확인됨</td>
+<td>기재요령 2026(고) 208쪽(인쇄 쪽, 지시서 A-2로 정정) 각주(원문 텍스트 9907행)</td>
+</tr>
+<tr>
+<td>R9b-02</td>
+<td>과목별 세특 500자(공통과목 1·2 합산 500자), 행특 300자</td>
+<td>확인됨</td>
+<td>같은 표</td>
+</tr>
+<tr>
+<td>R9b-03</td>
+<td>AI 생성 자료를 서술형 항목에 그대로 입력하면 안 되고, 윤문 보조 시 최종 입력 전 허위·과장·유의사항 준수를 확인해야 한다</td>
+<td>확인됨</td>
+<td>기재요령 2026 유의사항 5-다(19쪽(인쇄 쪽, 지시서 A-2로 정정))</td>
+</tr>
+<tr>
+<td>R9b-04</td>
+<td>서술형 항목 내용을 학생에게 작성·제출하게 하면 안 된다</td>
+<td>확인됨</td>
+<td>유의사항 5-나</td>
+</tr>
+<tr>
+<td>R9b-05</td>
+<td>활용 가능한 학생 작성 자료는 동료평가서·자기평가서·수업 산출물·소감문·독후감(교사 지도 아래)</td>
+<td>확인됨</td>
+<td>기재요령 27쪽(인쇄 쪽, 지시서 A-2로 정정)(조사관 3 메모와 일치)</td>
+</tr>
+<tr>
+<td>R9b-06</td>
+<td>korean-character-count <code>neis</code> 프로필은 줄바꿈을 2Byte로 센다</td>
+<td>확인됨</td>
+<td>instruction.md, 직접 실행(같은 글 190 vs 공식 규칙 189)</td>
+</tr>
+<tr>
+<td>R9b-07</td>
+<td>korean-character-count의 세는 스크립트에는 네트워크 코드가 없다</td>
+<td>확인됨</td>
+<td>소스(<code>require("node:fs")</code>만), 저장소 파일과 해시 일치</td>
+</tr>
+<tr>
+<td>R9b-08</td>
+<td>k-skill CLI는 입력 글을 보내지 않고 사용 통계만 보낸다</td>
+<td>과장(부분 사실 포함)</td>
+<td>문서에는 그렇게 적혀 있으나 코드 검증은 안 함. 통계 전송 자체는 있음</td>
+</tr>
+<tr>
+<td>R9b-09</td>
+<td>neis-counter는 입력 글을 서버로 보내지 않는다</td>
+<td>확인됨</td>
+<td>페이지 소스에 전송 코드 없음(2026-11-22). 단 localStorage 저장·GA 태그 있음</td>
+</tr>
+<tr>
+<td>R9b-10</td>
+<td>neis-counter는 엔터 2Byte, 가운뎃점·곡선 따옴표 1Byte로 센다</td>
+<td>확인됨</td>
+<td>페이지 소스</td>
+</tr>
+<tr>
+<td>R9b-11</td>
+<td>k-skill ★8,487·MIT, neis-counter ★148·MIT</td>
+<td>확인됨</td>
+<td>gh api(2026-11-22)</td>
+</tr>
+<tr>
+<td>R9b-12</td>
+<td>k-skill에는 스킬이 134개 있다</td>
+<td>과장(부분 사실 포함)</td>
+<td>README 표 134행. 마켓플레이스 설명은 "90+"라고 적혀 있어 서로 다르다</td>
+</tr>
+<tr>
+<td>R9b-13</td>
+<td>korean-spell-check는 글을 외부 사이트(nara-speller.co.kr)로 보낸다</td>
+<td>확인됨</td>
+<td>스크립트 <code>DEFAULT_RESULTS_URL</code></td>
+</tr>
+<tr>
+<td>R9b-14</td>
+<td>그 사이트는 비상업·개인·학생만 무료라고 안내한다</td>
+<td>확인 불가</td>
+<td>스킬 문서의 설명만 확인. 사이트는 Cloudflare 확인 화면 때문에 직접 못 읽음</td>
+</tr>
+<tr>
+<td>R9b-15</td>
+<td>korean-humanizer는 변경률 30%면 경고, 50%면 중단하고 없는 사실을 만들지 않는다</td>
+<td>확인됨</td>
+<td>instruction.md '4대 철칙'·'Length control'</td>
+</tr>
+<tr>
+<td>R9b-16</td>
+<td>전북교육청은 학생부 등 정성 기록 작성에 AI를 쓰지 않도록 했다</td>
+<td>확인됨</td>
+<td>한국교육신문 2026-08-04(자율 권고, 9-01 적용). 가이드라인 원문은 미열람</td>
+</tr>
+<tr>
+<td>R9b-17</td>
+<td>전남교육청은 AI를 참고 자료로만 쓰라고 안내했다</td>
+<td>확인됨</td>
+<td>위키트리 2026-06-12(연수 내용 보도)</td>
+</tr>
+<tr>
+<td>R9b-18</td>
+<td>그 밖의 시도교육청(전북·전남 외)에도 학생부 AI 사용 지침이 있다</td>
+<td>확인 불가</td>
+<td>검색으로 찾지 못함. 소속 교육청 공문으로 확인</td>
+</tr>
+<tr>
+<td>R9b-19</td>
+<td>Claude 'Help improve our AI models'를 끄면 새 대화를 학습에 쓰지 않는다</td>
+<td>확인됨</td>
+<td>privacy.claude.com(2026-08-03 갱신)</td>
+</tr>
+<tr>
+<td>R9b-20</td>
+<td>가명정보도 개인정보 보호법상 개인정보다</td>
+<td>확인됨</td>
+<td>개인정보 보호법 제2조 제1호 다목(가명정보를 개인정보 정의 안에 둠), 개인정보위 안내 페이지의 정의</td>
+</tr>
+<tr>
+<td>R9b-21</td>
+<td>대학이 같은 고교 학생부의 비슷한 문장을 가려내 낮게 평가한다</td>
+<td>과장(부분 사실 포함)</td>
+<td>언론 보도(지역내일 2025-03-08)뿐. 어느 대학이 어떤 기준으로 하는지 공식 자료 없음</td>
+</tr>
+<tr>
+<td>R9b-22</td>
+<td>ChatGPT로 쓴 학생부 내용은 시스템으로 평가에서 제외된다</td>
+<td>확인 불가</td>
+<td>같은 기사의 주장. 근거 자료 없음</td>
+</tr>
+<tr>
+<td>R9b-23</td>
+<td>dup_check.py는 가상 자료에서 거의 같은 문장 쌍(0.98, 0.93)을 찾는다</td>
+<td>확인됨</td>
+<td>직접 실행</td>
+</tr>
+<tr>
+<td>R9b-24</td>
+<td>hwpx 스킬은 표 머리글을 찾고 좌표로 채운 뒤 열림 점검을 통과한다</td>
+<td>확인됨</td>
+<td>한컴 화면 미확인; 직접 실행(<code>check --strict</code> ok). 빈 칸만 있는 새 표를 만들 때 base 틀에서 오류가 한 번 났다</td>
+</tr>
+<tr>
+<td>R9b-25</td>
+<td>Claude Code는 설정으로 작업 폴더 밖 읽기를 막을 수 있다</td>
+<td>확인됨</td>
+<td>Claude Code Settings 문서(<code>blockReadsOutsideWorkingDirectories</code>, v2.1.257+)</td>
+</tr>
+</tbody>
+</table>
+<h2>B.10 이 책에 실은 깃허브 저장소(2026-11-22 깃허브 검색 값, 10장 두 줄은 2026-11-23)</h2>
+<table>
+<thead>
+<tr>
+<th>저장소</th>
+<th>장</th>
+<th>별</th>
+<th>최근 갱신</th>
+<th>라이선스</th>
+<th>만든 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mattpocock/skills</td>
+<td>1</td>
+<td>329,807</td>
+<td>2026-11-19</td>
+<td>MIT</td>
+<td>개인</td>
+</tr>
+<tr>
+<td>anthropics/skills</td>
+<td>1·4·7·부록 C</td>
+<td>198,512</td>
+<td>2026-11-16</td>
+<td>저장소 표기 없음(폴더별)</td>
+<td>Anthropic</td>
+</tr>
+<tr>
+<td>anthropics/knowledge-work-plugins</td>
+<td>2·5</td>
+<td>36,653</td>
+<td>2026-11-21</td>
+<td>Apache-2.0</td>
+<td>Anthropic</td>
+</tr>
+<tr>
+<td>chrisryugj/kordoc</td>
+<td>2</td>
+<td>3,090</td>
+<td>2026-11-21</td>
+<td>MIT</td>
+<td>개인</td>
+</tr>
+<tr>
+<td>K-Dense-AI/scientific-agent-skills</td>
+<td>3·5</td>
+<td>58,033</td>
+<td>2026-11-16</td>
+<td>MIT</td>
+<td>회사(K-Dense)</td>
+</tr>
+<tr>
+<td>openai/codex-plugin-cc</td>
+<td>3</td>
+<td>35,334</td>
+<td>2026-07-08</td>
+<td>Apache-2.0</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td>heygen-com/hyperframes</td>
+<td>6</td>
+<td>87,878</td>
+<td>2026-11-22</td>
+<td>Apache-2.0</td>
+<td>회사(HeyGen)</td>
+</tr>
+<tr>
+<td>remotion-dev/remotion(본체) · remotion-dev/claude-code-plugin</td>
+<td>6</td>
+<td>74,770 · 94(리포트 6 값)</td>
+<td>2026-11-20</td>
+<td>Remotion 자체 라이선스</td>
+<td>회사(Remotion)</td>
+</tr>
+<tr>
+<td>obra/superpowers</td>
+<td>7</td>
+<td>323,773</td>
+<td>2026-11-03</td>
+<td>MIT</td>
+<td>커뮤니티</td>
+</tr>
+<tr>
+<td>anthropics/financial-services</td>
+<td>8</td>
+<td>41,441</td>
+<td>2026-11-12</td>
+<td>Apache-2.0</td>
+<td>Anthropic</td>
+</tr>
+<tr>
+<td>OpenBB</td>
+<td>8</td>
+<td>75,623</td>
+<td>2026-11-18</td>
+<td>Apache-2.0(LICENSE 원문. 깃허브 표기는 NOASSERTION)</td>
+<td>OpenBB</td>
+</tr>
+<tr>
+<td>NomaDamas/k-skill</td>
+<td>8 상자·9·부록 C</td>
+<td>8,487</td>
+<td>2026-11-18</td>
+<td>MIT</td>
+<td>커뮤니티</td>
+</tr>
+<tr>
+<td>hjh010501/neis-counter</td>
+<td>9</td>
+<td>148</td>
+<td>2026-08-08</td>
+<td>MIT</td>
+<td>개인</td>
+</tr>
+<tr>
+<td>modelcontextprotocol/servers</td>
+<td>부록 C</td>
+<td>92,148</td>
+<td>2026-11-19</td>
+<td>NOASSERTION(폴더별 표기)</td>
+<td>MCP 운영 그룹</td>
+</tr>
+<tr>
+<td>anthropics/claude-plugins-official</td>
+<td>10(frontend-design)</td>
+<td>47,996</td>
+<td>2026-11-22</td>
+<td>Apache-2.0</td>
+<td>Anthropic</td>
+</tr>
+<tr>
+<td>anthropics/claude-code</td>
+<td>10(변경 기록·이슈)</td>
+<td>156,719</td>
+<td>2026-11-22</td>
+<td>Anthropic 상업 약관</td>
+<td>Anthropic</td>
+</tr>
+</tbody>
+</table>
+<p>OpenBB: 깃허브 검색에서 저장소가 <code>openbq-org/OpenBB</code>로 보인다(2020-12-20 생성, 사본 아님, 홈페이지 openbb.co, 별 약 7.6만). PyPI 패키지 정보는 <code>OpenBB-finance/OpenBB</code>를 가리킨다. 조직 이름이 바뀐 이유는 확인하지 못했다. 설치 전에 PyPI 페이지의 Homepage가 openbb.co인지 본다.</p>
+<p>별은 검색 색인 값이라 저장소 화면과 조금 다를 수 있다. 별 수는 인기의 표시이지 안전의 증명이 아니다.</p>
+<h2>B.11 부록 C 사실표(리포트 7)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RC-01</td>
+<td>스킬은 Free 포함 전 요금제에서 쓰고, 코드 실행이 필요하다</td>
+<td>확인됨</td>
+<td>도움말 기준. 이전 메모에 claude.com 개요의 "Pro 이상" 표기가 있어 엇갈림; 12512180</td>
+</tr>
+<tr>
+<td>RC-02</td>
+<td>스킬 올리기 경로는 Customize &gt; Skills &gt; "+" &gt; "+ Create skill" &gt; "Upload a skill"</td>
+<td>확인됨</td>
+<td>12512180</td>
+</tr>
+<tr>
+<td>RC-03</td>
+<td>description 한도는 200자다</td>
+<td>과장(부분 사실 포함)</td>
+<td>도움말은 200자, claude.com 문서는 1,024자. 실제 업로드 거부 기준은 확인 불가; 12512198, claude.com Create custom skills</td>
+</tr>
+<tr>
+<td>RC-04</td>
+<td>Anthropic 공식 예시 스킬 19개의 설명문은 모두 200자를 넘는다</td>
+<td>확인됨</td>
+<td>204~1,068자, 2026-11-22 직접 셈; anthropics/skills 각 SKILL.md</td>
+</tr>
+<tr>
+<td>RC-05</td>
+<td>ZIP 맨 위는 스킬 폴더여야 하고, 폴더 이름은 name과 같아야 한다</td>
+<td>확인됨</td>
+<td>12512198, claude.com Create custom skills</td>
+</tr>
+<tr>
+<td>RC-06</td>
+<td>플러그인은 유료 전 요금제이고, 채팅에서는 스킬·명령만 동작한다</td>
+<td>확인됨</td>
+<td>13837440</td>
+</tr>
+<tr>
+<td>RC-07</td>
+<td>코워크는 플러그인 설치만으로 커넥터를 연결하지 않는다</td>
+<td>확인됨</td>
+<td>claude.com Install plugins</td>
+</tr>
+<tr>
+<td>RC-08</td>
+<td>코워크에 더할 수 있는 마켓은 25개, 플러그인 묶음은 200MB·5,000파일이 기본 한도다</td>
+<td>확인됨</td>
+<td>claude.com Install plugins</td>
+</tr>
+<tr>
+<td>RC-09</td>
+<td>Claude Code <code>/plugin install</code>은 바로 설치하지 않고 Will install·Context cost 상세 화면을 연다</td>
+<td>확인됨</td>
+<td>Context cost는 공식 마켓 플러그인에만; Install and manage plugins</td>
+</tr>
+<tr>
+<td>RC-10</td>
+<td>제3자 마켓의 자동 업데이트는 기본 꺼짐, 공식 마켓은 켜짐(knowledge-work-plugins·first-party-plugins 제외)</td>
+<td>확인됨</td>
+<td>Install and manage plugins</td>
+</tr>
+<tr>
+<td>RC-11</td>
+<td>마켓을 지우면 그 마켓에서 설치한 플러그인이 모두 지워진다</td>
+<td>확인됨</td>
+<td>Install and manage plugins</td>
+</tr>
+<tr>
+<td>RC-12</td>
+<td><code>~/.claude/skills/</code>의 스킬은 코워크와 클라우드 세션에서 읽히지 않는다</td>
+<td>확인됨</td>
+<td>Claude Code Skills 문서</td>
+</tr>
+<tr>
+<td>RC-13</td>
+<td>맞춤 커넥터는 Free 1개이고, Anthropic 클라우드에서 접속한다</td>
+<td>확인됨</td>
+<td>11175166</td>
+</tr>
+<tr>
+<td>RC-14</td>
+<td>데스크톱 확장(.mcpb)은 Node.js가 내장돼 따로 설치할 필요가 없다</td>
+<td>확인됨</td>
+<td>10949351</td>
+</tr>
+<tr>
+<td>RC-15</td>
+<td>filesystem 서버는 <code>--read-only</code>로 쓰기 도구를 등록하지 않는다</td>
+<td>확인됨</td>
+<td>서버 README; modelcontextprotocol/servers <code>src/filesystem/README.md</code></td>
+</tr>
+<tr>
+<td>RC-16</td>
+<td><code>gh skill</code>은 v2.90.0 이상, 2026-04 공개 미리보기이고, GitHub은 스킬이 검증되지 않았다고 밝힌다</td>
+<td>확인됨</td>
+<td>GitHub 변경 기록 2026-04-16</td>
+</tr>
+<tr>
+<td>RC-17</td>
+<td>2026-02 SANDWORM_MODE는 오타 이름 npm 패키지 19개로 Claude Code·Claude Desktop 설정에 가짜 MCP 서버를 등록했다</td>
+<td>확인됨</td>
+<td>보안 회사 분석. 피해 규모는 확인 불가; Endor Labs 2026-02-23</td>
+</tr>
+<tr>
+<td>RC-18</td>
+<td>equity-research 플러그인(v0.1.2)에는 MCP 서버가 없고 훅 파일이 비어 있다</td>
+<td>확인됨</td>
+<td>2026-11-22 저장소 읽음. 이후 바뀔 수 있다; anthropics/financial-services</td>
+</tr>
+<tr>
+<td>RC-19</td>
+<td>anthropics/skills 예시 스킬은 유료 요금제 claude.ai에 이미 들어 있다</td>
+<td>확인 불가</td>
+<td>README의 말. 화면에서 스킬마다 보이는지 확인하지 못함; anthropics/skills README</td>
+</tr>
+<tr>
+<td>RC-20</td>
+<td>코워크 "Add from a repository"는 비공개 GitHub 저장소도 받는다</td>
+<td>확인 불가</td>
+<td>문서는 "GitHub, GitHub Enterprise 지원"까지만; claude.com Install plugins</td>
+</tr>
+<tr>
+<td>RC-21</td>
+<td>DeepWiki MCP는 무료이고 로그인이 필요 없다</td>
+<td>확인됨</td>
+<td>운영사 문서 기준; docs.devin.ai</td>
+</tr>
+</tbody>
+</table>
+<h2>B.12 1~7장 깃허브 절 사실표</h2>
+<h3>리포트 5(1~4장)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RG5-01</td>
+<td>mattpocock/skills 별 329,802, MIT, 2026-11-19 push</td>
+<td>확인됨</td>
+<td>gh 검색 API 2026-11-22</td>
+</tr>
+<tr>
+<td>RG5-02</td>
+<td>mattpocock-skills가 Anthropic 공식 마켓(claude-plugins-official) 목록에 있다</td>
+<td>확인됨</td>
+<td>marketplace.json(2026-11-20 커밋)</td>
+</tr>
+<tr>
+<td>RG5-03</td>
+<td>claude.com 목록에서 mattpocock-skills는 "Anthropic verified" 표시가 없고 설치 1,745건</td>
+<td>확인됨</td>
+<td>claude.com/plugins/mattpocock-skills 2026-11-22 조회</td>
+</tr>
+<tr>
+<td>RG5-04</td>
+<td>grilling은 라운드마다 번호 질문과 추천 답을 주고 "예"면 추천 답 수락, 사실 찾기는 AI 몫</td>
+<td>확인됨</td>
+<td>grilling/SKILL.md</td>
+</tr>
+<tr>
+<td>RG5-05</td>
+<td>grill 세션은 흔히 약 45분 걸린다</td>
+<td>의견</td>
+<td>저자 블로그(aihero.dev)</td>
+</tr>
+<tr>
+<td>RG5-06</td>
+<td>anthropics/skills의 예시 스킬은 유료 요금제 Claude.ai에 이미 있다</td>
+<td>확인됨</td>
+<td>(README 기준), 화면 노출은 확인 불가; anthropics/skills README</td>
+</tr>
+<tr>
+<td>RG5-07</td>
+<td>doc-coauthoring은 맥락 모으기 → 다듬기 → 읽기 시험 3단계이고, claude.ai에서는 사용자가 새 대화로 시험</td>
+<td>확인됨</td>
+<td>doc-coauthoring/SKILL.md</td>
+</tr>
+<tr>
+<td>RG5-08</td>
+<td>doc-coauthoring 폴더에는 LICENSE 파일이 없다</td>
+<td>확인됨</td>
+<td>저장소 파일 목록(2026-11-16 커밋)</td>
+</tr>
+<tr>
+<td>RG5-09</td>
+<td>productivity는 /start·/update·/update --comprehensive와 TASKS.md·CLAUDE.md·memory/·dashboard.html을 쓴다(v1.3.1)</td>
+<td>확인됨</td>
+<td>productivity README·plugin.json</td>
+</tr>
+<tr>
+<td>RG5-10</td>
+<td>productivity는 claude.com 목록에 "Anthropic verified" 표시</td>
+<td>확인됨</td>
+<td>claude.com/plugins/productivity 2026-11-22</td>
+</tr>
+<tr>
+<td>RG5-11</td>
+<td>Cowork에서 설치한 플러그인은 계정에 저장돼 채팅·Claude Code에서도 쓴다</td>
+<td>확인됨</td>
+<td>Claude 문서 "Install plugins"</td>
+</tr>
+<tr>
+<td>RG5-12</td>
+<td>스킬 업로드는 Customize &gt; Skills &gt; "+" &gt; "+ Create skill" &gt; "Upload a skill", 코드 실행 필요, Free 포함</td>
+<td>확인됨</td>
+<td>Claude 지원 문서 2026-11-22 조회</td>
+</tr>
+<tr>
+<td>RG5-13</td>
+<td>kordoc은 Node.js 20 이상, <code>npx -y kordoc setup</code>, MCP 도구 22개, MIT</td>
+<td>확인됨</td>
+<td>kordoc README</td>
+</tr>
+<tr>
+<td>RG5-14</td>
+<td>kordoc "설치 1,700건 이상", "표 구조 100% 일치"</td>
+<td>확인 불가</td>
+<td>README 자기 집계, claude.com 페이지 조회 실패</td>
+</tr>
+<tr>
+<td>RG5-15</td>
+<td>계정 사본 citation-management(v2.3)에 validate_citations.py·search_pubmed.py가 없다(원본에는 있음)</td>
+<td>확인됨</td>
+<td>세션 파일 목록과 원본 저장소 비교 2026-11-22</td>
+</tr>
+<tr>
+<td>RG5-16</td>
+<td>citation-management의 DOI 검사는 등록 여부만 보고 서지 비교·철회는 따로 해야 한다</td>
+<td>확인됨</td>
+<td>references/citation_validation.md</td>
+</tr>
+<tr>
+<td>RG5-17</td>
+<td>Codex 플러그인은 ChatGPT 구독(무료 포함) 또는 API 키, Node 18.18 이상이 필요하다</td>
+<td>확인됨</td>
+<td>codex-plugin-cc README</td>
+</tr>
+<tr>
+<td>RG5-18</td>
+<td><code>/codex:review</code>는 초점 글을 받지 않고, 리뷰 게이트는 한도를 빠르게 쓸 수 있다</td>
+<td>확인됨</td>
+<td>codex-plugin-cc README</td>
+</tr>
+<tr>
+<td>RG5-19</td>
+<td>discernment-nudge는 대화당 1회, 이미 검증을 요청한 답에는 붙지 않고, 영어 머리줄이 고정돼 있다</td>
+<td>확인됨</td>
+<td>discernment-nudge/SKILL.md</td>
+</tr>
+<tr>
+<td>RG5-20</td>
+<td>Claude Academy "Discernment toolkit"이 discernment 스킬을 소개하고 채팅으로 설치를 요청하는 문구를 안내한다</td>
+<td>확인됨</td>
+<td>Academy 튜토리얼(2026-09-10)</td>
+</tr>
+<tr>
+<td>RG5-21</td>
+<td>커뮤니티 팩트체크 스킬 중 별이 가장 많은 것은 84개</td>
+<td>확인됨</td>
+<td>검색어 기준; gh 검색 "fact-check skill claude" 등 2026-11-22</td>
+</tr>
+<tr>
+<td>RG5-22</td>
+<td>prompt-eng-interactive-tutorial은 API 키가 필요하고 claude-3-haiku-20240307로 설정돼 있다</td>
+<td>확인됨</td>
+<td>00_Tutorial_How-To.ipynb</td>
+</tr>
+<tr>
+<td>RG5-23</td>
+<td>"이 스킬을 쓰면 인용 검증이 끝난다"</td>
+<td>틀림</td>
+<td>3·4칸(그 말을 하는가, 철회)은 스킬 범위 밖(#16)</td>
+</tr>
+</tbody>
+</table>
+<h3>리포트 6(5~7장)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RG6-01</td>
+<td>K-Dense-AI/claude-scientific-skills는 scientific-agent-skills로 이름이 바뀌었다. 별 58,032, MIT, 스킬 177개, v2.72.0</td>
+<td>확인됨</td>
+<td>README 첫머리 안내, gh 검색 2026-11-22. 부록 E의 "조회 안 됨"은 이름 변경 때문</td>
+</tr>
+<tr>
+<td>RG6-02</td>
+<td>계정의 citation-management·scientific-writing은 K-Dense가 만들었다</td>
+<td>확인됨</td>
+<td>세션 스킬 SKILL.md 머리말 <code>skill-author: K-Dense Inc.</code></td>
+</tr>
+<tr>
+<td>RG6-03</td>
+<td>K-Dense README는 한꺼번에 다 설치하지 말고 SKILL.md를 먼저 읽으라고 한다</td>
+<td>확인됨</td>
+<td>README "Security Disclaimer"</td>
+</tr>
+<tr>
+<td>RG6-04</td>
+<td>K-Dense 보안 보고서에서 citation-management·literature-review는 CRITICAL, paper-lookup·peer-review는 SAFE다</td>
+<td>확인됨</td>
+<td>docs/security-report.md(2026-11-16 생성)</td>
+</tr>
+<tr>
+<td>RG6-05</td>
+<td>citation-management의 CRITICAL은 학술 API용 키·이메일 환경변수를 읽어 학술 API로 보내는 형태 때문이다</td>
+<td>의견</td>
+<td>계정 사본 scripts 직접 열람(환경변수 4종, 접속 주소 학술 API뿐). 모든 경로를 다 추적하지는 않았다</td>
+</tr>
+<tr>
+<td>RG6-06</td>
+<td>literature-review 그림 스크립트는 상위 폴더 <code>.env</code>까지 찾아 OpenRouter 키를 읽고 openrouter.ai로 보낸다</td>
+<td>확인됨</td>
+<td>generate_schematic_ai.py 114~131줄 부근 주석·코드</td>
+</tr>
+<tr>
+<td>RG6-07</td>
+<td>paper-lookup은 학술 API 18곳을 쓰고 키가 필요 없으며 표준 라이브러리만 쓴다</td>
+<td>확인됨</td>
+<td>SKILL.md compatibility 칸</td>
+</tr>
+<tr>
+<td>RG6-08</td>
+<td>peer-review 도구는 네트워크·모델·외부 서비스를 부르지 않는다</td>
+<td>확인됨</td>
+<td>SKILL.md compatibility 칸("local-only")</td>
+</tr>
+<tr>
+<td>RG6-09</td>
+<td>코워크 셸 명령의 바깥 접속은 Settings &gt; Capabilities의 네트워크 설정이 정한다. 커넥터는 이 설정을 타지 않는다</td>
+<td>확인됨</td>
+<td>Cowork network-access 문서</td>
+</tr>
+<tr>
+<td>RG6-10</td>
+<td>채팅(claude.ai)의 코드 실행도 같은 네트워크 설정을 따른다</td>
+<td>확인 불가</td>
+<td>공식 문서는 코워크만 다룬다</td>
+</tr>
+<tr>
+<td>RG6-11</td>
+<td>bio-research는 커넥터 11개와 스킬 5개+start다</td>
+<td>과장(부분 사실 포함)</td>
+<td>깃허브는 11개(Benchling 주소 빈칸)·5+start, claude.com 페이지는 커넥터 10·스킬 6. 설치 화면에서 확인</td>
+</tr>
+<tr>
+<td>RG6-12</td>
+<td>Customize &gt; Plugins로 더한 플러그인의 스킬·명령·커넥터는 채팅에서도 돌고, 에이전트는 코워크·Claude Code만</td>
+<td>확인됨</td>
+<td>claude.com Plugins 문서</td>
+</tr>
+<tr>
+<td>RG6-13</td>
+<td>HyperFrames는 Anthropic 공식 마켓(claude-plugins-official)에 있다</td>
+<td>확인됨</td>
+<td>marketplace.json(author HeyGen). 데스크톱 화면 표시는 눈으로 확인하지 못함</td>
+</tr>
+<tr>
+<td>RG6-14</td>
+<td>HyperFrames는 Node.js 22 이상과 FFmpeg가 필요하다</td>
+<td>확인됨</td>
+<td>README "Requirements"</td>
+</tr>
+<tr>
+<td>RG6-15</td>
+<td>HyperFrames의 reverse-any-video·style-sampling은 Pro(유료) 기능이다</td>
+<td>확인됨</td>
+<td>README 스킬 표</td>
+</tr>
+<tr>
+<td>RG6-16</td>
+<td>HyperFrames CLI는 사용 통계를 보내고, <code>telemetry disable</code>이나 <code>HYPERFRAMES_NO_TELEMETRY=1</code>로 끈다. 로그인하면 계정과 연결된다</td>
+<td>확인됨</td>
+<td>docs/packages/cli.mdx, commands/telemetry.ts</td>
+</tr>
+<tr>
+<td>RG6-17</td>
+<td>HyperFrames 기본 글꼴에 한국어(Noto Sans KR)는 없다</td>
+<td>확인됨</td>
+<td>skills/hyperframes/references/format.md(기본 목록에 Noto Sans JP만)</td>
+</tr>
+<tr>
+<td>RG6-18</td>
+<td>Remotion 플러그인 데스크톱 경로는 Code &gt; Customize &gt; Plugins &gt; Discover &gt; remotion &gt; Add이고, 설치 뒤 다시 시작한다</td>
+<td>확인됨</td>
+<td>Remotion 공식 문서(2026-11-22 열람)</td>
+</tr>
+<tr>
+<td>RG6-19</td>
+<td>Remotion은 Anthropic 공식 마켓에 없다</td>
+<td>확인됨</td>
+<td>marketplace.json 검색 결과 없음</td>
+</tr>
+<tr>
+<td>RG6-20</td>
+<td>학교가 Remotion 사용 주체면 서면 허가가 필요하다</td>
+<td>확인됨</td>
+<td>LICENSE.md(비영리 무료) + license FAQ(교육기관·정부기관은 서면 허가 필요). 첫 판 6장 판단과 일치</td>
+</tr>
+<tr>
+<td>RG6-21</td>
+<td>skill-creator는 채팅에서 켠 판·끈 판 비교와 수치 벤치마크를 건너뛰고, 설명문 최적화는 Claude Code(<code>claude -p</code>)가 필요하다</td>
+<td>확인됨</td>
+<td>skill-creator SKILL.md "Claude.ai-specific instructions"</td>
+</tr>
+<tr>
+<td>RG6-22</td>
+<td>skill-creator는 코워크에서 결과 비교 화면을 정적 HTML로 만든다</td>
+<td>확인됨</td>
+<td>같은 SKILL.md "Cowork-Specific Instructions"</td>
+</tr>
+<tr>
+<td>RG6-23</td>
+<td>anthropics/skills의 예시 스킬은 유료 요금제 claude.ai에 이미 있다</td>
+<td>확인됨</td>
+<td>README "Claude.ai" 절(문구 기준일은 README 갱신 시점)</td>
+</tr>
+<tr>
+<td>RG6-24</td>
+<td>superpowers는 <code>/plugin install superpowers@claude-plugins-official</code>로 깔리고, 스킬이 자동으로 "필수 절차"로 걸린다</td>
+<td>확인됨</td>
+<td>README, marketplace.json</td>
+</tr>
+<tr>
+<td>RG6-25</td>
+<td>superpowers는 몇 시간 자율 실행하는 일이 드물지 않다</td>
+<td>확인됨</td>
+<td>제작자 주장; README "How it works". 실제 사용량은 확인 불가</td>
+</tr>
+<tr>
+<td>RG6-26</td>
+<td>superpowers 시각 보조 화면은 로고를 외부에서 불러 판 번호를 알린다. <code>SUPERPOWERS_DISABLE_TELEMETRY</code>로 끈다</td>
+<td>확인됨</td>
+<td>README "Visual companion telemetry"</td>
+</tr>
+<tr>
+<td>RG6-27</td>
+<td><code>npx skills add</code>가 Claude Cowork에도 설치된다</td>
+<td>확인 불가</td>
+<td>K-Dense README 주장. 직접 시험하지 않음</td>
+</tr>
+<tr>
+<td>RG6-28</td>
+<td>공식 마켓은 자동 업데이트가 기본으로 켜져 있고, 다른 마켓은 꺼져 있다</td>
+<td>확인됨</td>
+<td>Claude Code 플러그인 문서(knowledge-work-plugins는 예외로 꺼짐)</td>
+</tr>
+</tbody>
+</table>
+<h2>B.13 확인하지 못한 것(2026-11-22)</h2>
+<ul>
+<li>스킬 name에 한글을 쓰면 실제로 올리기가 실패하는지. 이 책은 영어 소문자·숫자·하이픈으로 통일해 피했다.</li>
+<li>예약 작업 도움말(13854387) 본문의 "Require this computer" 화면 문구. 뜻(로컬 파일·앱이 필요한 작업은 로컬에서만 돈다)은 확인했다.</li>
+<li>스타일이 스킬로 옮겨지는 날짜와 요금제 범위(문서에 없음).</li>
+<li>코워크에서 구글 문서 "맨 위에 덧붙이기"가 실제로 되는지(도구는 있으나 실행 시험 안 함).</li>
+<li>개인 요금제 채팅에서 MP4를 바로 받을 수 있는지. Canva 한국어 자동 자막, Vrew 무료판 제한과 화면 이름, HyperFrames 관련 요금.</li>
+<li>Gemini 앱에서 SynthID를 확인하는 메뉴 경로. 웹 검색 켜기·Code 탭 권한 모드의 정확한 메뉴 경로.</li>
+<li>국가연구개발 AI 연구윤리 가이드 원문(기사 기준), 저작권법 제25조 원문, 외부 생명윤리 심의 경로, 학생부 기재 요령.</li>
+<li>ICMJE 권고 V.A절 본문(II.A.4·IV.A.3.d만 확인).</li>
+<li>코워크에서 사용자가 둔 <code>.claude/agents</code> 파일이 읽히는지, <code>${CLAUDE_SKILL_DIR}</code>가 코워크에서 풀리는지.</li>
+<li>채팅에서 스킬 스크립트(citation-management의 DOI 검증)가 도는지.</li>
+<li>편집장이 다시 열지 않은 수치: Stanford 연구·EBU·NewsGuard·판별기 61%·금감원 경보·유사투자자문 규정·AI 기본법(리포트 4), BCG·Gallup·Lee 외·Anthropic 내부 조사(리포트 2), 와튼 연구 묶음(리포트 1), Vrew·Typecast·CLOVA·ElevenLabs·Flow·Runway·Kling·유튜브 조건(리포트 6). 조사관 확인 그대로다.</li>
+</ul>
+<p>둘째 판에서 더한 것(지시서 I절):</p>
+<ul>
+<li>200자를 넘는 설명문의 스킬을 claude.ai가 실제로 거부하는지.</li>
+<li>doc-coauthoring 등 공식 예시 스킬이 유료 요금제의 Skills 목록에 실제로 보이는지(README 기준).</li>
+<li>productivity 플러그인이 Gmail·구글 캘린더 커넥터로 잘 도는지. 직접 넣은 로컬 연결 서버가 코워크에서 보이는지.</li>
+<li>k-skill의 npx 단계가 채팅·코워크에서 되는지, CLI가 문서대로 입력 글을 보내지 않는지(코드 검증 안 함).</li>
+<li>OpenBB 저장소의 조직 이름이 바뀐 이유. 키 없이 되는 데이터 제공자 목록.</li>
+<li>NEIS가 공백·문장부호를 몇 Byte로 세는지. 강원특별자치도교육청의 학생부 AI 지침 유무. 대학의 학생부 유사도 검사·AI 탐지.</li>
+<li>교육부 2025년 7월 공문 원문, 감사원 감사 보고서 원문, 전북 가이드라인 원문, 개정 초·중등교육법 조항 번호(모두 보도 기준).</li>
+<li>부록 C 따라 하기 C-3의 원격 서버 주소(편집장 미확인. 둘째 판은 디렉터리의 PubMed 커넥터 연결로 바꿨다).</li>
+<li>Remotion을 교사 개인 자격으로 쓰는 경우가 '교육기관'에 해당하는지.</li>
+<li>윈도에서 데스크톱 설정 파일을 여는 메뉴 경로(본문은 파일 탐색기 주소창 <code>%APPDATA%\Claude</code>로 적었다).</li>
+</ul>
+<h2>B.14 10장 VS Code 사실표(셋째 판, 2026-11-23 총괄 확인)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>주장</th>
+<th>판정</th>
+<th>조건·근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R10-01</td>
+<td>Claude Code VS Code 확장은 VS Code 1.94.0 이상과 Claude 유료 요금제(Pro·Max·Team·Enterprise) 또는 Console 계정이 필요하고 API 키는 필요 없다</td>
+<td>확인됨</td>
+<td>Anthropic 「Use Claude Code in VS Code」 Prerequisites(2026-11-23 열람)</td>
+</tr>
+<tr>
+<td>R10-02</td>
+<td>마켓플레이스 이름은 Claude Code for VS Code, 게시자 Anthropic, 설치 수 약 1,225만</td>
+<td>확인됨</td>
+<td>마켓플레이스 검색 화면 12,253,869 installs(2026-11-23 검색). 설치 수는 계속 바뀐다</td>
+</tr>
+<tr>
+<td>R10-03</td>
+<td>확장 정식판(GA)은 2026-01-20(미국 시각) 발표</td>
+<td>확인됨</td>
+<td>Impress 窓の杜 2026-01-21 보도(Claude 공식 X 게시 인용). 본문에는 날짜를 쓰지 않았다</td>
+</tr>
+<tr>
+<td>R10-04</td>
+<td>Spark 아이콘은 파일을 연 때 편집기 오른쪽 위에 보이고, 활동 막대·상태 표시줄·명령 팔레트로도 연다</td>
+<td>확인됨</td>
+<td>공식 문서 Get started</td>
+</tr>
+<tr>
+<td>R10-05</td>
+<td>권한 모드는 Auto·Manual·Plan·Edit automatically이고 v2.1.283 이상은 Auto로 시작한다</td>
+<td>확인됨</td>
+<td>공식 문서 Use the prompt box</td>
+</tr>
+<tr>
+<td>R10-06</td>
+<td>Manual 모드는 고치기 전에 원래·바뀔 내용을 나란히 보여 주고, 바뀐 곳별 Accept/Reject는 v2.1.275 이상, 100군데 초과면 파일 단위로만 검토</td>
+<td>확인됨</td>
+<td>공식 문서 Review changes</td>
+</tr>
+<tr>
+<td>R10-07</td>
+<td>initialPermissionMode는 사용자 설정에서만 읽고, manual은 default의 별칭이다</td>
+<td>확인됨</td>
+<td>공식 문서 Extension settings</td>
+</tr>
+<tr>
+<td>R10-08</td>
+<td>체크포인트 되감기는 Fork conversation from here / Rewind code to here / Fork conversation and rewind code 세 가지</td>
+<td>확인됨</td>
+<td>공식 문서 Rewind with checkpoints</td>
+</tr>
+<tr>
+<td>R10-09</td>
+<td>단축키: Ctrl/Cmd+Esc(포커스 전환), Alt/Option+K(@참조), Ctrl/Cmd+Shift+Esc(새 탭), Ctrl+Alt/Ctrl+Option+F(Focus view)</td>
+<td>확인됨</td>
+<td>공식 문서 VS Code commands and shortcuts</td>
+</tr>
+<tr>
+<td>R10-10</td>
+<td>확장은 터미널에 claude 명령을 만들지 않고, 확장과 CLI는 대화 기록과 ~/.claude/settings.json을 함께 쓴다</td>
+<td>확인됨</td>
+<td>공식 문서 VS Code extension vs. Claude Code CLI, Configure settings</td>
+</tr>
+<tr>
+<td>R10-11</td>
+<td>확장에서는 명령·스킬 일부만 되고 <code>!</code> 셸 단축과 Tab 완성이 없다</td>
+<td>확인됨</td>
+<td>공식 문서 비교표</td>
+</tr>
+<tr>
+<td>R10-12</td>
+<td>/plugins의 설치 범위는 Install for you / Install for this project / Install locally</td>
+<td>확인됨</td>
+<td>공식 문서 Install plugins</td>
+</tr>
+<tr>
+<td>R10-13</td>
+<td>/usage 사용량 막대·추천·기여 표는 이 컴퓨터 기록으로 계산한 근사값이다</td>
+<td>확인됨</td>
+<td>공식 문서 Check account and usage</td>
+</tr>
+<tr>
+<td>R10-14</td>
+<td>Windows CLI 설치는 PowerShell <code>irm https://claude.ai/install.ps1 | iex</code>, 관리자 권한 불필요, Git for Windows는 선택</td>
+<td>확인됨</td>
+<td>code.claude.com setup 문서(검색 결과 원문)</td>
+</tr>
+<tr>
+<td>R10-15</td>
+<td>VS Code Windows 사용자 설치판은 관리자 권한이 필요 없고 대부분에게 권장된다</td>
+<td>확인됨</td>
+<td>code.visualstudio.com Installing VS Code on Windows</td>
+</tr>
+<tr>
+<td>R10-16</td>
+<td>설치 '추가 작업' 네 칸(Open with Code 두 개, 편집기 등록, Add to PATH)</td>
+<td>확인됨</td>
+<td>대학 설치 안내·Microsoft Q&amp;A 화면 문구. 공식 문서는 'Setup adds VS Code to PATH'</td>
+</tr>
+<tr>
+<td>R10-17</td>
+<td>표시 언어는 Configure Display Language로 바꾸고 다시 시작이 필요하며 설정은 argv.json에 저장된다</td>
+<td>확인됨</td>
+<td>VS Code Display Language 문서</td>
+</tr>
+<tr>
+<td>R10-18</td>
+<td>낯선 폴더는 제한 모드로 열 수 있고, 제한 모드는 작업·디버깅·일부 설정을 막지만 악성 확장은 막지 못한다</td>
+<td>확인됨</td>
+<td>VS Code Workspace Trust 문서</td>
+</tr>
+<tr>
+<td>R10-19</td>
+<td>통합 브라우저: Browser: Open Integrated Browser, 보기 &gt; 브라우저, Ctrl+Alt+/(Mac Option+Cmd+/), 로컬 .html 직접 열기, localhost 링크 기본 연결</td>
+<td>확인됨</td>
+<td>VS Code Integrated browser 문서</td>
+</tr>
+<tr>
+<td>R10-20</td>
+<td>Publish to GitHub 명령으로 로컬 저장소를 깃허브에 바로 올린다(공개·비공개 선택)</td>
+<td>확인됨</td>
+<td>VS Code repos-remotes 문서, vscode.github.com</td>
+</tr>
+<tr>
+<td>R10-21</td>
+<td>무료 깃허브 계정은 공개 저장소에서만 Pages를 쓴다</td>
+<td>확인됨(일반 지식)</td>
+<td>깃허브 요금제 안내. 이번 판에서 원문 미열람</td>
+</tr>
+<tr>
+<td>R10-22</td>
+<td>상태 표시줄 인코딩 → Reopen with Encoding, files.autoGuessEncoding 기본값 끔</td>
+<td>확인됨</td>
+<td>VS Code 화면 문구, 다수 해설 글. 엑셀 한글 CSV가 CP949인 경우가 많다는 것은 사용자 보고</td>
+</tr>
+<tr>
+<td>R10-23</td>
+<td>Data Wrangler는 CSV 오른쪽 클릭 'Open in Data Wrangler'로 열리고 처음에 파이썬 커널·pandas를 확인한다</td>
+<td>확인됨</td>
+<td>VS Code Data Wrangler 문서·Quick Start</td>
+</tr>
+<tr>
+<td>R10-24</td>
+<td>Copilot Free: 자동 완성 월 2,000회, AI 크레딧 할당, 모델 자동 선택만. Pro 월 10달러. 인증 교사는 Pro 무료 자격이 될 수 있다</td>
+<td>확인됨</td>
+<td>docs.github.com Plans for GitHub Copilot(2026-11-23)</td>
+</tr>
+<tr>
+<td>R10-25</td>
+<td>Copilot은 2026-06-01부터 사용량 기반 AI 크레딧 과금</td>
+<td>확인됨(보도)</td>
+<td>tech-insider 등 보도, GitHub 문서의 legacy 안내와 일치</td>
+</tr>
+<tr>
+<td>R10-26</td>
+<td>VS Code 채팅의 Claude 에이전트는 Anthropic Agent SDK 통합이고 Copilot 구독으로 결제할 수 있으며, 1.133판에서 Anthropic·Copilot 공급자를 섞어 쓰게 됐다</td>
+<td>확인됨(보도 포함)</td>
+<td>VS Code third-party agents 문서, InfoWorld 2026-08-13</td>
+</tr>
+<tr>
+<td>R10-27</td>
+<td>chat.disableAIFeatures는 내장 AI 기능을 숨기고 Copilot 확장을 끄며 작업 영역 단위로도 된다</td>
+<td>확인됨</td>
+<td>VS Code Set up Copilot 문서</td>
+</tr>
+<tr>
+<td>R10-28</td>
+<td>Claude Code 확장이 chat.disableAIFeatures의 영향을 받는지</td>
+<td>확인 불가</td>
+<td>문서에 언급 없음. 본문은 켠 뒤 직접 확인하라고 적었다</td>
+</tr>
+<tr>
+<td>R10-29</td>
+<td>Microsoft는 2025년 6월까지 악성 의심 확장 136개를 검토해 110개를 내렸고 내린 확장은 설치본에서도 막힌다</td>
+<td>확인됨</td>
+<td>Microsoft 개발자 블로그 2025-06-11</td>
+</tr>
+<tr>
+<td>R10-30</td>
+<td>2026-01 AI 코딩 도우미를 표방한 확장 두 개(합계 약 150만 설치)가 데이터를 빼냈다</td>
+<td>확인됨(보도)</td>
+<td>BleepingComputer 2026-01-23, The Hacker News 2026-01-26</td>
+</tr>
+<tr>
+<td>R10-31</td>
+<td>VS Code는 2026년 11월 거의 매주 새 판(1.144~1.146)</td>
+<td>확인됨(보도)</td>
+<td>tech-insider(깃허브 릴리스 날짜 근거). 본문은 '보도 기준'으로 적었다</td>
+</tr>
+<tr>
+<td>R10-32</td>
+<td>frontend-design 플러그인은 스킬 하나(SKILL.md)와 설명서·라이선스로만 되어 있고 스크립트가 없다</td>
+<td>확인됨</td>
+<td>claude-plugins-official 저장소 파일 목록(2026-11-23 clone)</td>
+</tr>
+<tr>
+<td>R10-33</td>
+<td>anthropics/claude-code 저장소에 CHANGELOG.md와 plugins 폴더가 있고, 라이선스는 Anthropic 상업 약관</td>
+<td>확인됨</td>
+<td>저장소 파일 목록·LICENSE.md(2026-11-23)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>확인하지 못한 것(10장)</strong></p>
+<ul>
+<li>Claude Code 확장이 <code>chat.disableAIFeatures</code>의 영향을 받는지(R10-28).</li>
+<li>한국어 언어 팩 화면에서 '통합 브라우저에서 열기', '인코딩하여 다시 열기' 등 메뉴의 정확한 한국어 표기(본문은 영어 원문을 괄호로 함께 적었다).</li>
+<li>데스크톱 앱 Code 탭과 VS Code 확장이 같은 대화 기록을 공유하는지(문서는 확장과 CLI의 공유만 밝힌다).</li>
+<li>Live Server·Jupyter 확장의 현재 설치 수(별 수만 확인).</li>
+</ul>

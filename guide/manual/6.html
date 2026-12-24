@@ -1,0 +1,262 @@
+<p>Claude Code는 서브에이전트, 동적 워크플로, 예약 실행으로 나누기와 검사를 자동으로 돌리고, 데스크톱 앱 Code 탭이면 터미널 없이 시작한다. 채팅에서 사람이 하던 지휘를 Claude가 파일과 규칙에 따라 대신한다. 그래서 무엇을 맡기고 무엇을 막을지 파일로 적어 두는 것이 이 장의 핵심이다. 원리는 1장, 예약 방식 구분은 2장 표, 저장소 고르기는 8장을 본다.</p>
+<p>준비물: 유료 요금제 · Claude 데스크톱 앱(Code 탭) · 작업할 폴더 하나 · 기준일 2026-11-22</p>
+<h2>6.1 터미널 없이 시작하기 [Claude Code](유료)</h2>
+<ul>
+<li><strong>데스크톱 앱 Code 탭</strong>: Claude 데스크톱 앱(macOS·Windows, Linux는 베타)의 Code 탭이 곧 Claude Code다. 따로 설치할 것이 없고, 여러 세션을 나란히 돌리며 바뀐 곳과 만든 앱을 화면으로 본다. 세션을 서로 떼어 놓으려면 Git(파일 변경 기록 도구)이 필요하다.</li>
+<li><strong>웹 claude.ai/code</strong>: GitHub 저장소(코드와 기록을 담는 곳)를 고르면 Anthropic의 격리된 컴퓨터에서 고친다. 노트북을 닫아도 돌고, 사용 한도를 함께 쓴다.</li>
+<li><strong>휴대폰</strong>: Claude 앱의 Code 탭에서 클라우드 세션을 시작하고 확인한다.</li>
+</ul>
+<p>터미널은 나중에 배워도 된다. 코워크와 Code 탭은 스킬·플러그인·커넥터 설정을 함께 쓴다.</p>
+<h2>6.2 첫 실습: 조사·집필·검토 3인조</h2>
+<h3>바로 써 보기 6-1. 「젖당 오페론」 학습지와 형성평가 [Claude Code](Pro 이상)</h3>
+<p>고2 생명과학 1차시 학습지와 형성평가 5문항을, 출처 확인과 독립 검토를 거쳐 만든다.</p>
+<ol>
+<li>폴더(예: <code>~/수업자료/생명과학2</code>)에 아래 <code>CLAUDE.md</code>와 <code>.claude/agents/</code> 파일 세 개를 둔다. Claude에게 "이 내용으로 파일을 만들어라"라고 해도 된다.</li>
+<li>Code 탭에서 이 폴더로 세션을 연다. 처음엔 권한을 묻는 방식으로 둔다.</li>
+<li>주문서를 붙여 넣는다. Claude가 조사 → 집필 → 검토 순으로 맡긴다.</li>
+<li>검토 보고서를 읽고 고칠 것만 집필 담당에게 돌려보낸다(부분 반송).</li>
+</ol>
+<p><code>CLAUDE.md</code>(이 폴더에서 늘 지킬 규칙)</p>
+<pre><code class="language-markdown"># 생명과학 수업자료 폴더 규칙
+- 대상: 한국 고등학교 2학년 생명과학, 2022 개정 교육과정 용어를 쓴다.
+- 모든 사실 문장에는 출처(교과서명·쪽 또는 URL)를 sources.md에 남긴다. 출처가 없으면 &quot;확인 필요&quot;로 표시한다.
+- 학생 실명·학번 등 개인정보를 파일에 쓰지 않는다. 예시 학생은 &quot;학생 A&quot;로 쓴다.
+- 결과물: drafts/에 초안, final/에 검토 통과본. 원본 파일은 덮어쓰지 않고 새 파일로 만든다.
+- 문항은 정답 1개, 오답 선지는 흔한 오개념에서 만든다. 정답·해설은 answers/에 따로 둔다.
+</code></pre>
+<p><code>.claude/agents/bio-researcher.md</code>(조사 담당)</p>
+<pre><code class="language-markdown">---
+name: bio-researcher
+description: 생명과학 수업 주제의 개념·최신 연구·흔한 오개념을 조사할 때 먼저 사용. 파일을 고치지 않고 조사 메모만 돌려준다.
+tools: Read, Grep, Glob, WebSearch, WebFetch
+model: sonnet
+---
+너는 고등학교 생명과학 자료 조사원이다.
+1. 주제의 핵심 개념을 교육과정 수준에서 5~8개로 정리한다.
+2. 각 개념마다 신뢰할 출처(교과서, 대학 교재, 학술지, 정부·학회 사이트)를 URL과 함께 1개 이상 붙인다.
+3. 학생들이 흔히 갖는 오개념 3~5개를 근거와 함께 적는다.
+4. 확인하지 못한 내용은 &quot;확인 불가&quot;라고 쓴다. 추측으로 채우지 않는다.
+출력: 500단어 이내 요약 + 출처 목록. 파일을 만들지 않는다.
+</code></pre>
+<p><code>.claude/agents/bio-writer.md</code>(집필 담당)</p>
+<pre><code class="language-markdown">---
+name: bio-writer
+description: 조사 메모를 바탕으로 학습지·형성평가 문항 초안을 drafts/에 쓸 때 사용.
+tools: Read, Write, Edit, Glob
+model: opus
+---
+너는 21년차 생명과학 교사를 돕는 집필자다.
+- 조사 메모에 있는 사실만 쓴다. 새 사실이 필요하면 쓰지 말고 &quot;추가 조사 필요&quot;로 남긴다.
+- 학습지: 도입 질문 1개, 개념 정리, 그림 설명 칸, 탐구 활동 1개.
+- 형성평가: 5문항(선다형 4, 서술형 1). 각 오답 선지에는 어떤 오개념을 겨냥했는지 answers/에 적는다.
+- drafts/ 폴더에만 쓴다.
+</code></pre>
+<p><code>.claude/agents/bio-reviewer.md</code>(검토 담당)</p>
+<pre><code class="language-markdown">---
+name: bio-reviewer
+description: drafts/의 수업 자료를 독립적으로 검토할 때 사용. 작성 과정을 보지 않은 새 눈으로 사실 오류·문항 결함을 찾는다. 파일을 고치지 않는다.
+tools: Read, Grep, Glob, WebFetch
+model: opus
+---
+너는 엄격한 동료 교사 검토자다. 고치지 말고 보고만 한다.
+점검: (1) 사실 오류와 출처 불일치 (2) 교육과정 범위 이탈 (3) 정답이 둘이거나 없는 문항 (4) 개인정보 (5) 어려운 용어.
+출력 형식: 심각(반드시 수정) / 경고(수정 권장) / 제안 — 각 항목에 파일명·위치·고칠 방향.
+마지막 줄에 &quot;합격&quot; 또는 &quot;불합격&quot;을 쓴다.
+</code></pre>
+<p>주문서</p>
+<pre><code class="language-text">주제: 고2 생명과학 「젖당 오페론과 유전자 발현 조절」 1차시(50분).
+1) bio-researcher에게 개념·오개념·출처 조사를 맡겨라.
+2) 그 결과로 bio-writer가 drafts/operon_worksheet.md와 drafts/operon_quiz.md를 쓰게 하라.
+3) bio-reviewer가 두 파일을 검토하게 하라. 불합격이면 '심각' 항목만 writer에게 고치게 하고 한 번 더 검토하라(최대 2회).
+4) 합격본만 final/로 복사하라. 마지막에 무엇을 확인했고 무엇이 &quot;확인 필요&quot;로 남았는지 5줄로 보고하라.
+금지: 출처 없는 사실, 학생 개인정보, 원본 덮어쓰기.
+</code></pre>
+<p>받은 뒤 확인할 것: sources.md의 주소를 몇 개 직접 연다. 정답이 둘인 문항이 없는지 직접 풀어 본다. <code>/usage</code>로 서브에이전트가 쓴 사용량을 본다.</p>
+<h2>6.3 여러 일을 동시에 돌리는 다섯 가지 방식</h2>
+<p>공식 문서는 동시에 일하는 방법을 다섯 가지로 정리한다. 차이는 사람이 얼마나 끼어드는지, 내 컴퓨터에서 도는지 클라우드에서 도는지다(2026-11-22 기준).</p>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th>한 줄 설명</th>
+<th>상태</th>
+<th>비유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서브에이전트</td>
+<td>한 세션 안에서 곁가지 일을 맡기고 요약만 돌려받는다</td>
+<td>정식</td>
+<td>담임이 조교에게 "이 자료 찾아서 요점만 알려 줘"</td>
+</tr>
+<tr>
+<td>에이전트 뷰</td>
+<td>한 화면에서 배경 세션 여러 개를 보내고 살핀다</td>
+<td>연구 미리보기</td>
+<td>여러 반 과제를 한 출석부로 확인</td>
+</tr>
+<tr>
+<td>에이전트 팀</td>
+<td>팀장 세션이 팀원 세션들을 두고 메시지로 협업한다</td>
+<td>실험 기능, 기본 꺼짐</td>
+<td>교과협의회: 팀원끼리 직접 의견을 주고받는다</td>
+</tr>
+<tr>
+<td>동적 워크플로</td>
+<td>Claude가 쓴 스크립트가 수십~수백 개 일꾼을 돌리고 결과를 교차 확인한다</td>
+<td>유료 전 요금제(Pro는 <code>/config</code>에서 켬)</td>
+<td>문항 검토 위원회를 규칙표대로 자동 운영</td>
+</tr>
+<tr>
+<td>Claude Code의 Projects</td>
+<td>한 대화가 클라우드 작업 줄기 여러 개를 시작하고 관리한다</td>
+<td>공개 베타</td>
+<td>학년부장이 업무를 나눠 주고 진행판으로 관리</td>
+</tr>
+</tbody>
+</table>
+<p>Claude Code의 Projects는 채팅 프로젝트(지식 파일 묶음)와 다른 기능이다. Pro·Max·Ultra에서 공개 베타로 차례로 배포되고, Team·Enterprise에는 아직 없다. 하루에 새로 만들 수 있는 작업 줄기는 500개가 상한이다. 2026-09-17 개편 글은 채팅과 코워크의 프로젝트도 차례로 이 방식으로 올린다고 예고했지만, 시점은 확인하지 못했다. 학교 업무 문서 묶음을 던져 두고 처리하는 프로젝트 지침 예는 부록 A6-3에 있다.</p>
+<h2>6.4 서브에이전트 [Claude Code](유료)</h2>
+<p>서브에이전트는 자기 맥락(한 대화가 한꺼번에 들고 있는 자료), 자기 지시, 자기 도구 권한을 가진 일꾼 AI다. 검색 결과처럼 다시 안 볼 긴 출력을 주 대화에 쌓지 않고 요약만 돌려준다. 다만 서브에이전트의 사용량도 주 대화와 같은 한도에서 빠진다.</p>
+<p><strong>원칙. 맡긴다고 답이 더 똑똑해지지는 않는다.</strong> Anthropic의 모범 사례 문서는 "서브에이전트에 맡기면 더 좋은 답이 나온다"를 낡은 조언으로 분류한다. 서브에이전트가 쓸모 있는 곳은 넷이다. 서로 독립된 일을 동시에 할 때, 긴 출력을 떼어 놓을 때, 만든 과정을 안 본 새 눈으로 검토할 때, 도구를 줄인 안전한 일꾼이 필요할 때다. 링크 확인처럼 단순한 일은 가벼운 모델(<code>haiku</code>)에 맡겨 사용량을 줄인다.</p>
+<p>만드는 법은 둘이다. Claude에게 "~/.claude/agents/에 읽기 전용 검토 서브에이전트를 Sonnet으로 만들어라"라고 부탁하거나 파일을 직접 쓴다. 이 폴더에서만 쓸 것은 <code>.claude/agents/</code>, 모든 폴더에서 쓸 것은 <code>~/.claude/agents/</code>에 둔다. 예전 자료에 나오는 <code>/agents</code> 대화형 마법사는 2026-07-01에 없어졌다. 파일 머리에 쓰는 주요 칸은 넷이다(전체 칸은 부록 A6-6).</p>
+<table>
+<thead>
+<tr>
+<th>칸</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>고유 이름(필수)</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>언제 맡길지(필수). Claude가 이것을 보고 스스로 맡긴다</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>쓸 수 있는 도구. 생략하면 모두 물려받는다</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>sonnet</code>·<code>opus</code>·<code>haiku</code>·<code>fable</code> 등</td>
+</tr>
+</tbody>
+</table>
+<p>Anthropic이 밝힌 자사 사례로는 마케팅팀이 전문 서브에이전트 두 개로 광고 문구 수백 개를 만들었다. 같은 글은 Claude Code를 코드 생성기가 아니라 "생각 파트너"로 쓴 팀이 가장 잘 썼다고 정리했다(2025-07-24 Claude 블로그).</p>
+<h2>6.5 동적 워크플로 [Claude Code](유료, Pro는 <code>/config</code>에서 켬)</h2>
+<p>동적 워크플로는 Claude가 일에 맞춰 조율 스크립트를 쓰고, 그 스크립트가 배경에서 많은 서브에이전트를 돌리는 기능이다. 2026-05에 도입됐다. 모든 유료 요금제와 API에서 되고, Pro는 <code>/config</code>의 Dynamic workflows 줄에서 켜야 한다. 서브에이전트는 Claude가 차례마다 다음 일을 정하지만, 워크플로는 스크립트가 정한다.</p>
+<ol>
+<li><strong>쓰는 법</strong>: 내장 <code>/deep-research &lt;질문&gt;</code>을 쓰거나, 주문서에 <code>ultracode</code>나 "워크플로로 하라"는 말을 넣는다. 세션 전체를 워크플로로 돌리려면 <code>/effort ultracode</code>를 쓴다.</li>
+<li><strong>확인</strong>: 실행 전에 계획을 승인하고, <code>/workflows</code>로 진행을 본다. 마음에 들면 저장해 내 명령처럼 다시 쓴다.</li>
+<li><strong>예산</strong>: "use 10k tokens"처럼 토큰 예산을 건다(2026-06-02 Claude 블로그).</li>
+</ol>
+<p>Claude가 짜는 패턴은 여섯 가지다. 분류 후 처리, 펼치고 종합, 다른 일꾼이 반박하며 검사(적대적 검증), 많이 만들고 거르기, 둘씩 겨루는 토너먼트, 조건을 채울 때까지 반복이다.</p>
+<p>기본으로 일꾼 16개가 동시에 돌고, 한 번에 1,000개가 상한이다. 실행 중에는 사용자 입력을 받지 않으니 단계마다 승인이 필요하면 단계를 나눠 따로 돌린다. 사용량을 훨씬 많이 쓰므로 범위를 좁혀 시작하라고 Anthropic은 권한다. 바깥 웹 글을 읽는 일꾼에게는 실행·쓰기 권한을 주지 않고, 행동하는 일꾼은 그 요약만 보게 한다(격리).</p>
+<h3>바로 써 보기 6-2. 전형 변화 교차 확인 [Claude Code](유료)</h3>
+<p><code>/deep-research</code>는 여러 각도로 검색하고 출처를 교차 확인해, 검증하지 못한 주장은 "unverified"로 남긴다. 가상 학생 상담용 자료다.</p>
+<pre><code class="language-text">/deep-research 2027학년도 대입에서 생명과학·의생명 계열 학과(서울·경기·강원 10개 대학)의 수시 학생부종합 전형 변화를 대학 입학처 공식 발표 기준으로 정리하라. 대학별로 모집인원 변화, 서류·면접 변화, 출처 URL과 발표일을 표로. 공식 발표를 못 찾은 항목은 '확인 불가'로.
+</code></pre>
+<p>받은 뒤 확인할 것: 표의 모든 수치를 입학처 원문과 직접 대조한다. 입시 정보는 자주 바뀐다. 사용량이 많이 드니 질문 범위를 좁힌다.</p>
+<h2>6.6 에이전트 팀 [Claude Code·터미널 필요]</h2>
+<p>에이전트 팀은 2026-02-05에 연구 미리보기로 나왔고, 지금도 실험 기능이며 기본으로 꺼져 있다. 켜려면 설정 파일(settings.json)에 환경 변수 <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS</code>를 <code>1</code>로 넣는다. 팀장 세션이 팀원 세션을 두고, 팀원은 공유 작업 목록에서 일을 가져가며 서로 직접 메시지를 주고받는다. 팀원마다 별도 세션이라 서브에이전트보다 사용량이 많다.</p>
+<p>공식 문서는 팀원 3~5명으로 시작하라고 권하고, 집중한 3명이 흩어진 5명보다 나은 경우가 많다고 적는다. 팀원끼리 대화할 필요가 없는 일은 서브에이전트로 충분하다는 것이 이 매뉴얼의 판단이다. 팀 기능을 켜면 요청하지 않아도 Claude가 팀원을 띄울 수 있다.</p>
+<h2>6.7 사람 없이 돌리기</h2>
+<p>예약 방식 다섯 가지의 차이는 2장 구분표에 있다. 여기서는 Claude Code 쪽 쓰는 법만 적는다.</p>
+<ul>
+<li><strong><code>/schedule</code></strong>: 클라우드 예약 작업을 대화로 만든다. 예: <code>/schedule daily PR review at 9am</code>. 기본 네트워크가 제한되어 허용 목록 밖 사이트는 막힌다. 내 계정 이름으로 커밋과 메시지가 나간다.</li>
+<li><strong><code>/loop</code></strong>: 세션 안에서 일정 간격으로 반복한다. 예: <code>/loop 5m 배포 확인</code>. 7일 뒤 자동으로 끝난다.</li>
+<li><strong><code>/goal</code></strong>: 완료 조건을 주면 Claude가 차례마다 조건을 채웠는지 판정하며 계속 일한다. 예: <code>/goal pytest가 모두 통과하고 검토 담당이 '심각' 0건을 보고할 때까지</code>.</li>
+<li><strong>GitHub Actions</strong> [Claude Code·터미널 필요]: anthropics/claude-code-action으로 저장소에서 Claude를 정기적으로 돌린다. 가장 쉬운 설정은 터미널 Claude Code에서 <code>/install-github-app</code>을 치는 것이다(github.com 저장소만). API 키나 구독 토큰(Pro·Max·Ultra·Team·Enterprise) 둘 다 쓸 수 있다. 주의는 셋이다. 주문서만 주면 Claude에게 명령 실행·GitHub 권한이 없어서 필요한 도구를 <code>--allowedTools</code>로 하나씩 열어 줘야 한다. GitHub는 예약 워크플로를 기본 브랜치에서만 돌리고, 공개 저장소는 60일간 활동이 없으면 예약을 끈다. 비밀값은 저장소 Secrets에만 둔다. 예시 파일은 부록 A6-4에 있다.</li>
+</ul>
+<p>이미 쓰고 있는 아침 발행물을 Claude Code 클라우드 예약 작업으로 옮길 필요는 없다. 결과를 GitHub 저장소에 쌓는 발행물일 때 비교해 볼 만한 방식이고, 주문서는 부록 A6-1에 있다. 주식 백테스트 코드를 검사 통과까지 다듬고 독립 리뷰어가 미래 정보 누수를 점검하는 예는 부록 A6-2에 있다.</p>
+<h2>6.8 스킬·플러그인·훅·CLAUDE.md</h2>
+<table>
+<thead>
+<tr>
+<th>이름</th>
+<th>무엇</th>
+<th>언제 쓰나</th>
+<th>교사 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLAUDE.md</td>
+<td>사람이 쓰는 폴더 규칙. 세션마다 읽힌다</td>
+<td>늘 지킬 맥락</td>
+<td>"출처 없는 사실은 '확인 필요'로 표시한다"</td>
+</tr>
+<tr>
+<td>스킬</td>
+<td>일의 절차를 적은 폴더(SKILL.md). 필요할 때만 읽힌다</td>
+<td>되풀이하는 절차</td>
+<td>평가 문항 검토 절차</td>
+</tr>
+<tr>
+<td>플러그인</td>
+<td>스킬·서브에이전트·훅·커넥터 묶음</td>
+<td>남이 만든 묶음을 쓸 때</td>
+<td>Remotion 플러그인(4장)</td>
+</tr>
+<tr>
+<td>훅</td>
+<td>정한 시점에 반드시 실행되는 스크립트</td>
+<td>예외 없는 규칙</td>
+<td>파일을 고칠 때마다 검사 스크립트 돌리기</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>바깥 도구를 잇는 공용 규격</td>
+<td>다른 도구를 붙일 때</td>
+<td>Codex 검토(5장)</td>
+</tr>
+</tbody>
+</table>
+<p>CLAUDE.md는 맥락일 뿐 강제가 아니다. Anthropic은 예외 없는 규칙은 훅이나 거부 규칙으로 만들라고 한다. 실험실 문을 열면 저절로 켜지는 환풍기처럼, 훅은 사람이 잊어도 정해진 순간에 반드시 돈다. CLAUDE.md는 파일당 200줄 미만으로, "코드를 잘 정리" 대신 "검사 통과 후 커밋"처럼 확인할 수 있는 문장으로 쓴다. 공식 플러그인 마켓플레이스 claude-plugins-official은 기본으로 추가되어 있지만, 목록 대부분은 협력사와 다른 저자가 올렸다(8장).</p>
+<h2>6.9 권한과 auto 모드</h2>
+<p>Claude Code의 기본은 auto 모드다. 2026-08-14부터 Pro·Max·Team 새 세션의 기본값이 됐고, 분류기가 쓰는 추가 토큰은 구독자에게 청구하지 않는다(2026-08-07 Claude 블로그). auto 모드에서는 별도 분류기가 요청을 넘어서는 행동이나 읽은 글의 숨은 지시에 끌려간 것 같은 행동을 미리 막는다. 사용자가 권한 확인 요청의 93%를 그냥 승인하는 확인 피로가 이 기능의 배경이다(2026-03-25 Anthropic 엔지니어링 글).</p>
+<p>하지만 auto 모드는 안전을 보장하지 않는다고 공식 문서가 적는다. 2026-03-25 글의 Anthropic 자체 측정에서는 분류기가 실제 과잉 행동 52건 가운데 17%를 놓쳤다. 그래서 메일 발송, 파일 삭제, main 브랜치(저장소의 기본 갈래)에 바로 올리기 같은 되돌릴 수 없는 일은 거부 규칙이나 훅으로 따로 막는다. 여섯 가지 권한 모드 표는 부록 A6-5에 있다.</p>
+<h2>6.10 사용량 보기</h2>
+<p><code>/usage</code>로 세션 비용, 요금제 사용 막대, 무엇이 한도를 먹는지를 본다. <code>/cost</code>는 <code>/usage</code>의 다른 이름이다. 구독자에게 세션 달러 수치는 청구와 무관하다. 요금제 이름이 바뀌었다. Ultra는 옛 Max 20x, Max는 옛 Max 5x다.</p>
+<h2>흔한 실수</h2>
+<ul>
+<li><strong>옛 자료를 보고 <code>/agents</code> 마법사를 찾는다.</strong> 2026-07-01에 없어졌다. Claude에게 부탁하거나 파일을 직접 쓴다.</li>
+<li><strong>단순한 일에 팀이나 워크플로를 쓴다.</strong> 사용량만 몇 배로 든다. 한 세션이나 서브에이전트 하나로 되는지 먼저 본다.</li>
+<li><strong>main 브랜치에 바로 올리게 한다.</strong> 첫 몇 주는 변경 제안(PR)만 만들게 하고 합치는 일은 사람이 한다.</li>
+<li><strong>쓰지 않는 커넥터를 예약 작업에 그대로 둔다.</strong> 클라우드 예약 작업에는 연결한 커넥터가 기본으로 모두 들어간다. 필요한 것만 남긴다.</li>
+</ul>
+<h2>개발자용 심화. 터미널 명령과 개발자 플랫폼</h2>
+<p>채팅과 코워크만 쓰는 독자는 이 상자를 건너뛰어도 된다.</p>
+<ul>
+<li><code>claude --worktree 이름</code>: 세션마다 별도 작업 사본(worktree)과 갈래를 만들어 파일 충돌을 막는다. 서브에이전트에는 <code>isolation: worktree</code>를 준다.</li>
+<li><code>claude -p "할 일"</code>: 대화창 없이 한 번 실행한다(헤드리스). 스크립트에 넣어 쓴다.</li>
+<li><strong>Agent SDK</strong> [API·개발자]: Claude Code의 도구와 작업 방식을 Python·TypeScript 라이브러리로 쓴다. 제3자 제품에 claude.ai 로그인과 구독 한도를 쓰게 하는 것은 사전 승인 없이 허용되지 않으며 API 키를 써야 한다.</li>
+<li><strong>Managed Agents</strong> [API·개발자]: 베타. 클라우드 샌드박스, 예약 실행, 메모리 저장소를 갖춘 호스팅 작업 틀이다. 토큰 표준 단가에 세션 실행 시간당 0.08달러가 붙고 배치 할인은 없다. 서브에이전트(한 단계 깊이까지), 동적 워크플로, 핵심 순간에만 더 강한 모델에게 묻는 어드바이저를 지원한다. 무보존(ZDR) 대상이 아니니 학생 자료를 넣지 않는다.</li>
+<li><strong>배치 API</strong>: 급하지 않은 대량 요청을 비동기로 처리하고 입력·출력이 50% 할인된다.</li>
+<li><strong>프롬프트 캐싱</strong>: 되풀이되는 앞부분(지침·자료)을 저장해 다시 읽는 비용을 줄인다.</li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li><a href="https://claude.com/blog/how-anthropic-teams-use-claude-code">How Anthropic teams use Claude Code</a> · 2025-07-24 · Claude 블로그</li>
+<li><a href="https://www.anthropic.com/engineering/claude-code-auto-mode">How we built Claude Code auto mode</a> · 2026-03-25 · Anthropic 엔지니어링</li>
+<li><a href="https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code">Introducing dynamic workflows in Claude Code</a> · 2026-05-28 · Anthropic</li>
+<li><a href="https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code">A harness for every task: dynamic workflows in Claude Code</a> · 2026-06-02 · Claude 블로그</li>
+<li><a href="https://claude.com/blog/auto-mode-default-in-claude-code">Auto mode is now the default in Claude Code</a> · 2026-08-07(2026-10-22 갱신) · Claude 블로그</li>
+<li><a href="https://claude.com/resources/articles/projects-redesigned">Projects redesigned: from folder to conversation</a> · 2026-09-17 · Anthropic</li>
+<li><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/workflows">Orchestrate subagents at scale with dynamic workflows</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/agent-teams">Orchestrate teams of Claude Code sessions</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/claude-projects">Let Claude coordinate ongoing work with Projects</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/github-actions">Claude Code GitHub Actions</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a> · 2026-11-20 최신판 · Anthropic</li>
+<li><a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK overview</a> · 상시 · Claude Code 문서</li>
+<li><a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents overview</a> · 2026-11-22 확인 · Claude 개발자 문서</li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a> · 2026-11-22 확인 · Claude 개발자 문서</li>
+</ul>

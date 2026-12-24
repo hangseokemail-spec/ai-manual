@@ -63,7 +63,7 @@ if os.path.isdir(vdir):
             if not os.path.exists(os.path.join(vdir, fn[:-4] + ".jpg")):
                 bad.append(f"영상 {fn}: 썸네일 jpg 없음")
 
-KEY = re.compile(r"(sk-[A-Za-z0-9_\-]{20,}|AIza[0-9A-Za-z_\-]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})")
+KEY = re.compile(r"((?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{20,}|AIza[0-9A-Za-z_\-]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})")
 for base, dirs, files in os.walk(ROOT):
     dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "media")]
     for fn in files:

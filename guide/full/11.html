@@ -1,0 +1,332 @@
+<p>이 부록은 본문이 기대는 사실 가운데 독자가 가장 자주 확인하고 싶을 것만 골랐다. 판정의 기준일은 2026-11-19이고, 게시물 8과 자료 9의 행은 2026-11-21이다. 제품의 기능, 이름, 수치는 바뀔 수 있으니 쓰기 전에 링크를 다시 연다.</p>
+<p>판정은 다섯 단어만 쓴다. 확인됨은 공식 문서나 1차 자료로 확인한 것, 과장은 핵심은 맞지만 숫자나 맥락이 부풀려진 것이다. 확인 불가는 출처를 찾지 못한 것, 틀림은 출처와 어긋나는 것, 의견은 사실 판정의 대상이 아닌 관점이다.</p>
+<p>표에 없는 근거는 각 장 끝의 출처에 있다.</p>
+<h3>핵심 사실 확인표</h3>
+<table>
+<thead>
+<tr>
+<th>주장</th>
+<th>판정</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게시물 5: "Dario Amodei가 이 프롬프트를 공개했다"</td>
+<td>틀림</td>
+<td>같은 이미지의 작은 글씨가 Amodei·Anthropic의 작성과 보증을 부정한다. <a target="_blank" rel="noopener" href="https://x.com/0xrevayz/status/2122345157362110536/photo/1">게시물 5</a></td>
+</tr>
+<tr>
+<td>게시물 5 기사: 직원 20명분 연봉 $120만을 월 $200 요금제가 대체한다</td>
+<td>틀림</td>
+<td>대체 근거가 없고, 빠진 비용이 있으며, 비교 대상이 틀렸다. <a target="_blank" rel="noopener" href="https://x.com/0xsacr3d/status/2122336408769597460">인용 기사</a></td>
+</tr>
+<tr>
+<td>게시물 5: "휴대폰 요금보다 싸다"</td>
+<td>틀림</td>
+<td>기사 자체가 월 $200 요금제를 전제한다. <a target="_blank" rel="noopener" href="https://claude.com/pricing">요금제</a></td>
+</tr>
+<tr>
+<td>게시물 5 기사: Claude Code Projects 조율 대화가 저장소의 훅 관문을 거느리고 일한다</td>
+<td>틀림</td>
+<td>클라우드 스레드는 저장소의 훅·권한·에이전트 정의를 적용하지 않는다. <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/claude-projects">Projects 문서</a></td>
+</tr>
+<tr>
+<td>게시물 2: "프롬프트 → 맥락 → 도구 → 워크플로"는 Karpathy의 틀이다</td>
+<td>틀림</td>
+<td>원본 영상의 챕터 22개 어디에도 없다. <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EWvNQjAaOHw">How I use LLMs</a></td>
+</tr>
+<tr>
+<td>「How I use LLMs」는 2025-02-27에 올라온 일반 시청자용 영상이고, 길이는 약 2시간 11분이다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EWvNQjAaOHw">YouTube</a></td>
+</tr>
+<tr>
+<td>게시물 2의 첨부 영상은 「How I use LLMs」의 후반부다</td>
+<td>확인 불가</td>
+<td>썸네일과 길이로 본 유력한 추정이다. 영상은 직접 보지 못했다</td>
+</tr>
+<tr>
+<td>게시물 3은 0xMovez 영어 글(2026-07-25)의 번역·각색이고, 두 글 모두 출처를 밝히지 않았다. 기술 설명 자체는 공식 문서와 맞는다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://movez.substack.com/p/graph-engineering-with-claude-14">0xMovez 글</a>, <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/workflows">workflows 문서</a></td>
+</tr>
+<tr>
+<td>게시물 4가 Osmani의 말처럼 쓴 "루프는 타이핑을 없애지 생각을 없애지 않는다"</td>
+<td>틀림</td>
+<td>원문에 없는 문장이다. <a target="_blank" rel="noopener" href="https://addyosmani.com/blog/loop-engineering/">Loop Engineering</a></td>
+</tr>
+<tr>
+<td>게시물 4: dynamic workflows는 6월부터 research preview다</td>
+<td>과장</td>
+<td>2026-05-28에 발표됐고 지금은 정식 기능이다. <a target="_blank" rel="noopener" href="https://claude.com/blog/introducing-dynamic-workflows-in-claude-code">발표 글</a></td>
+</tr>
+<tr>
+<td>게시물 6: Claude Code Projects 하루 새 스레드 200개, 폴더 100개 파일·200MB</td>
+<td>틀림</td>
+<td>2026-11-19 현재 공식 문서는 하루 500개, 한 번에 파일 1,000개·2GB다. 바뀐 시점은 확인하지 못했다. <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/claude-projects">Projects 문서</a></td>
+</tr>
+<tr>
+<td>게시물 8: LangChain이 모델은 그대로 두고 둘레만 고쳐 Terminal Bench 2.0 점수를 52.8%에서 66.5%로 올렸다</td>
+<td>확인됨</td>
+<td>모델은 GPT-5.2-Codex이고, 회사의 자체 보고다(2026-02-17). <a target="_blank" rel="noopener" href="https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering">LangChain 글</a></td>
+</tr>
+<tr>
+<td>게시물 8: OpenAI에서 엔지니어 3명이 Codex로 PR 약 1,500건을 냈고, 손으로 쓴 코드는 0줄이다</td>
+<td>확인됨</td>
+<td>OpenAI, 2026-02-11. <a target="_blank" rel="noopener" href="https://openai.com/index/harness-engineering/">Harness engineering</a></td>
+</tr>
+<tr>
+<td>게시물 8의 개인 실험: 받아들인 과제 8/20 대 16/20, 과제당 $4.10 대 $1.60</td>
+<td>확인 불가</td>
+<td>기록이 공개되지 않았고, 과제 20개를 조건마다 한 번씩만 돌렸다</td>
+</tr>
+<tr>
+<td>자료 9: Remotion으로 가로·세로 영상을 만들고 Studio에서 고친다</td>
+<td>확인됨</td>
+<td>도구 설명은 공식 문서와 맞다. 이용 조건 안내는 없다. 개인은 무료, 교육기관·정부·공공기관은 무료로 쓰기 전에 서면 허락이 필요하고, 교사 개인의 수업용은 FAQ가 따로 다루지 않는다(2026-11-21 기준). <a target="_blank" rel="noopener" href="https://www.remotion.dev/docs/license/faq">Remotion 라이선스 FAQ</a></td>
+</tr>
+<tr>
+<td>자료 9: VoiceStudio의 OmniVoice 목소리를 썼다</td>
+<td>확인됨</td>
+<td>실재한다. 모델은 비상업(CC-BY-NC) 조건이고, 자료에는 이 안내가 없다. <a target="_blank" rel="noopener" href="https://huggingface.co/k2-fsa/OmniVoice">OmniVoice 모델 카드</a></td>
+</tr>
+<tr>
+<td>자료 9: NASA 선박 영상을 배경에 썼다</td>
+<td>확인됨</td>
+<td>교육용으로 쓸 수 있다. 출처 표기, 보증처럼 쓰지 않기, 로고 금지가 조건이고, 다른 저작권자 표시가 있는 자료는 따로 허락을 받는다. <a target="_blank" rel="noopener" href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 이용 지침</a></td>
+</tr>
+<tr>
+<td>자료 9: Canva에서 자르기, 캡션, MP4 저장을 한다</td>
+<td>확인됨</td>
+<td>도움말 세 곳을 검색 결과로 확인했고, 메뉴 이름은 자료와 조금 다르다. <a target="_blank" rel="noopener" href="https://www.canva.com/help/creating-and-editing-videos/">영상 편집</a>, <a target="_blank" rel="noopener" href="https://www.canva.com/help/generate-edit-captions-on-videos/">캡션</a>, <a target="_blank" rel="noopener" href="https://www.canva.com/help/download-video-as-separate-files/">내려받기</a></td>
+</tr>
+<tr>
+<td>자료 9: 음성 10초 생성 시간 비교, 영상 생성 크레딧 수</td>
+<td>확인 불가</td>
+<td>강사의 기록이다. 자료 스스로 조건이 다른 환산값, 예상값이라고 밝혔다</td>
+</tr>
+<tr>
+<td>자료 9: 산소 부족 → 전자 전달과 H⁺ 기울기 약화 → ATP 생산 감소</td>
+<td>확인됨</td>
+<td>고등학교 수준에서 맞는 인과다. 영상은 재생하지 못했다</td>
+</tr>
+<tr>
+<td>인공지능 기본법(2026-01-22 시행)의 생성물 표시 의무는 사업자가 진다</td>
+<td>확인됨</td>
+<td>보도 기준이며 가이드라인 원문은 보지 못했다. <a target="_blank" rel="noopener" href="https://mobile.newsis.com/view/NISX20260121_0003485509">뉴시스</a>, <a target="_blank" rel="noopener" href="https://www.etoday.co.kr/news/view/2547948">이투데이</a></td>
+</tr>
+<tr>
+<td>월 $200 요금제를 "Max"로 부르는 표기(게시물 5 기사, 게시물 6 한 곳)</td>
+<td>과장</td>
+<td>2026-10-30 발표로 이름이 Ultra가 됐다. <a target="_blank" rel="noopener" href="https://claude.com/pricing">요금제</a>, <a target="_blank" rel="noopener" href="https://thenextweb.com/news/claude-ultra-max-plan-rename-five-hour-limit">TNW</a></td>
+</tr>
+<tr>
+<td>X 조회수는 볼 때마다 센다. 같은 사람의 반복 조회와 작성자 본인 조회도 들어간다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://help.x.com/en/using-x/view-counts">X 도움말</a></td>
+</tr>
+<tr>
+<td>개인 요금제는 Free $0, Pro 월 $20, Max 월 $100, Ultra 월 $200이다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://claude.com/pricing">요금제</a></td>
+</tr>
+<tr>
+<td>채팅 프로젝트는 무료 플랜도 쓸 수 있고 무료는 5개까지다. 공유는 Team·Enterprise만 된다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a></td>
+</tr>
+<tr>
+<td>유료 플랜은 프로젝트 지식이 많아지면 필요한 부분만 찾아 읽는 방식으로 바뀐다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a></td>
+</tr>
+<tr>
+<td>채팅 프로젝트마다 메모리가 따로 있고, 'Use account memory'를 끄면 계정 메모리와 분리된다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Chat search and memory</a></td>
+</tr>
+<tr>
+<td>긴 대화는 한도 근처에서 앞부분이 자동 요약되고 사용량을 더 쓴다. 한도가 빠듯하면 새 대화를 권한다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">사용량·길이 한도</a></td>
+</tr>
+<tr>
+<td>유료 플랜 한도는 다섯 시간 단위와 주간 단위 두 가지이고, Claude와 Claude Code가 함께 쓴다. 사용 크레딧을 켜면 한도에 닿아도 이어진다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">사용량·길이 한도</a></td>
+</tr>
+<tr>
+<td>Research는 유료 플랜(Pro·Max·Ultra·Team·Enterprise)에서 쓰고, 웹 검색을 켜야 하며, 한도를 더 빨리 쓴다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11088861-use-research-on-claude">Use Research</a></td>
+</tr>
+<tr>
+<td>조사용 다중 AI 구조는 일반 채팅보다 토큰을 약 15배 쓴다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 조사 시스템</a></td>
+</tr>
+<tr>
+<td>코드 실행과 파일 생성은 모든 플랜에서 쓸 수 있고, 개인 플랜은 기본으로 켜져 있다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Create and edit files</a></td>
+</tr>
+<tr>
+<td>예약 작업은 모든 유료 플랜에서 Cowork와 새 화면으로 쓸 수 있다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Cowork 예약 작업</a></td>
+</tr>
+<tr>
+<td>모델 개선 항목을 켜면 대화가 비식별 형태로 최대 5년 보관될 수 있다. 지운 대화는 서버에서 30일 안에 삭제된다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">학습 사용</a>, <a target="_blank" rel="noopener" href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">보관 기간</a></td>
+</tr>
+<tr>
+<td>시크릿 대화는 학습에 쓰이지 않는다. 좋아요·싫어요를 누르면 그 대화 전체가 최대 5년 보관된다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">학습 사용</a></td>
+</tr>
+<tr>
+<td>모델 개선 항목의 기본값</td>
+<td>확인 불가</td>
+<td>공식 개인정보 문서에 명시가 없다. 본인 설정 화면을 직접 본다</td>
+</tr>
+<tr>
+<td>2026학년도 기재요령은 AI로 만든 자료를 그대로 입력하는 행위를 신뢰도 저하 사례로 들고, 최종 입력 전 허위·과장 확인을 요구한다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://star.moe.go.kr/web/contents/m21100.do?schYr=2026">2026학년도 기재요령</a></td>
+</tr>
+<tr>
+<td>같은 기재요령: 과목별 세특은 500자, 한글 1자는 3바이트로 센다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://star.moe.go.kr/web/contents/m21100.do?schYr=2026">2026학년도 기재요령</a></td>
+</tr>
+<tr>
+<td>교육부는 2025년 7월 시·도교육청에 공문을 보냈다(8월 보도). 윤문 보조는 허용하고 책임은 교사에게 있다</td>
+<td>확인됨</td>
+<td>보도 기준이며 공문 원문은 보지 못했다. <a target="_blank" rel="noopener" href="https://v.daum.net/v/20250810174617567">한국경제</a></td>
+</tr>
+<tr>
+<td>경기도교육청 교사용 가이드라인(2025-02-24)은 개인정보를 익명·가명 처리하고 AI에 직접 넣지 말라고 안내한다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://www.goe.go.kr/resource/old/BBSMSTR_000000000126/BBS_202502240135524570.pdf">경기도교육청</a></td>
+</tr>
+<tr>
+<td>Anthropic 프롬프트 가이드는 서로 다른 예시 3~5개와 역할 지정을 권한다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">프롬프트 모범 사례</a></td>
+</tr>
+<tr>
+<td>사실 질문 2,410개 실험에서 시스템 프롬프트의 인물 설정은 성능을 평균적으로 올리지 못했다(2023~2024년 연구)</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.10054">Zheng 외</a></td>
+</tr>
+<tr>
+<td>같은 것을 두 번 고쳐도 틀리면 대화를 비우고 배운 점을 담은 새 주문서로 시작하라고 권한다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/best-practices">Claude Code 모범 사례</a></td>
+</tr>
+<tr>
+<td>"모른다"고 말하도록 허용하면 지어낸 정보가 줄어든다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">환각 줄이기</a></td>
+</tr>
+<tr>
+<td>외부 단서 없이 스스로 고친 답은 나아지지 않거나 나빠지곤 하고, 말로 밝히는 확신은 과신 쪽으로 기운다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2310.01798">Huang 외</a>, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2306.13063">Xiong 외</a></td>
+</tr>
+<tr>
+<td>한 평가 데이터에서 두 모델이 함께 틀린 문제의 약 60%는 같은 오답이었다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.07962">오류 상관 연구</a></td>
+</tr>
+<tr>
+<td>Claude Code 사용자는 권한 확인 요청의 약 93%를 승인했고, 요청이 많을수록 주의가 줄었다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://www.anthropic.com/research/how-we-contain-claude">How we contain Claude</a></td>
+</tr>
+<tr>
+<td>지식 노동자 319명 조사에서 AI를 믿을수록 비판적 사고를 덜 했다는 응답이 나왔다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/?p=1135061">Lee 외, CHI 2025</a></td>
+</tr>
+<tr>
+<td>Stop 훅의 exit 2는 종료를 막고 작업을 이어 가게 하지만, 연속 8회 차단 뒤에는 턴이 끝난다</td>
+<td>확인됨</td>
+<td><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/hooks">Hooks 문서</a></td>
+</tr>
+</tbody>
+</table>
+<h3>확인하지 못한 것</h3>
+<p>아래 항목은 본문에 단정문으로 싣지 않았다. 모르는 것을 모른다고 적어 두는 일도 검증의 일부다.</p>
+<ul>
+<li>게시물 2 첨부 영상과 「How I use LLMs」가 같은 영상인지.</li>
+<li>모델 개선 항목의 기본값.</li>
+<li>독자가 속한 교육청의 생성형 AI 개인정보 지침. 학교와 교육청 지침을 먼저 확인한다.</li>
+<li>예약 작업이 사용량 한도에서 차감되는 방식.</li>
+<li>새 화면("new Claude experience")이 적용된 계정의 범위.</li>
+<li>Claude Code Projects의 한도 수치가 200개에서 500개로 바뀐 시점.</li>
+<li>게시물 8의 원문 링크와 게시일.</li>
+<li>자료 9의 영상(재생하지 못했다)과 부력·오비탈 영상의 과학 설명.</li>
+<li>교사 개인이 수업용으로 만든 영상에 Remotion의 무료 이용 조건이 적용되는지.</li>
+<li>인공지능 기본법 가이드라인과 개인정보위 이용자 가이드의 원문.</li>
+<li>Windows 기본 음성으로 만든 녹음을 영상에 쓰는 조건.</li>
+</ul>
+<h3>출처 목록</h3>
+<p>각 장 끝에도 그 장의 출처가 있다. 여기에는 위 표의 근거와 게시물 원문만 모았다. x.com 링크는 판정의 대상이지 근거가 아니다.</p>
+<p><strong>공식 문서와 공식 안내</strong>
+- <a target="_blank" rel="noopener" href="https://claude.com/pricing">Claude 요금제</a>
+- <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects? (Claude 지원)</a>
+- <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Chat search and memory (Claude 지원)</a>
+- <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">How do usage and length limits work? (Claude 지원)</a>
+- <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11088861-use-research-on-claude">Use Research on Claude (Claude 지원)</a>
+- <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Create and edit files with Claude (Claude 지원)</a>
+- <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Schedule recurring tasks in Claude Cowork (Claude 지원)</a>
+- <a target="_blank" rel="noopener" href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">Is my data used for model training? (Claude 개인정보)</a>
+- <a target="_blank" rel="noopener" href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">How long do you store my data? (Claude 개인정보)</a>
+- <a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices (Claude 개발자 문서)</a>
+- <a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Reduce hallucinations (Claude 개발자 문서)</a>
+- <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a>
+- <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/hooks">Hooks reference (Claude Code)</a>
+- <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/claude-projects">Let Claude coordinate ongoing work with Projects (Claude Code)</a>
+- <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/workflows">Orchestrate subagents at scale with dynamic workflows (Claude Code)</a>
+- <a target="_blank" rel="noopener" href="https://claude.com/blog/introducing-dynamic-workflows-in-claude-code">Introducing dynamic workflows in Claude Code (2026-05-28)</a>
+- <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system (Anthropic)</a>
+- <a target="_blank" rel="noopener" href="https://www.anthropic.com/research/how-we-contain-claude">How we contain Claude across products (Anthropic, 2026-05-25)</a>
+- <a target="_blank" rel="noopener" href="https://help.x.com/en/using-x/view-counts">About view counts (X 도움말)</a>
+- <a target="_blank" rel="noopener" href="https://star.moe.go.kr/web/contents/m21100.do?schYr=2026">2026학년도 학교생활기록부 기재요령 (교육부)</a>
+- <a target="_blank" rel="noopener" href="https://www.goe.go.kr/resource/old/BBSMSTR_000000000126/BBS_202502240135524570.pdf">생성형 인공지능 활용교육 교사용 가이드라인 (경기도교육청, 2025-02-24)</a>
+- <a target="_blank" rel="noopener" href="https://www.remotion.dev/docs/license/faq">Remotion 라이선스 FAQ</a>
+- <a target="_blank" rel="noopener" href="https://huggingface.co/k2-fsa/OmniVoice">OmniVoice 모델 카드 (Hugging Face)</a>
+- <a target="_blank" rel="noopener" href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA Images and Media Usage Guidelines</a>
+- <a target="_blank" rel="noopener" href="https://www.canva.com/help/creating-and-editing-videos/">Create and edit videos (Canva 도움말)</a>
+- <a target="_blank" rel="noopener" href="https://www.canva.com/help/generate-edit-captions-on-videos/">Generate and edit captions (Canva 도움말)</a>
+- <a target="_blank" rel="noopener" href="https://www.canva.com/help/download-video-as-separate-files/">Download video as separate files (Canva 도움말)</a></p>
+<p><strong>연구와 원본 강연</strong>
+- <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.10054">Zheng 외, 시스템 프롬프트의 인물 설정</a>
+- <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2310.01798">Huang 외, Large Language Models Cannot Self-Correct Reasoning Yet</a>
+- <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2306.13063">Xiong 외, Can LLMs Express Their Uncertainty?</a>
+- <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.07962">Kim 외, Correlated Errors in Large Language Models</a>
+- <a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/?p=1135061">Lee 외, The Impact of Generative AI on Critical Thinking (CHI 2025)</a>
+- <a target="_blank" rel="noopener" href="https://addyosmani.com/blog/loop-engineering/">Addy Osmani, Loop Engineering (2026-06-07)</a>
+- <a target="_blank" rel="noopener" href="https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering">LangChain, Improving Deep Agents with harness engineering (2026-02-17)</a>
+- <a target="_blank" rel="noopener" href="https://openai.com/index/harness-engineering/">OpenAI, Harness engineering (2026-02-11)</a>
+- <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EWvNQjAaOHw">Andrej Karpathy, How I use LLMs (2025-02-27)</a></p>
+<p><strong>보도</strong>
+- <a target="_blank" rel="noopener" href="https://thenextweb.com/news/claude-ultra-max-plan-rename-five-hour-limit">The Next Web: Claude 요금제 개명 (2026-11-01)</a>
+- <a target="_blank" rel="noopener" href="https://v.daum.net/v/20250810174617567">한국경제: 학생부 생성형 AI 활용 (2025-08-10)</a>
+- <a target="_blank" rel="noopener" href="https://mobile.newsis.com/view/NISX20260121_0003485509">뉴시스: AI 생성물 표시 의무 (2026-01-22)</a>
+- <a target="_blank" rel="noopener" href="https://www.etoday.co.kr/news/view/2547948">이투데이: AI 생성 콘텐츠 표시는 인공지능사업자만 (2026-01-21)</a></p>
+<p><strong>검증한 자료와 원천 글</strong>
+- <a target="_blank" rel="noopener" href="https://x.com/m4lkxx/status/2114338456750997922">게시물 1: @m4lkxx (2026-10-25)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/sh1zuki_web2/status/2123048947828613617">게시물 2: @sh1zuki_web2 (2026-11-18)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/angeldot_/status/2081061068516798931">게시물 3: @angeldot_ (2026-07-26 KST)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/l1vsun/status/2116519560631205914">게시물 4: @L1vsun (2026-10-31)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/0xrevayz/status/2122345157362110536/photo/1">게시물 5: @0xrevayz (2026-11-17)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/0xsacr3d/status/2122336408769597460">게시물 5의 인용 기사: @0xsacr3d (2026-11-16)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/yulmu_coffee/status/2122602823464649018">게시물 6: @yulmu_coffee (2026-11-17)</a>
+- <a target="_blank" rel="noopener" href="https://x.com/hanakoxbt/status/2091515787366306154">게시물 7: @hanakoxbt (2026-08-23)</a>
+- 게시물 8: @0xTrackmind (게시일 미상, 붙여 넣은 본문, 링크 없음)
+- <a target="_blank" rel="noopener" href="https://www.canva.com/design/DAHZLTZqG1Y/ufIu-dXR99Lh-jkAvUkteQ/view">자료 9: Canva 연수 자료 「질문으로 완성하는 AI 수업 영상」(유튜브 채널 'Ray 수학', 2026-10-27 작성)</a>
+- <a target="_blank" rel="noopener" href="https://movez.substack.com/p/graph-engineering-with-claude-14">0xMovez: Graph Engineering with Claude (2026-07-25)</a></p>

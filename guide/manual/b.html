@@ -1,0 +1,491 @@
+<p>맨 앞에 이름이 같거나 비슷해 헷갈리는 기능을 모았다. 이어서 이 매뉴얼에서 쓰는 용어와 풀이를 싣는다. 「AI 활용 지침서」의 용어(주문서, 합격 기준, 고정 지침, 지식 파일, 결정 메모, 멈춤 조건, 새 대화 검토, 부분 반송, 되돌림 단계, 숨은 지시 공격, 가명 처리, 메모리, 판정 다섯 낱말)는 지침서 풀이를 그대로 따른다. 기준일은 2026-11-22다.</p>
+<h2>B1. 같은 이름, 다른 기능</h2>
+<table>
+<thead>
+<tr>
+<th>부르는 이름</th>
+<th>어디에 있나</th>
+<th>하는 일</th>
+<th>요금제</th>
+<th>이 매뉴얼의 표기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>프로젝트</td>
+<td>claude.ai 채팅</td>
+<td>지식 파일과 지침을 묶어 둔다</td>
+<td>—</td>
+<td>채팅 프로젝트</td>
+</tr>
+<tr>
+<td>프로젝트</td>
+<td>코워크</td>
+<td>파일·링크·지침·메모리를 가진 작업 공간</td>
+<td>유료</td>
+<td>코워크에서 쓰는 프로젝트</td>
+</tr>
+<tr>
+<td>Projects</td>
+<td>Claude Code(웹·데스크톱)</td>
+<td>한 대화가 클라우드 작업 줄기 여러 개를 시작하고 조율한다</td>
+<td>Pro·Max·Ultra 공개 베타</td>
+<td>Claude Code의 Projects</td>
+</tr>
+<tr>
+<td>예약 작업</td>
+<td>다섯 군데</td>
+<td>정해진 시각에 저절로 돈다. 차이는 2.8 구분표</td>
+<td>방식마다 다름</td>
+<td>코워크 예약 작업 / 클라우드 예약 작업(옛 이름 routines) / 데스크톱 예약 작업 / <code>/loop</code> / GitHub Actions 예약 실행</td>
+</tr>
+<tr>
+<td>워크플로</td>
+<td>Anthropic 글(2024-12-19)</td>
+<td>사람이 미리 정한 순서대로 AI를 돌리는 방식</td>
+<td>—</td>
+<td>정해진 순서(워크플로)</td>
+</tr>
+<tr>
+<td>워크플로</td>
+<td>Claude Code</td>
+<td>Claude가 쓴 스크립트가 많은 서브에이전트를 돌린다</td>
+<td>유료 전 요금제(Pro는 <code>/config</code>)</td>
+<td>동적 워크플로</td>
+</tr>
+<tr>
+<td><code>/workflows</code></td>
+<td>Claude Code 명령</td>
+<td>동적 워크플로 진행 보기</td>
+<td>—</td>
+<td><code>/workflows</code> 명령</td>
+</tr>
+<tr>
+<td>워크플로 파일</td>
+<td>GitHub 저장소</td>
+<td>GitHub Actions가 무엇을 언제 돌릴지 적은 .yml 파일</td>
+<td>GitHub</td>
+<td>GitHub Actions 워크플로 파일</td>
+</tr>
+<tr>
+<td>일꾼</td>
+<td>기능마다</td>
+<td>서브에이전트(Claude Code·코워크), 팀원(에이전트 팀), 워크플로 에이전트(동적 워크플로), 작업 줄기(Claude Code의 Projects)</td>
+<td>—</td>
+<td>일반 개념은 일꾼 AI, 기능을 말할 때는 기능 이름</td>
+</tr>
+<tr>
+<td>아티팩트</td>
+<td>채팅·코워크</td>
+<td>레거시 아티팩트(2026-09-16 전 채팅), 라이브 아티팩트(2026-08-19 전 코워크, 데스크톱 전용), 새 유형(3장 표)</td>
+<td>유형마다 다름</td>
+<td>아티팩트(새 유형), 레거시·라이브는 꾸밈말을 붙인다</td>
+</tr>
+<tr>
+<td>자동 승인</td>
+<td>Claude Code / 코워크</td>
+<td>auto 모드는 분류기가 위험 행동을 막고 진행한다 / Auto 모드는 자동 점검 뒤 진행한다</td>
+<td>—</td>
+<td>Claude Code의 auto 모드 / 코워크의 Auto</td>
+</tr>
+<tr>
+<td>메모리</td>
+<td>여러 곳</td>
+<td>채팅 메모리, CLAUDE.md(사람이 쓰는 규칙), 자동 메모리(Claude가 적는 기록), 메모리 도구(API)</td>
+<td>—</td>
+<td>각각 이름으로 부른다</td>
+</tr>
+<tr>
+<td>요금제</td>
+<td>Claude</td>
+<td>Ultra는 옛 Max 20x, Max는 옛 Max 5x의 새 이름이다</td>
+<td>—</td>
+<td>Ultra / Max</td>
+</tr>
+</tbody>
+</table>
+<h2>B2. 용어 표</h2>
+<table>
+<thead>
+<tr>
+<th>쓴다</th>
+<th>쓰지 않는다</th>
+<th>한 줄 풀이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오케스트레이션</td>
+<td>조율, 편성(풀이할 때만)</td>
+<td>일을 쪼개고, 맡기고, 모으고, 검사하는 설계</td>
+</tr>
+<tr>
+<td>지휘자 AI</td>
+<td>오케스트레이터, 리드 에이전트(첫 괄호 병기만)</td>
+<td>일을 나누고 결과를 모으는 쪽. 사람이 맡을 수도 있다</td>
+</tr>
+<tr>
+<td>일꾼 AI</td>
+<td>워커, 하위 에이전트</td>
+<td>맡은 조각만 처리하고 요약을 돌려주는 쪽(일반 개념)</td>
+</tr>
+<tr>
+<td>서브에이전트</td>
+<td>하위 에이전트, 보조 에이전트</td>
+<td>Claude Code·코워크에서 일꾼 AI를 부르는 기능 이름</td>
+</tr>
+<tr>
+<td>에이전트 팀 / 팀장 / 팀원</td>
+<td>에이전트 스웜</td>
+<td>Claude Code의 실험 기능. 팀원끼리 직접 메시지를 주고받는다</td>
+</tr>
+<tr>
+<td>동적 워크플로</td>
+<td>다이내믹 워크플로, 워크플로(혼자 쓸 때)</td>
+<td>Claude가 쓴 스크립트가 많은 서브에이전트를 돌리는 Claude Code 기능</td>
+</tr>
+<tr>
+<td>정해진 순서(워크플로)</td>
+<td>워크플로(풀이 없이)</td>
+<td>사람이 미리 정한 순서대로 AI를 돌리는 방식</td>
+</tr>
+<tr>
+<td>에이전트</td>
+<td>자율 AI</td>
+<td>AI가 다음 단계와 도구를 스스로 정하는 방식</td>
+</tr>
+<tr>
+<td>이어 달리기(프롬프트 체이닝)</td>
+<td>체이닝</td>
+<td>앞 단계 결과를 다음 단계가 받는다</td>
+</tr>
+<tr>
+<td>분류해 보내기(라우팅)</td>
+<td>라우팅</td>
+<td>입력을 분류해 맞는 주문서로 보낸다</td>
+</tr>
+<tr>
+<td>나눠 동시에(병렬)</td>
+<td>섹셔닝, 팬아웃</td>
+<td>서로 읽지 않아도 되는 조각을 동시에 돌린다</td>
+</tr>
+<tr>
+<td>여러 번 돌려 겹치는 답 고르기(보팅)</td>
+<td>보팅, 투표</td>
+<td>같은 일을 여러 번 돌려 겹치는 답을 고른다</td>
+</tr>
+<tr>
+<td>지휘자와 일꾼(오케스트레이터-워커)</td>
+<td>—</td>
+<td>지휘자 AI가 그때그때 일을 나눠 맡긴다</td>
+</tr>
+<tr>
+<td>만들고 검사하기(평가자-최적화자)</td>
+<td>—</td>
+<td>한쪽이 만들고 다른 쪽이 기준표로 검사해 돌려보낸다</td>
+</tr>
+<tr>
+<td>검증 담당</td>
+<td>검증자, 평가자, 리뷰어(파일 이름 밖)</td>
+<td>만든 과정을 모르는 채 기준만으로 판정하는 쪽</td>
+</tr>
+<tr>
+<td>검증표</td>
+<td>테스트 케이스, 검증 세트</td>
+<td>"이 값을 넣으면 이 결과"를 적은 표. 주문서의 여섯째 칸</td>
+</tr>
+<tr>
+<td>이른 승리</td>
+<td>조기 통과</td>
+<td>한두 개만 보고 통과로 처리하는 실수</td>
+</tr>
+<tr>
+<td>코워크</td>
+<td>Claude 앱 작업 기능, 코웍</td>
+<td>Claude 앱에 일을 통째로 맡기는 기능. 공식 이름은 Claude Cowork(0장 첫머리 참조)</td>
+</tr>
+<tr>
+<td>새 Claude 경험</td>
+<td>통합 모드</td>
+<td>채팅과 코워크를 한 대화로 합친 화면. 한번 넘어가면 옛 화면으로 돌아갈 수 없다. 짝이 되는 말은 옛 화면</td>
+</tr>
+<tr>
+<td>Code 탭</td>
+<td>코드 탭</td>
+<td>Claude 데스크톱 앱 안의 Claude Code</td>
+</tr>
+<tr>
+<td>채팅 프로젝트 / Claude Code의 Projects</td>
+<td>프로젝트(꾸밈말 없이)</td>
+<td>앞은 지식 파일·지침 묶음, 뒤는 클라우드 작업 줄기를 조율하는 베타 기능</td>
+</tr>
+<tr>
+<td>작업 줄기</td>
+<td>스레드</td>
+<td>Claude Code의 Projects가 일마다 띄우는 세션(thread)</td>
+</tr>
+<tr>
+<td>코워크 예약 작업 / 클라우드 예약 작업 / 데스크톱 예약 작업</td>
+<td>예약 작업(꾸밈말 없이), 루틴</td>
+<td>2.8 구분표. 클라우드 예약 작업의 옛 이름이 routines다</td>
+</tr>
+<tr>
+<td>스킬</td>
+<td>스킬셋</td>
+<td>"이 일은 이렇게 한다"를 적은 폴더(SKILL.md). 필요할 때만 읽힌다</td>
+</tr>
+<tr>
+<td>플러그인</td>
+<td>확장</td>
+<td>스킬·서브에이전트·훅·커넥터를 한 묶음으로 설치하는 꾸러미</td>
+</tr>
+<tr>
+<td>마켓플레이스</td>
+<td>스토어</td>
+<td>플러그인 목록. 공식인지 커뮤니티인지 늘 밝힌다</td>
+</tr>
+<tr>
+<td>커넥터</td>
+<td>연동, 통합</td>
+<td>Claude를 드라이브·Gmail 같은 바깥 서비스에 잇는 연결. MCP 규격을 쓴다</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>엠씨피</td>
+<td>AI와 도구를 잇는 공용 규격(Model Context Protocol). 본문에서는 "커넥터가 쓰는 규격"으로 풀이한다</td>
+</tr>
+<tr>
+<td>연결 서버(MCP 서버)</td>
+<td>—</td>
+<td>커넥터 뒤에서 연결을 맡는 프로그램. 내 컴퓨터에서 돌면 로컬 MCP라 한다</td>
+</tr>
+<tr>
+<td>훅</td>
+<td>후크</td>
+<td>정한 시점에 반드시 실행되는 스크립트. 예외 없는 규칙에 쓴다(6장)</td>
+</tr>
+<tr>
+<td>거부 규칙</td>
+<td>—</td>
+<td>Claude Code에서 특정 행동을 아예 막는 설정</td>
+</tr>
+<tr>
+<td>CLAUDE.md</td>
+<td>—</td>
+<td>Claude Code가 세션마다 읽는, 사람이 쓴 폴더 규칙 파일</td>
+</tr>
+<tr>
+<td>아티팩트</td>
+<td>산출물(제품 기능을 말할 때)</td>
+<td>대화 옆에 열리고 저장·공유되는 결과물. 유형은 3장 표</td>
+</tr>
+<tr>
+<td>인라인 시각화</td>
+<td>—</td>
+<td>답 안에 그리는 임시 그림. 저장용이 아니다</td>
+</tr>
+<tr>
+<td>권한 모드</td>
+<td>승인 모드</td>
+<td>묻고 할지 알아서 할지 정하는 설정. 화면 이름(Manual, Auto, Skip)은 영어 그대로</td>
+</tr>
+<tr>
+<td>Always ask</td>
+<td>—</td>
+<td>코워크 커넥터 도구 설정. 어떤 권한 모드에서든 쓸 때마다 묻는다</td>
+</tr>
+<tr>
+<td>사용 한도</td>
+<td>쿼터, 리밋</td>
+<td>요금제마다 정해진 사용량</td>
+</tr>
+<tr>
+<td>토큰</td>
+<td>—</td>
+<td>AI가 읽고 쓰는 글의 양을 세는 단위</td>
+</tr>
+<tr>
+<td>맥락</td>
+<td>컨텍스트(첫 괄호 병기만)</td>
+<td>한 대화가 한꺼번에 들고 있는 자료</td>
+</tr>
+<tr>
+<td>저장소</td>
+<td>레포, 리포지토리</td>
+<td>깃허브에서 코드와 기록을 담는 곳</td>
+</tr>
+<tr>
+<td>격리</td>
+<td>쿼런틴</td>
+<td>바깥 글을 읽는 쪽에는 실행·전송 권한을 주지 않는 방식</td>
+</tr>
+<tr>
+<td>하네스(작업 환경)</td>
+<td>—</td>
+<td>AI를 감싸 돌리는 틀(순서, 도구, 기록 파일, 멈춤 조건). 심화 상자에서만</td>
+</tr>
+<tr>
+<td>소스 공개</td>
+<td>오픈소스(Remotion에 대해)</td>
+<td>코드는 공개돼 있지만 오픈소스 라이선스는 아닌 것</td>
+</tr>
+<tr>
+<td>Ultra / Max</td>
+<td>Max 20x / Max 5x</td>
+<td>요금제의 지금 이름</td>
+</tr>
+</tbody>
+</table>
+<h2>B3. 상태를 나타내는 말</h2>
+<table>
+<thead>
+<tr>
+<th>말</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정식</td>
+<td>일반 제공 중인 기능</td>
+</tr>
+<tr>
+<td>베타</td>
+<td>정식 전 시험 단계. 화면에 베타 표시가 붙는다</td>
+</tr>
+<tr>
+<td>공개 베타</td>
+<td>해당 요금제 사용자에게 열린 베타. 차례로 배포되기도 한다</td>
+</tr>
+<tr>
+<td>연구 미리보기</td>
+<td>정식 전에 먼저 써 보게 연 단계(research preview)</td>
+</tr>
+<tr>
+<td>실험 기능</td>
+<td>기본으로 꺼져 있고 직접 켜야 하는 기능(에이전트 팀)</td>
+</tr>
+<tr>
+<td>레거시</td>
+<td>계속 작동하지만 같은 방식으로 새로 만들 수 없는 것(2026-09-16 전 채팅 아티팩트)</td>
+</tr>
+</tbody>
+</table>
+<h2>B4. 처음 나올 때 풀이한 말</h2>
+<table>
+<thead>
+<tr>
+<th>말</th>
+<th>풀이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worktree</td>
+<td>세션마다 따로 만드는 작업 사본. 서로의 파일을 망치지 않는다</td>
+</tr>
+<tr>
+<td>브랜치</td>
+<td>저장소의 갈래 사본. main은 기본 갈래다</td>
+</tr>
+<tr>
+<td>커밋</td>
+<td>저장 기록 한 번</td>
+</tr>
+<tr>
+<td>PR</td>
+<td>변경 제안(pull request). 사람이 보고 합친다</td>
+</tr>
+<tr>
+<td>push</td>
+<td>내 컴퓨터의 변경을 저장소에 올리기</td>
+</tr>
+<tr>
+<td>클론(clone)</td>
+<td>저장소를 통째로 내려받기</td>
+</tr>
+<tr>
+<td>헤드리스</td>
+<td>대화창 없이 명령 한 번으로 실행하는 방식(<code>claude -p</code>)</td>
+</tr>
+<tr>
+<td>cron</td>
+<td>예약 시각을 적는 표기. GitHub Actions에서는 UTC 기준이다</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>라이브러리를 내려받는 공용 서버. 학교망이 막을 수 있다</td>
+</tr>
+<tr>
+<td>렌더링</td>
+<td>장면을 찍어 영상 파일로 만드는 일</td>
+</tr>
+<tr>
+<td>SRT</td>
+<td>번호·시간·문장으로 된 자막 파일 형식</td>
+</tr>
+<tr>
+<td>오일러법</td>
+<td>작은 시간 간격마다 기울기만큼 한 걸음씩 나가는 가장 단순한 계산법</td>
+</tr>
+<tr>
+<td>RK4</td>
+<td>한 걸음 안에서 기울기를 네 번 재 평균 내는 더 정확한 계산법</td>
+</tr>
+<tr>
+<td>씨앗값</td>
+<td>무작위 계산을 똑같이 다시 돌리게 하는 시작 번호</td>
+</tr>
+<tr>
+<td>ZDR</td>
+<td>무보존(Zero Data Retention). Managed Agents는 대상이 아니다</td>
+</tr>
+</tbody>
+</table>
+<h2>B5. 본문에서 빼고 여기에만 둔 말</h2>
+<table>
+<thead>
+<tr>
+<th>말</th>
+<th>풀이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent Skills</td>
+<td>스킬 형식의 공개 표준(agentskills.io). 2026-10-22 Anthropic이 AAIF에 기증했다</td>
+</tr>
+<tr>
+<td>AAIF</td>
+<td>리눅스재단 산하 Agentic AI Foundation. Anthropic·Block·OpenAI가 2025년에 함께 세웠고 MCP와 Agent Skills를 관리한다</td>
+</tr>
+<tr>
+<td>MCP 2026-07-28판</td>
+<td>2025-11-25판 다음 판. 상태 없는 구조, 공식 확장(MCP Apps, Tasks), 인증 강화가 들어간다(2026-07-21 AAIF 글). 개발자 쪽 변화이고 커넥터 사용법은 그대로다. 최종판 본문은 확인하지 못했다</td>
+</tr>
+<tr>
+<td>MCP Apps</td>
+<td>MCP의 공식 확장. 연결 서버가 보낸 화면을 채팅 안 안전한 틀에 띄운다. Claude 앱이 언제부터 지원했는지는 확인하지 못했다</td>
+</tr>
+<tr>
+<td>A2A(Agent2Agent)</td>
+<td>서로 다른 회사 시스템의 에이전트끼리 일을 주고받는 규격. 리눅스재단이 관리한다. 1.0은 2026-04 이전에 나왔다(정확한 날짜는 확인하지 못했다)</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>휴대폰에서 내 데스크톱으로 코워크 일을 보내던 옛 기능. 새 사용자에게 열리지 않는다</td>
+</tr>
+<tr>
+<td>에이전트 뷰</td>
+<td>Claude Code에서 배경 세션 여러 개를 한 화면에서 보내고 살피는 기능. 연구 미리보기</td>
+</tr>
+<tr>
+<td>Agent SDK</td>
+<td>Claude Code의 도구와 작업 방식을 Python·TypeScript 라이브러리로 쓰는 개발 도구</td>
+</tr>
+<tr>
+<td>Managed Agents</td>
+<td>Anthropic이 호스팅하는 에이전트 작업 틀. 베타</td>
+</tr>
+</tbody>
+</table>

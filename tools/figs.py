@@ -4,10 +4,10 @@ import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "media", "fig")
 FONT = "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-C = {"blue": ("#3b5bdb", "#e8edff"), "pink": ("#d6336c", "#ffe8f0"), "purple": ("#5f3dc4", "#efe9ff"),
-     "teal": ("#0c8599", "#e3f6f8"), "green": ("#2b8a3e", "#e6f4ea"), "orange": ("#d9480f", "#fff0e6"),
-     "gray": ("#5d6573", "#f0f2f5"), "red": ("#c92a2a", "#ffeaea")}
-INK, MUTED, LINE = "#15181e", "#5d6573", "#d5d9e0"
+C = {"blue": ("#0b5cad", "#e6eef7"), "pink": ("#b5500f", "#fdf0e6"), "purple": ("#17406f", "#e3eaf2"),
+     "teal": ("#3c719f", "#edf3f8"), "green": ("#2b8a3e", "#e6f4ea"), "orange": ("#c2570c", "#fdf0e6"),
+     "gray": ("#4c5a68", "#f0f3f6"), "red": ("#c92a2a", "#ffeaea")}
+INK, MUTED, LINE = "#16202c", "#4c5a68", "#d0d8e0"
 
 
 def esc(s):
@@ -215,7 +215,7 @@ def main():
     f.rect(42, 98, 126, 26, "#fff", LINE, 6); f.text(105, 111, "세로 9:16", 12.5, MUTED)
     f.rect(196, 30, 400, 200, "#1e222a", "#1e222a", 8)
     f.text(396, 110, "② 화면 (지금 장면)", 15, "#fff", weight=700)
-    f.rect(300, 140, 190, 34, "none", "#4c6ef5", 4, sw=2.5); f.text(395, 157, "제목 (눌러서 선택)", 13, "#c5d0ff")
+    f.rect(300, 140, 190, 34, "none", "#e0762b", 4, sw=2.5); f.text(395, 157, "제목 (눌러서 선택)", 13, "#d5e3f2")
     f.rect(612, 30, 158, 200, C["gray"][1], LINE, 8)
     f.text(691, 50, "속성", 13.5, INK, weight=700)
     for i, nm in enumerate(["Scale 크기", "Color 색", "Text align 정렬"]):
