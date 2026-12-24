@@ -370,6 +370,15 @@
     return home();
   }
 
+  // 가판대 단추(home.js가 맨 윗줄에 한 번 넣음)는 화면을 새로 그릴 때마다 지워지므로 다시 넣는다.
+  let hubNav = [];
+  new MutationObserver(() => {
+    const bar = app.querySelector('.top-in');
+    if (!bar) return;
+    const now = bar.querySelectorAll('.sk-nav');
+    if (now.length) hubNav = [...now]; else bar.prepend(...hubNav);
+  }).observe(app, { childList: true, subtree: true });
+
   async function start() {
     try {
       [S.catalog, S.tools] = await Promise.all([getJSON('data/catalog.json'), getJSON('data/tools.json')]);

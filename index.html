@@ -11,12 +11,12 @@
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div id="app" aria-live="polite"><main id="main" class="wrap"><p class="empty">카드를 불러오는 중이에요…</p></main></div>
+<div id="app" aria-live="polite"><header class="top"><div class="top-in"></div></header><main id="main" class="wrap"><p class="empty">카드를 불러오는 중이에요…</p></main></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
-<!-- 석스 가판대로 돌아가는 단추: 가판대 저장소의 home.js (지우지 마세요). 한 단계씩 보기 화면이 열려 있는 동안은 숨김 -->
-<script src="https://hangseokemail-spec.github.io/home.js" data-hide-over="#focus" defer></script>
+<!-- 석스 가판대로 돌아가는 단추: 가판대 저장소의 home.js (지우지 마세요). 맨 윗줄(.top-in) 앞에 들어간다 -->
+<script src="https://hangseokemail-spec.github.io/home.js" data-head-into=".top-in" defer></script>
 <!-- 글자 맞춤(양쪽 정렬 + 줄마다 글자 사이 고르게) — 공용 core/ui/textfit.js, 지우지 마세요 -->
 <script src="/core/ui/textfit.js?v=3" defer></script>
 </body>
