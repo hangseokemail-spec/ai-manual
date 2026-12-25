@@ -1,11 +1,11 @@
 {
  "result": {
-  "big": "GitHub에 있는 스킬을 내 AI에 들여서 <b>'○○ 스킬로 해줘' 한 줄</b>로 그 일을 시킵니다.",
+  "big": "GitHub에 있는 스킬을 내 AI에 설치해서 <b>'○○ 스킬로 해줘' 한 줄</b>로 그 일을 시킵니다.",
   "sub": "스킬 = AI용 업무 매뉴얼 폴더. 핵심은 SKILL.md 파일 하나예요.",
   "media": {
    "type": "img",
    "src": "media/fig/skill-anatomy.svg",
-   "caption": "스킬 폴더의 구조와 설치하는 세 가지 길"
+   "caption": "스킬 폴더의 구조와 설치하는 세 가지 방법"
   }
  },
  "prep": [
@@ -47,7 +47,7 @@
    "see": "'켜도 됨 — SKILL.md 한 줄, 실행 파일 없음' 같은 판정표가 나옵니다. scripts 폴더가 있으면 판정과 상관없이 직접 한 번 열어 보세요."
   },
   {
-   "title": "길 ① AI에게 요청문으로 설치시킵니다 (Claude Code·Codex)",
+   "title": "방법 ① AI에게 요청문으로 설치시킵니다 (Claude Code·Codex)",
    "why": "가장 쉬운 방법이에요. AI가 알맞은 폴더에 받아 넣고, 필요한 프로그램까지 챙깁니다.",
    "copy": [
     {
@@ -62,8 +62,8 @@
    "see": "AI가 '설치했어요' 대신 스킬 목록에 grill-me·grilling이 보인다고 확인해 줍니다."
   },
   {
-   "title": "길 ② Claude 앱에 ZIP으로 올립니다 (claude.ai·데스크톱 채팅)",
-   "why": "Claude 앱의 일반 채팅에서 쓰려면 스킬을 ZIP으로 올립니다. Claude Code에는 같은 계정이면 자동으로 따라와요.",
+   "title": "방법 ② Claude 앱에 ZIP으로 올립니다 (claude.ai·데스크톱 채팅)",
+   "why": "Claude 앱의 일반 채팅에서 쓰려면 스킬을 ZIP으로 올립니다. 같은 계정을 쓰는 Claude Code에는 자동으로 반영돼요.",
    "do": [
     "설정 → [[Capabilities]]에서 '코드 실행 및 파일 생성(Create and edit files)'을 켭니다.",
     "스킬 폴더를 ZIP으로 만듭니다. GitHub 저장소 첫 화면 [[Code]] → [[Download ZIP]]으로 받은 뒤 필요한 스킬 폴더만 다시 압축하세요.",
@@ -76,8 +76,8 @@
    "see": "Skills 목록에 새 스킬이 보이고 켜짐 상태입니다."
   },
   {
-   "title": "길 ③ 플러그인 마켓플레이스로 설치합니다 (여러 스킬 묶음)",
-   "why": "스킬이 많은 저장소는 '플러그인'으로 한 번에 들일 수 있어요.",
+   "title": "방법 ③ 플러그인 마켓플레이스로 설치합니다 (여러 스킬 묶음)",
+   "why": "스킬이 많은 저장소는 '플러그인'으로 한 번에 설치할 수 있어요.",
    "copy": [
     {
      "label": "Claude Code에서 입력",

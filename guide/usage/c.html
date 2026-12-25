@@ -1,4 +1,4 @@
-<p>어느 길로 들이든 순서는 같다. 있는지 먼저 보고, 읽고 검토하고, 하나만 좁게 설치하고, 새 대화에서 시험하고, 기록한다. 급식 식재료를 들일 때처럼 검수하고, 한 번에 하나씩 들이고, 장부에 적는다. 별이 많은 저장소도 이 순서를 건너뛰지 않는다. 별은 인기의 표시이지 안전의 증명이 아니기 때문이다(4장 가짜 별 연구).</p>
+<p>어느 방법으로 설치하든 순서는 같다. 있는지 먼저 보고, 읽고 검토하고, 하나만 좁게 설치하고, 새 대화에서 시험하고, 기록한다. 급식 식재료를 들일 때처럼 검수하고, 한 번에 하나씩 들이고, 장부에 적는다. 별이 많은 저장소도 이 순서를 건너뛰지 않는다. 별은 인기의 표시이지 안전의 증명이 아니기 때문이다(4장 가짜 별 연구).</p>
 <blockquote>
 <p><strong>이 부록을 마치면</strong> 깃허브에서 본 스킬·플러그인·연결 서버를 "있는지 보기 → 읽고 검토 → 하나만 설치 → 새 대화에서 시험 → 기록" 순서로 내 Claude에 들이고, 안 불리거나 막힐 때 스스로 고칠 수 있다.</p>
 <p><strong>처음 30분</strong> 공식 스킬 하나(doc-coauthoring 또는 discernment-nudge)를 ZIP으로 올리고 새 대화에서 불리는지 본다(따라 하기 C-1). 끝났다는 표시: Customize &gt; Skills 목록에 스킬 이름이 있고, 시험 요청 3개(불려야 할 것 2, 불리면 안 될 것 1)의 결과를 한 줄로 기록했다.</p>
@@ -53,9 +53,9 @@
 </tr>
 </tbody>
 </table>
-<p><strong>같은 이름, 다른 곳.</strong> 스킬·플러그인·커넥터 같은 계정 기능은 왼쪽 사이드바 Customize(사용자 지정)에 있다. 코드 실행·데스크톱 확장·개발자 설정 같은 앱 기능은 Settings에 있다(2026-11-22 기준, 판에 따라 이름이 다를 수 있다). 옛 화면에서는 플러그인을 Settings &gt; Plugins에서 찾았다.</p>
+<p><strong>같은 이름, 다른 곳.</strong> 스킬·플러그인·커넥터 같은 계정 기능은 왼쪽 사이드바 Customize(사용자 지정)에 있다. 코드 실행·데스크톱 확장·개발자 설정 같은 앱 기능은 Settings에 있다(2026-11-22 기준, 버전에 따라 이름이 다를 수 있다). 옛 화면에서는 플러그인을 Settings &gt; Plugins에서 찾았다.</p>
 <p><strong>어디에 남나.</strong> 계정에 올린 스킬·플러그인은 채팅·코워크·Claude Code(v2.1.273 이상, 약 10분마다 확인)·클라우드 예약 작업까지 따라간다. 내 컴퓨터에만 둔 스킬(<code>~/.claude/skills/</code>)과 로컬 연결 서버는 코워크와 클라우드 세션이 읽지 않는다. 그래서 처음에는 계정에 올리는 길을 쓴다. 플러그인에 든 훅·서브에이전트·로컬 연결 서버는 채팅에서 회색으로 보이고 코워크에서만 돈다. 데스크톱 설정 파일에 직접 넣은 로컬 연결 서버는 데스크톱 앱 채팅에서 쓴다. 그 서버가 코워크에서도 보이는지는 확인하지 못했다.</p>
-<h2>C.2 무엇을 어느 길로 + 공통 다섯 박자</h2>
+<h2>C.2 무엇을 어떤 방법으로 + 공통 다섯 박자</h2>
 <table>
 <thead>
 <tr>
@@ -106,7 +106,7 @@
 </table>
 <p><strong>공통 다섯 박자</strong>(모든 길에 같다. 장마다 깃허브 절은 이 다섯을 다시 설명하지 않는다)</p>
 <ol>
-<li><strong>있는지 먼저 본다.</strong> Customize &gt; Skills, Plugins, Connectors를 연다. Anthropic 예시 스킬은 유료 요금제에 이미 들어 있다고 README가 적는다(화면에서 스킬마다 보이는지는 확인하지 못했다). 디렉터리에 있는 커넥터는 맞춤 커넥터보다 먼저 쓴다. 대화에서 확인하려면 PC-01.</li>
+<li><strong>있는지 먼저 본다.</strong> Customize &gt; Skills, Plugins, Connectors를 연다. Anthropic 예시 스킬은 유료 요금제에 이미 들어 있다고 README에 적혀 있다(화면에서 스킬마다 보이는지는 확인하지 못했다). 디렉터리에 있는 커넥터는 맞춤 커넥터보다 먼저 쓴다. 대화에서 확인하려면 PC-01.</li>
 <li><strong>읽고 검토한다.</strong> 겉은 PC-15, 속은 PC-02(채팅) 또는 PC-03(Claude Code)으로 검토한다. "높음"이 하나라도 나오면 설치하지 않는다. 스크립트가 있으면 판정과 상관없이 직접 연다.</li>
 <li><strong>하나만 좁게 설치한다.</strong> 한 번에 하나. 마켓의 플러그인을 다 깔지 않는다. Claude Code는 시험할 때 local 범위로 깐다.</li>
 <li><strong>새 대화에서 시험한다.</strong> 불려야 하는 요청 2개와 불리면 안 되는 요청 1개(PC-06). 가상 자료만 쓴다. 불렸는지는 PC-17, 나아졌는지는 켬/끔 비교(PC-16)로 본다.</li>
@@ -160,7 +160,7 @@ ___(저장소 주소 1~3개)
 <blockquote>
 <p><strong>설명문 길이</strong> claude.ai에 올리는 스킬의 설명문(description)은 도움말 기준 200자까지다. 공개 사양(Agent Skills)의 한도는 1,024자라서 깃허브의 스킬에는 200자를 넘는 것이 많다(공식 예시 doc-coauthoring도 428자). 200자를 넘는 스킬이 claude.ai에서 실제로 거부되는지는 확인하지 못했다. <strong>내가 만드는 스킬은 200자 안쪽으로 쓰고, 남의 스킬이 올라가지 않으면 설명문만 200자로 줄인 사본(PC-05)을 올린다.</strong></p>
 </blockquote>
-<p><strong>4단계. 올린다.</strong> Customize(사용자 지정) &gt; Skills &gt; "+" &gt; Create skill &gt; Upload a skill(단추 글자는 판에 따라 조금 다르다) &gt; ZIP을 고른다.
+<p><strong>4단계. 올린다.</strong> Customize(사용자 지정) &gt; Skills &gt; "+" &gt; Create skill &gt; Upload a skill(단추 글자는 버전에 따라 조금 다르다) &gt; ZIP을 고른다.
 정상: 목록에 스킬 이름과 스위치가 생긴다. 스위치를 켠다.</p>
 <p><strong>5단계. 새 대화에서 시험한다.</strong> 스킬 이름을 말하지 않고 평소 말투로 부탁한다(PC-06이 요청문을 만들어 준다).
 정상: 진행 표시(Claude의 생각)에 그 스킬을 읽는 단계가 보인다.</p>
@@ -188,7 +188,7 @@ description 글자 수도 세어 알려라.
    정상: 설치된 플러그인 목록이 보인다.</p>
 </li>
 <li>
-<p><strong>공식 목록에 있으면 고른다.</strong> Discover를 누르고 플러그인을 골라 Add(판에 따라 Install).</p>
+<p><strong>공식 목록에 있으면 고른다.</strong> Discover를 누르고 플러그인을 골라 Add(버전에 따라 Install).</p>
 </li>
 <li>
 <p><strong>깃허브 저장소면 마켓으로 더한다.</strong> Add &gt; Add marketplace. Anthropic 저장소면 Browse Anthropic sources에서 마켓 옆 Add &gt; Done. 다른 저장소면 Add from a repository에 <code>owner/repo</code>나 <code>https://github.com/owner/repo</code>를 넣는다(GitHub, GitHub Enterprise, 공개 GitLab·Bitbucket). 그 저장소의 플러그인이 Discover 목록에 함께 나오면 2처럼 설치한다.
@@ -205,7 +205,7 @@ description 글자 수도 세어 알려라.
 <p><strong>업데이트·끄기·지우기.</strong> 업데이트는 마켓의 Check for updates. Sync automatically는 제3자 마켓에서는 켜지 않는다(읽은 뒤 내용이 바뀔 수 있다). 끄기는 플러그인을 열고 Disable plugin, 지우기는 Remove.</p>
 </li>
 </ol>
-<p>조직이 마켓을 제한하면 허용되지 않은 저장소는 거부된다. 직접 만든 플러그인은 Plugins 화면의 업로드 선택지로 <code>.zip</code>이나 <code>.plugin</code> 파일을 올린다(단추 이름은 문서에 없어 화면에서 확인한다). 공식 디렉터리에 오른 플러그인은 판마다 자동 검증과 보안 검사를 거치고 새로 등재될 때 사람이 검토한다. 저장소 주소로 직접 더한 플러그인은 이 검토 밖이다. 그래서 공식 마켓에도 있는 것은 공식 마켓 판으로 깐다.</p>
+<p>조직이 마켓을 제한하면 허용되지 않은 저장소는 거부된다. 직접 만든 플러그인은 Plugins 화면의 업로드 선택지로 <code>.zip</code>이나 <code>.plugin</code> 파일을 올린다(단추 이름은 문서에 없어 화면에서 확인한다). 공식 디렉터리에 오른 플러그인은 버전마다 자동 검증과 보안 검사를 거치고 새로 등재될 때 사람이 검토한다. 저장소 주소로 직접 더한 플러그인은 이 검토 밖이다. 그래서 공식 마켓에도 있는 것은 공식 마켓 판으로 깐다.</p>
 <h2>C.5 길 ③ Claude Code [Claude Code](유료)</h2>
 <p><strong>데스크톱 Code 탭(터미널 없이)</strong></p>
 <ol>
@@ -270,7 +270,7 @@ description 글자 수도 세어 알려라.
 </tr>
 <tr>
 <td><code>Plugin is now active.</code> + 연결 서버 설정이 필요하다는 문장</td>
-<td>든 연결 서버의 설정이 필요하다</td>
+<td>플러그인에 든 연결 서버의 설정이 필요하다</td>
 <td><code>/plugin</code> &gt; Installed &gt; 그 플러그인 &gt; Configure</td>
 </tr>
 <tr>
@@ -310,7 +310,7 @@ github.com/___(owner/repo)를 이 폴더에 내려받아 README, 모든 SKILL.md
 </ol>
 <ul>
 <li>도구 허락: Claude가 물을 때 Allow always는 믿는 서버의 읽기 도구에만 준다. Research는 허락 없이 커넥터 도구를 부를 수 있으니 쓰기 도구는 꺼 둔다.</li>
-<li>접속은 내 컴퓨터가 아니라 Anthropic 클라우드에서 한다. 그래서 학교 내부망이나 VPN 안 서버에는 닿지 않는다.</li>
+<li>접속은 내 컴퓨터가 아니라 Anthropic 클라우드에서 한다. 그래서 학교 내부망이나 VPN 안 서버에는 접속할 수 없다.</li>
 </ul>
 <p><strong>④-나 데스크톱 확장(.mcpb)</strong> [채팅만](데스크톱). 먼저 이것을 쓴다. Node.js가 앱에 들어 있어 따로 설치할 것이 없다.</p>
 <ol>
@@ -360,7 +360,7 @@ github.com/___(owner/repo)를 이 폴더에 내려받아 README, 모든 SKILL.md
 </tr>
 <tr>
 <td>스킬·플러그인을 나눌 때</td>
-<td>넣지 않는다. 나눈 사람 모두가 파일을 받는다</td>
+<td>넣지 않는다. 나눠 받은 사람 모두가 파일을 갖게 된다</td>
 <td>공개 저장소에 키. 올렸다면 즉시 폐기하고 새로 발급</td>
 </tr>
 </tbody>
@@ -400,7 +400,7 @@ github.com/___(owner/repo)를 이 폴더에 내려받아 README, 모든 SKILL.md
 【붙여 넣기: SKILL.md】
 </code></pre>
 <p>정상이면 보이는 것: 새 대화에 붙일 요청문 3개와 기준표. 이 프롬프트가 만드는 요청문은 평소 말투("~해 줘") 그대로 둔다. 스킬이 실제 말투에서 불리는지 보는 시험이기 때문이다.</p>
-<p><strong>PC-17 불림 확인</strong> · 쓰는 때: 스킬을 켠 새 대화의 첫 요청 · [채팅만]·[코워크]</p>
+<p><strong>PC-17 호출 확인</strong> · 쓰는 때: 스킬을 켠 새 대화의 첫 요청 · [채팅만]·[코워크]</p>
 <pre><code class="language-text">이번 요청에 어떤 스킬을 불렀는지 답 맨 위에 한 줄로 먼저 적고 시작하라. 부르지 않았으면 &quot;스킬 안 씀&quot;이라고 적어라.
 요청: ___
 </code></pre>
@@ -553,7 +553,7 @@ github.com/___(owner/repo)를 이 폴더에 내려받아 README, 모든 SKILL.md
 <li>짧은 요청으로 시험한다: <code>PubMed에서 PMID 하나를 골라 제목과 저널만 보여라. 초록은 요약하지 마라.</code></li>
 </ol>
 <p><strong>정상 결과</strong> PC-10 표에 도구가 나오고 모두 읽기 도구다. 시험 요청에 제목과 저널이 나온다. 도구 허락을 물으면 한 번만 허락한다(Allow always는 읽기 도구에만).</p>
-<p><strong>막히면</strong> 목록에 PubMed가 없으면 이름을 영어로 검색한다. 결과가 기억에서 나온 것 같으면(PMID가 없거나 틀림) 커넥터가 켜졌는지 "+" &gt; Connectors에서 본다. 커넥터는 코워크 네트워크 설정을 타지 않는다.</p>
+<p><strong>막히면</strong> 목록에 PubMed가 없으면 이름을 영어로 검색한다. 결과가 기억에서 나온 것 같으면(PMID가 없거나 틀림) 커넥터가 켜졌는지 "+" &gt; Connectors에서 본다. 커넥터는 코워크 네트워크 설정의 영향을 받지 않는다.</p>
 <h3>따라 하기 C-4. 로컬 연결 서버 하나: 공식 filesystem 서버를 읽기 전용으로 [채팅만](데스크톱)</h3>
 <p><strong>준비</strong> 데스크톱 앱 채팅에서 내 컴퓨터의 <code>수업자료-공개</code> 폴더 하나만 Claude가 읽게 한다. 코워크만 쓰면 폴더 연결이 이미 있으니 건너뛴다. 이 순서는 다른 로컬 서버를 붙일 때 그대로 쓴다. 저장소 modelcontextprotocol/servers(MCP 운영 그룹, 별 약 9.2만(2026-11-22)). filesystem 서버는 허용한 폴더만 만지고, <code>--read-only</code>를 주면 쓰기 도구를 아예 등록하지 않는다(서버 README). 학생 자료가 든 폴더는 허용하지 않는다.</p>
 <p><strong>단계</strong></p>
@@ -669,12 +669,12 @@ marketplace.json의 플러그인 name과 plugin.json의 name을 같게 하라. v
 </tr>
 </tbody>
 </table>
-<p><strong>좋은 점</strong> 한국 공시의 함정(연결·별도, 접수번호, 정정 공시, 반기 누적 현금흐름을 분기로 부르지 않기)을 규칙으로 갖고 있다. 세 재무제표 중 하나라도 못 구하면 "간이 분석"으로 표시하고 원문이 없는 숫자는 "확인 불가"로 남기게 설계됐다. 한국 공식 통계 API의 주소 형식과 오류 코드를 이미 알고 있다.</p>
+<p><strong>좋은 점</strong> 한국 공시의 함정(연결·별도, 접수번호, 정정 공시, 반기 누적 현금흐름을 분기로 부르지 않기)을 규칙으로 담고 있다. 세 재무제표 중 하나라도 못 구하면 "간이 분석"으로 표시하고 원문이 없는 숫자는 "확인 불가"로 남기게 설계됐다. 한국 공식 통계 API의 주소 형식과 오류 코드를 이미 알고 있다.</p>
 <p><strong>주의할 점</strong></p>
 <ul>
 <li>보내는 곳: 이 묶음의 SKILL.md는 실행할 때 <code>npx</code>로 npm 패키지에서 지시문과 코드를 받아 온다. 그래서 읽고 검토한 판과 실행되는 판이 다를 수 있다. 사용 통계를 보낸다(문서상 입력 글·파일은 보내지 않는다고 하나 우리가 코드로 검증하지는 않았다). 끄는 값은 <code>KSKILL_ANALYTICS_DISABLED=1</code>. KOSIS 일반 조회는 기본으로 제작자의 중계 서버를 거친다.</li>
 <li>전체 설치(100개 넘음)는 하지 않는다. 증권사 리포트 미러(저작권 문제), 증권 계좌 조회, 쿠팡·카톡처럼 계정과 연결되는 스킬도 섞여 있다. <code>--skill 이름</code>으로 하나씩 깐다.</li>
-<li>Node.js 18 이상이 필요하다(통계 스킬은 Python 3.9 이상도). 공통 설정 스킬이 저장소에 별을 눌러 달라는 흐름을 안내한다(동의할 때만 실행한다고 적혀 있다). 원하지 않으면 거절한다.</li>
+<li>Node.js 18 이상이 필요하다(통계 스킬은 Python 3.9 이상도). 공통 설정 스킬이 저장소에 별을 눌러 달라고 안내한다(동의할 때만 실행한다고 적혀 있다). 원하지 않으면 거절한다.</li>
 <li>공식 제품이 아니다. 코워크·채팅에서 npx 단계가 되는지는 확인하지 못했다. 그래서 Claude Code를 기본으로 한다. 국내 시세는 비공식 경로를 쓰니 숫자는 원문과 대조한다(8장 P8-10).</li>
 <li>학생 글에는 korean-character-count만 쓰고, 그것도 npx를 거치지 않고 스크립트를 직접 돌린다(9장 P9-19).</li>
 </ul>
@@ -794,8 +794,8 @@ npx로 패키지를 내려받지 말고, 스킬 폴더의 scripts/korean_charact
 <h3>anthropics/skills — Anthropic 공식 스킬 견본집</h3>
 <p><strong>무엇인가</strong> Anthropic이 만든 스킬 19개를 모은 저장소다(별 약 20만(2026-11-22), 저장소 단위 라이선스 표기 없음, 공식). 문서 만들기(docx·pdf·pptx·xlsx), 스킬 만들기(skill-creator), 문서 함께 쓰기(doc-coauthoring), 다시 볼 곳 붙이기(discernment-nudge) 등이 있다. 출판사가 낸 교사용 지도서 견본집과 같다. 그대로 써도 되지만 더 큰 쓸모는 내 스킬을 어떤 모양으로 쓰는지 보여 주는 견본이다.</p>
 <p><strong>이걸로 할 수 있는 일</strong> ① skill-creator로 문항 출제 절차를 스킬로 만들고 켠 판·끈 판을 비교한다(7장 7.7 ①) ② doc-coauthoring으로 가정통신문·계획서를 질문 → 다듬기 → 읽기 시험 순서로 쓴다(C-1, 1장 1.5 ②) ③ discernment-nudge로 성적 분석·진로 추천 끝에 다시 볼 곳을 붙인다(C-2, 4장 4.5) ④ pdf 스킬 구조를 보고 스크립트가 든 스킬을 어떻게 나누는지 배운다.</p>
-<p><strong>좋은 점</strong> 출처가 분명하고, 대부분 유료 요금제 계정에 이미 있다고 README가 적는다. 폴더 구조가 공식 문서의 본보기와 같아 내 스킬의 틀로 쓰기 좋다.</p>
-<p><strong>주의할 점</strong> 보내는 곳: 스킬마다 다르다. 스크립트가 든 스킬은 PC-02로 본다. README는 이 스킬들이 시연·교육용이며 실제 동작과 다를 수 있으니 중요한 일 전에 시험하라고 적는다. 설명문이 200자를 넘는 것이 많다(C.3 상자). 저장소 단위 라이선스가 없어 고쳐서 남에게 배포하지 않는다. LICENSE가 든 스킬(discernment-nudge는 Apache-2.0)은 그 조건을 따른다. example-skills 묶음은 12개가 한 번에 들어온다.</p>
+<p><strong>좋은 점</strong> 출처가 분명하고, 대부분 유료 요금제 계정에 이미 있다고 README에 적혀 있다. 폴더 구조가 공식 문서의 본보기와 같아 내 스킬의 틀로 쓰기 좋다.</p>
+<p><strong>주의할 점</strong> 보내는 곳: 스킬마다 다르다. 스크립트가 든 스킬은 PC-02로 본다. README에는 이 스킬들이 시연·교육용이며 실제 동작과 다를 수 있으니 중요한 일 전에 시험하라고 적혀 있다. 설명문이 200자를 넘는 것이 많다(C.3 상자). 저장소 단위 라이선스가 없어 고쳐서 남에게 배포하지 않는다. LICENSE가 든 스킬(discernment-nudge는 Apache-2.0)은 그 조건을 따른다. example-skills 묶음은 12개가 한 번에 들어온다.</p>
 <p><strong>설치부터 첫 결과까지</strong> 채팅·코워크는 C-1, Claude Code는 C-2. 정상 결과: C-1은 질문부터 오고, C-2는 추천 끝에 질문 2~3개가 붙는다.</p>
 <p><strong>자주 막히는 곳</strong> 저장소 ZIP을 통째로 올리면 실패한다(스킬 폴더 하나만 다시 압축). 원인 문구 없이 안 올라가면 설명문 길이를 의심한다(PC-05). Customize &gt; Skills에 같은 이름이 이미 있으면 그것을 켜서 쓰고 또 올리지 않는다. Claude Code에서 <code>anthropic-skills</code>라는 이름은 계정 동기화용이고, 이 저장소의 마켓 이름은 <code>anthropic-agent-skills</code>다.</p>
 <p><strong>끄기·지우기</strong> Customize &gt; Skills의 스위치, Claude Code는 <code>/plugin</code> &gt; Installed.</p>
@@ -803,7 +803,7 @@ npx로 패키지를 내려받지 말고, 스킬 폴더의 scripts/korean_charact
 <p><strong>무엇인가</strong> MCP(Claude가 바깥 프로그램을 부르는 표준 규격)를 만든 운영 그룹이 낸 참조 서버 일곱 개다(2026-11-22 조사 기준, 별 약 9.2만). everything(시험용), fetch(웹 페이지 읽기), filesystem(허용 폴더 읽기·쓰기), git(저장소 기록), memory(지식 그래프 기억), sequentialthinking(단계적 생각), time(시간·시간대 변환). 콘센트 규격을 만든 곳이 낸 규격 견본 플러그와 같다. 예전에 있던 GitHub, Google Drive 서버 등은 보관 저장소로 옮겨졌다.</p>
 <p><strong>이걸로 할 수 있는 일</strong> ① filesystem <code>--read-only</code>로 데스크톱 채팅에서 수업자료 폴더 하나를 읽게 한다(C-4) ② time으로 해외 학회 일정, 미국 증시 개장 시각을 한국 시간으로 바꾼다 ③ 다른 로컬 서버를 붙이기 전에 설정 파일 편집과 재시작 순서를 익힌다.</p>
 <p><strong>좋은 점</strong> 공식 따라 하기(Connect to local MCP servers)가 이 저장소의 filesystem 서버로 쓰여 있어 막혔을 때 참고할 곳이 많다. 허용 폴더와 읽기 전용 옵션이 분명하다. 패키지 이름이 <code>@modelcontextprotocol/</code> 아래로 정해져 있어 진짜를 가리기 쉽다.</p>
-<p><strong>주의할 점</strong> 보내는 곳: filesystem·time은 내 컴퓨터 안에서만 돈다. fetch는 웹 페이지를 받아 온다. README 스스로 교육용 참조 구현이며 운영용 완성품이 아니라고 적는다. 서버는 내 계정 권한으로 돈다. 허용 폴더를 넓히면 그만큼 위험하다. 코워크만 쓰면 filesystem은 필요 없고, 컴퓨터가 꺼지면 안 돌며, 클라우드 예약 작업에서 보이지 않는다.</p>
+<p><strong>주의할 점</strong> 보내는 곳: filesystem·time은 내 컴퓨터 안에서만 돈다. fetch는 웹 페이지를 받아 온다. README에도 교육용 참조 구현이며 운영용 완성품이 아니라고 적혀 있다. 서버는 내 계정 권한으로 돈다. 허용 폴더를 넓히면 그만큼 위험하다. 코워크만 쓰면 filesystem은 필요 없고, 컴퓨터가 꺼지면 안 돌며, 클라우드 예약 작업에서 보이지 않는다.</p>
 <p><strong>설치부터 첫 결과까지</strong> C-4. 정상이면 Manage connectors에 filesystem이 보이고, 첫 프롬프트에 파일 목록이 나오며, 쓰기 도구가 없다.</p>
 <p><strong>자주 막히는 곳</strong> C-4 막히면, 그리고 윈도에서 <code>npx</code>가 계속 실패하면 <code>%APPDATA%\npm</code> 폴더가 있는지 본다. 공식 따라 하기는 <code>npm install -g npm</code>을 안내한다.</p>
 <p><strong>끄기·지우기</strong> 설정 파일에서 그 덩어리를 지우고 앱을 다시 연다.</p>
@@ -855,7 +855,7 @@ npx로 패키지를 내려받지 말고, 스킬 폴더의 scripts/korean_charact
 <td>Connectors 탭에서 연결. 구독이 없으면 웹 검색·공식 원문으로 대신하고 출처를 받는다</td>
 </tr>
 <tr>
-<td>코워크 스킬 스크립트가 바깥 사이트에 못 닿는다</td>
+<td>코워크 스킬 스크립트가 바깥 사이트에 접속하지 못한다</td>
 <td>코워크</td>
 <td>네트워크 설정</td>
 <td>Settings &gt; Capabilities의 Allow network egress와 Domain allowlist(5장 5.5 ①). 그래도 막히면 커넥터로 바꾼다</td>

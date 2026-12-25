@@ -115,7 +115,7 @@ def main():
         f.rect(46, 66 + i * 66, 280, 54, C[col][1], C[col][0], 10)
         f.text(62, 84 + i * 66, a, 14.5, C[col][0], "start", 700)
         f.text(62, 105 + i * 66, b, 12.5, MUTED, "start")
-    f.text(570, 36, "설치하는 세 가지 길", 15, MUTED, weight=700)
+    f.text(570, 36, "설치하는 세 가지 방법", 15, MUTED, weight=700)
     ways = [("① 요청문으로", "Claude Code · Codex에\n'이 주소의 스킬 설치해줘'", "blue"), ("② ZIP 올리기", "Claude 앱 Customize → Skills\n→ Upload a skill", "teal"), ("③ 플러그인", "/plugin marketplace add\n저장소 → 골라 설치", "purple")]
     for i, (a, b, col) in enumerate(ways):
         y = 56 + i * 76
@@ -475,7 +475,7 @@ def main():
         f.text(x + 88, 88, b, 12.5, MUTED)
         f.text(x + 88, 160, c, 13, INK, weight=600)
     f.save("ref-check")
-    flow("mini-review", [("종합 표", "논문 × 하위 질문"), ("합의·불일치·공백", "근거 논문 ID"), ("근거 묶인 초안", "문장마다 [ID]"), ("새 대화 심사", "적대적 심사자"), ("AI 사용 공개", "방법·감사의 글")],
+    flow("mini-review", [("종합 표", "논문 × 하위 질문"), ("합의·불일치·공백", "근거 논문 ID"), ("근거 붙인 초안", "문장마다 [ID]"), ("새 대화 심사", "적대적 심사자"), ("AI 사용 공개", "방법·감사의 글")],
          colors=["blue", "purple", "green", "red", "gray"])
     f = F(800, 260)
     cols = [("AI가", "튜터만", "질문하기 · 점검하기\n원문 위치 알려 주기", "green"), ("학생이", "직접", "검색 · 읽기 · 요약\n보고서 문장", "blue"), ("교사가", "확인", "기준표 · 면담\n생명윤리 심의", "orange"), ("하지 않음", "", "대필 · 판별기 점수로\n학생 판정", "red")]

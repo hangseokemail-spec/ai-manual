@@ -13,7 +13,7 @@ COURSES = [
      "goal": "계산이 맞는지 검증표로 확인한 수업 시뮬레이터와 퀴즈를 만들고, 고장 나면 원인부터 고치고, 학생 기기에서 주소·QR로 엽니다."},
     {"id": "research", "tab": "논문·R&E 지도", "title": "논문·R&E 지도", "short": "논문", "color": "research",
      "note": "논문 찾기·읽기·인용 확인·미니 리뷰·R&E 지도.",
-     "goal": "질문 카드에서 검색식, 깊이 읽기, 참고문헌 확인까지 밟아 근거가 묶인 미니 리뷰를 쓰고, 학생 R&E는 대신 쓰지 않고 지도합니다."},
+     "goal": "질문 카드에서 검색식, 깊이 읽기, 참고문헌 확인까지 거쳐 근거를 붙인 미니 리뷰를 쓰고, 학생 R&E는 대신 쓰지 않고 지도합니다."},
     {"id": "work", "tab": "학교 업무", "title": "학교 업무 하네스로 반복 업무 끝내기", "short": "업무", "color": "work",
      "note": "작년 양식 + 올해 메모 → 한글 초안. 반복 업무는 스킬로.",
      "goal": "교사용 업무 하네스를 설치하고, 기존 양식에 올해 내용을 채운 한글 문서를 받고, 내 반복 업무를 스킬로 만들어 다른 자료로 다시 씁니다.",
@@ -32,12 +32,12 @@ COURSES = [
 CARDS = [
     # 기본
     {"id": "start", "course": "basic", "no": "0-1", "title": "AI 작업 공간 준비하기", "result": "AI 앱이 내 폴더 안의 파일을 읽고, 결과물을 그 폴더에 저장하게 됩니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "Claude 데스크톱 · Codex", "uses": ["claude-app", "codex-app"], "tags": ["설치", "폴더"]},
-    {"id": "install-skill", "course": "basic", "no": "0-2", "title": "스킬 설치하는 법 (3가지)", "result": "GitHub에 있는 스킬을 내 AI에 들여서, 그 일을 한 줄 요청으로 시킬 수 있게 됩니다.", "time": "15분", "level": 1, "cost": "무료", "tool": "Claude · Claude Code · Codex", "uses": ["anthropic-skills", "mattpocock-skills", "grill-me"], "tags": ["스킬", "설치", "zip"]},
+    {"id": "install-skill", "course": "basic", "no": "0-2", "title": "스킬 설치하는 법 (3가지)", "result": "GitHub에 있는 스킬을 내 AI에 설치해서, 그 일을 한 줄 요청으로 시킬 수 있게 됩니다.", "time": "15분", "level": 1, "cost": "무료", "tool": "Claude · Claude Code · Codex", "uses": ["anthropic-skills", "mattpocock-skills", "grill-me"], "tags": ["스킬", "설치", "zip"]},
     {"id": "ask-fix", "course": "basic", "no": "0-3", "title": "요청문 쓰고 고치는 법", "result": "한 번에 안 되던 결과를 '보고 → 말하고 → 다시 확인'으로 원하는 모양까지 끌어올립니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "어느 AI든", "uses": ["grill-me"], "tags": ["프롬프트", "요청문"]},
     {"id": "keys", "course": "basic", "no": "0-4", "title": "API 키·비밀번호 안전하게 다루기", "result": "유료 서비스 키를 채팅창에 붙이지 않고, 파일에만 보관해 AI가 연결만 하게 만듭니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "Claude Code · Codex", "uses": ["magnific"], "tags": ["보안", "api", "env"]},
 
     {"id": "verify", "course": "basic", "no": "0-5", "title": "AI 결과 믿기 전에 확인하는 법", "result": "남에게 나갈 결과물의 숫자·사실·인용을 쪼개서, 바깥 기준과 맞춰 보는 순서를 익힙니다.", "time": "20분", "level": 1, "cost": "무료", "tool": "어느 AI든", "uses": ["discernment-nudge"], "tags": ["검증", "환각", "참고문헌", "팩트체크"]},
-    {"id": "handover", "course": "basic", "no": "0-6", "title": "엉킨 대화를 정리해 새 대화로 옮기기", "result": "길어진 대화를 정리문 한 장으로 접어 새 대화에서 깔끔하게 이어 가고, 반복 설명은 프로젝트 지침에 고정합니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app"], "tags": ["대화", "프로젝트", "지침", "정리"]},
+    {"id": "handover", "course": "basic", "no": "0-6", "title": "엉킨 대화를 정리해 새 대화로 옮기기", "result": "길어진 대화를 정리문 한 장으로 줄여 새 대화에서 깔끔하게 이어 가고, 반복 설명은 프로젝트 지침에 고정합니다.", "time": "10분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app"], "tags": ["대화", "프로젝트", "지침", "정리"]},
     # 실무 스킬
     {"id": "pptx", "course": "skills", "no": "1", "title": "수업 발표자료(PPT) 만들기", "result": "내 자료 한 묶음 → 10장 안팎의 편집 가능한 .pptx 파일. 글자·그림을 PowerPoint에서 바로 고칠 수 있어요.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude (공식 pptx 스킬)", "uses": ["skill-pptx", "anthropic-skills", "markitdown"], "tags": ["ppt", "파워포인트", "발표"]},
     {"id": "docx-xlsx", "course": "skills", "no": "2", "title": "엑셀 분석 + 워드 보고서 한 번에", "result": "성적·설문 엑셀 파일 → 수식이 살아 있는 분석표(.xlsx)와 그래프가 들어간 보고서(.docx).", "time": "25분", "level": 2, "cost": "무료", "tool": "Claude (공식 xlsx·docx 스킬)", "uses": ["skill-xlsx", "skill-docx", "anthropic-skills"], "tags": ["엑셀", "워드", "보고서", "설문"]},
@@ -62,9 +62,9 @@ CARDS = [
     # 논문·R&E
     {"id": "rs-search", "course": "research", "no": "1", "title": "질문 카드와 검색식 만들기", "result": "막연한 관심 주제 → 질문 카드, PubMed 검색식, 검색 기록표 첫 줄.", "time": "25분", "level": 1, "cost": "무료", "tool": "Claude 앱 + PubMed", "uses": ["claude-app", "pubmed"], "tags": ["논문", "검색식", "pubmed", "pico", "r&e"]},
     {"id": "rs-read", "course": "research", "no": "2", "title": "영어 논문 한 편 제대로 읽기", "result": "논문 한 편 → 원문 위치가 붙은 10칸 요약과 '주장의 강도 사다리', 학생용 읽기 자료 초안.", "time": "25분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app", "pubmed"], "tags": ["논문", "읽기", "요약", "수업 자료"]},
-    {"id": "rs-refcheck", "course": "research", "no": "3", "title": "참고문헌 진짜인지 확인하기", "result": "AI·학생이 가져온 문헌 목록 → 있는가·서지·그 말을 하는가·철회를 확인한 표.", "time": "20분", "level": 2, "cost": "무료", "tool": "Claude 앱 · Claude Code", "uses": ["claude-app", "crossref"], "tags": ["참고문헌", "인용", "doi", "crossref", "환각"]},
-    {"id": "rs-review", "course": "research", "no": "4", "title": "근거가 묶인 미니 리뷰 쓰기", "result": "찾고 읽은 논문들 → 문장마다 근거 논문이 붙은 미니 리뷰 초안과 AI 사용 공개 문구.", "time": "40분", "level": 3, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app"], "tags": ["리뷰", "종합 표", "prisma", "논문"]},
-    {"id": "rs-rne", "course": "research", "no": "5", "title": "학생 R&E를 대신 쓰지 않고 지도하기", "result": "AI는 튜터로만, 학생에게는 AI 사용 기록표가 남는 선행 연구 지도 흐름.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app", "grill-me"], "tags": ["r&e", "지도", "기록표", "연구 윤리"]},
+    {"id": "rs-refcheck", "course": "research", "no": "3", "title": "참고문헌 진짜인지 확인하기", "result": "AI·학생이 가져온 문헌 목록 → 실제로 있는지·서지·인용한 내용·철회 여부를 확인한 표.", "time": "20분", "level": 2, "cost": "무료", "tool": "Claude 앱 · Claude Code", "uses": ["claude-app", "crossref"], "tags": ["참고문헌", "인용", "doi", "crossref", "환각"]},
+    {"id": "rs-review", "course": "research", "no": "4", "title": "근거를 붙인 미니 리뷰 쓰기", "result": "찾고 읽은 논문들 → 문장마다 근거 논문이 붙은 미니 리뷰 초안과 AI 사용 공개 문구.", "time": "40분", "level": 3, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app"], "tags": ["리뷰", "종합 표", "prisma", "논문"]},
+    {"id": "rs-rne", "course": "research", "no": "5", "title": "학생 R&E를 대신 쓰지 않고 지도하기", "result": "AI는 튜터로만 쓰고, 학생은 AI 사용 기록표를 남기는 선행 연구 지도 흐름.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude 앱", "uses": ["claude-app", "grill-me"], "tags": ["r&e", "지도", "기록표", "연구 윤리"]},
 
     # 학교 업무 하네스 (출처: ray수학)
     {"id": "w-install", "course": "work", "no": "1", "title": "교사용 업무 하네스 설치하기", "result": "ZIP 하나 받아 Codex에 '설치해줘.' 한마디 → 한글 문서를 읽고 고치고 저장할 준비가 된 업무 폴더.", "time": "20분", "level": 1, "cost": "무료(Codex는 유료 요금제)", "tool": "Codex 앱 (Windows)", "uses": ["teacher-harness", "codex-app"], "tags": ["하네스", "설치", "한글", "hwpx", "업무", "ray수학"]},
@@ -91,7 +91,7 @@ CARDS = [
     {"id": "gh-actions", "course": "github", "no": "5", "title": "GitHub Actions로 자동 배포·자동 검사", "result": "올릴 때마다 로봇이 검사하고 사이트를 다시 만들어 줍니다. 깨진 채로 학생에게 가는 일이 없어요.", "time": "25분", "level": 2, "cost": "무료(공개 저장소)", "tool": "웹 브라우저 · AI 앱", "uses": ["github-actions"], "tags": ["actions", "자동화", "ci"]},
     {"id": "gh-sheet", "course": "github", "no": "6", "title": "구글 시트를 데이터베이스로 연결", "result": "웹앱의 '의견 보내기'가 구글 시트에 한 줄씩 쌓이고, 시트에 적은 자료가 웹앱에 나타납니다.", "time": "30분", "level": 2, "cost": "무료", "tool": "구글 시트 · Apps Script", "uses": ["apps-script"], "tags": ["구글 시트", "db", "apps script", "데이터베이스"]},
     {"id": "gh-secrets", "course": "github", "no": "7", "title": "키를 안전하게: .env·.gitignore·Secrets", "result": "API 키가 공개 저장소에 올라가는 사고를 막고, 자동 작업(Actions)에는 Secrets로만 건넵니다.", "time": "20분", "level": 2, "cost": "무료", "tool": "AI 앱 · 웹 브라우저", "uses": ["github-actions", "github"], "tags": ["보안", "키", "secrets", "env"]},
-    {"id": "gh-ai", "course": "github", "no": "8", "title": "AI와 함께 GitHub 쓰기", "result": "'고쳐서 올려줘' 한 마디로 커밋·푸시까지. 터미널 없이 웹에서 고치는 방법(github.dev)도 익힙니다.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude Code · Codex · github.dev", "uses": ["claude-code", "github", "github-dev", "github-desktop"], "tags": ["커밋", "푸시", "github.dev"]},
+    {"id": "gh-ai", "course": "github", "no": "8", "title": "AI와 함께 GitHub 쓰기", "result": "'고쳐서 올려줘' 한마디로 커밋·푸시까지. 터미널 없이 웹에서 고치는 방법(github.dev)도 익힙니다.", "time": "20분", "level": 1, "cost": "무료", "tool": "Claude Code · Codex · github.dev", "uses": ["claude-code", "github", "github-dev", "github-desktop"], "tags": ["커밋", "푸시", "github.dev"]},
 ]
 
 AREAS = [
@@ -168,9 +168,9 @@ TOOLS = [
     {"id": "docling", "name": "Docling", "kind": "프로그램", "area": "office", "repo": "docling-project/docling", "url": "https://github.com/docling-project/docling", "stars": "69.8k", "cost": "무료",
      "desc": "PDF 속 표·수식·그림 배치를 정확하게 뽑아내는 문서 변환 도구.", "make": "논문·보고서의 표 추출"},
     {"id": "slidev", "name": "Slidev", "kind": "프로그램", "area": "office", "repo": "slidevjs/slidev", "url": "https://github.com/slidevjs/slidev", "stars": "48.4k", "cost": "무료",
-     "desc": "마크다운으로 쓰면 웹 슬라이드가 되는 발표 도구. 코드·수식 넣기 좋아요.", "make": "웹으로 공유하는 수업 슬라이드"},
+     "desc": "마크다운으로 쓰면 웹 슬라이드가 되는 발표 도구. 코드·수식을 넣기 좋아요.", "make": "웹으로 공유하는 수업 슬라이드"},
     {"id": "marp", "name": "Marp", "kind": "프로그램", "area": "office", "repo": "marp-team/marp", "url": "https://github.com/marp-team/marp", "stars": "12.7k", "cost": "무료",
-     "desc": "마크다운 → 슬라이드(HTML·PDF). VS Code 확장으로 미리보며 씁니다. PPTX로도 나오지만 장마다 그림이라 글자는 못 고쳐요(2026-11-25 확인).", "make": "글·수식 중심 수업 슬라이드, 나눠 줄 PDF"},
+     "desc": "마크다운 → 슬라이드(HTML·PDF). VS Code 확장으로 미리 보며 씁니다. PPTX로도 나오지만 장마다 그림이라 글자는 못 고쳐요(2026-11-25 확인).", "make": "글·수식 중심 수업 슬라이드, 나눠 줄 PDF"},
     {"id": "presenton", "name": "Presenton", "kind": "프로그램", "area": "office", "repo": "presenton/presenton", "url": "https://github.com/presenton/presenton", "stars": "11.2k", "cost": "무료(직접 설치)",
      "desc": "Gamma 같은 AI 발표자료 생성기의 오픈소스판.", "make": "주제만 주고 발표자료 초안"},
 
@@ -216,7 +216,7 @@ TOOLS = [
     {"id": "remotion-skills", "name": "Remotion 공식 스킬", "kind": "스킬 모음", "area": "video", "repo": "remotion-dev/skills", "url": "https://github.com/remotion-dev/skills", "cost": "무료",
      "desc": "AI가 Remotion을 제대로 쓰게 돕는 공식 스킬(자막·렌더·스튜디오·멀티미디어 등).", "install": inst("https://github.com/remotion-dev/skills")},
     {"id": "voicestudio", "name": "VoiceStudio", "kind": "앱", "area": "video", "repo": "debpalash/VoiceStudio", "url": "https://github.com/debpalash/VoiceStudio", "stars": "113k", "cost": "무료",
-     "desc": "대본을 AI 목소리로 만드는 내 컴퓨터용 앱(Windows·macOS·Linux). 그래픽카드가 없어도 느리지만 됩니다.", "make": "내레이션, 더빙",
+     "desc": "대본을 AI 목소리로 만드는 내 컴퓨터용 앱(Windows·macOS·Linux). 느리지만 그래픽카드가 없어도 됩니다.", "make": "내레이션, 더빙",
      "install": "VoiceStudio를 공식 설치 안내대로 설치해줘.\nhttps://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md\n설치 뒤 한국어 목소리 두 개로 같은 문장을 만들어 비교할 수 있게 해줘."},
     {"id": "omnivoice", "name": "OmniVoice", "kind": "음성 모델", "area": "video", "repo": "k2-fsa/OmniVoice", "url": "https://github.com/k2-fsa/OmniVoice", "cost": "무료",
      "desc": "음질이 좋은 대신 느리고 메모리를 많이 쓰는 음성 모델. ray수학 기록에서 10초 음성에 약 34~41초 걸렸고, 메모리 부족으로 실패한 적도 있어요."},
@@ -275,7 +275,7 @@ TOOLS = [
     {"id": "anthropic-courses", "name": "Anthropic 공식 강의", "kind": "강의", "area": "guide", "repo": "anthropics/courses", "url": "https://github.com/anthropics/courses", "cost": "무료",
      "desc": "프롬프트 작성·도구 사용을 연습 문제로 배우는 공식 강의 노트(영어)."},
     {"id": "cookbooks", "name": "Claude Cookbooks", "kind": "예제 모음", "area": "guide", "repo": "anthropics/claude-cookbooks", "url": "https://github.com/anthropics/claude-cookbooks", "cost": "무료",
-     "desc": "Claude API로 할 수 있는 일을 코드 예제로 모은 공식 요리책(개발자용)."},
+     "desc": "Claude API로 할 수 있는 일을 코드 예제로 모은 공식 예제집(개발자용)."},
     {"id": "skills-docs", "name": "스킬 사용법 (Claude 도움말)", "kind": "공식 문서", "area": "guide", "url": "https://support.claude.com/ko/articles/12512180", "cost": "무료",
      "desc": "Claude 앱에서 스킬을 켜고, ZIP으로 내 스킬을 올리는 공식 안내."},
 ]
@@ -284,7 +284,7 @@ TOOLS = [
 # 첫 화면 카드에 쓰는 짧은 이름과 한 줄. 자세한 제목·결과는 위 CARDS의 title·result.
 SHORT = {
     "start": ("작업 폴더 연결", "AI가 내 폴더의 파일을 읽고 저장"),
-    "install-skill": ("스킬 설치", "깃허브의 스킬을 내 AI에 들이기"),
+    "install-skill": ("스킬 설치", "깃허브의 스킬을 내 AI에 설치하기"),
     "ask-fix": ("요청문 쓰고 고치기", "보고, 말하고, 다시 확인"),
     "keys": ("키와 비밀번호", "채팅창 대신 파일에 보관"),
     "verify": ("결과 확인하기", "숫자와 인용을 원문과 대조"),
@@ -339,7 +339,7 @@ TIPS = {
     "basic": ("받은 뒤에는", "AI의 \"확인했습니다\"는 증거가 아닙니다. 원문과 직접 맞춰 봅니다.", "verify"),
     "skills": ("받은 뒤에는", "AI의 \"확인했습니다\"는 증거가 아닙니다. 과학 내용은 원문과 직접 맞춰 봅니다.", "verify"),
     "app": ("받은 뒤에는", "\"완료\"라는 말 대신 직접 열어 눌러 봅니다. 계산은 검증표와 맞춰 봅니다.", "make/6"),
-    "research": ("받은 뒤에는", "정말 있는 논문인지, 그 말을 하는 논문인지 원문에서 확인합니다.", "verify"),
+    "research": ("받은 뒤에는", "정말 있는 논문인지, 그 내용이 실린 논문인지 원문에서 확인합니다.", "verify"),
     "work": ("맡기기 전에", "학생 이름과 성적은 넣지 않습니다. 발송과 제출은 직접 누릅니다.", "safe"),
     "video": ("받은 뒤에는", "\"고쳤다\"는 말 대신 바뀐 장면을 다시 재생해 봅니다.", "video/1"),
     "github": ("올리기 전에", "키와 학생 정보가 들어 있지 않은지 먼저 봅니다.", "safe"),

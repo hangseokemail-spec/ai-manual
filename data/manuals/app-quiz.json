@@ -11,7 +11,7 @@
  "prep": [
   {
    "t": "Claude Code·Codex 또는 Claude 앱",
-   "d": "한 쪽 퀴즈는 Claude 앱으로도 충분해요. 고칠수록 커지면 폴더에서 하는 앱이 편해요.",
+   "d": "한 쪽 퀴즈는 Claude 앱으로도 충분해요. 고치다 점점 커지면 폴더에서 작업하는 앱이 편해요.",
    "tool": "claude-code"
   },
   {

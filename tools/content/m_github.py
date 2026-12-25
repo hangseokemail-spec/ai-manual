@@ -114,7 +114,7 @@ M["gh-actions"] = {
         {"title": "AI에게 만들게 합니다",
          "copy": [{"label": "검사 자동화 요청", "text": "이 저장소에 GitHub Actions를 만들어줘.\nmain에 올릴 때마다 {{검사할 것|모든 JSON 문법과, 매뉴얼이 가리키는 그림·영상 파일이 실제로 있는지}} 검사하고,\n실패하면 어느 파일 몇 번째 줄인지 알 수 있게 메시지를 남겨줘."}]},
         {"title": "일부러 실패시켜 봅니다",
-         "do": ["JSON 파일에 쉼표 하나를 지우고 올립니다.", "Actions 탭에 빨강 ✗가 뜨고, 기록에 어느 줄인지 나오는지 확인.", "되돌려 올리면 다시 초록 ✓."],
+         "do": ["JSON 파일에서 쉼표 하나를 지우고 올립니다.", "Actions 탭에 빨강 ✗가 뜨고, 기록에 어느 줄인지 나오는지 확인.", "되돌려 올리면 다시 초록 ✓."],
          "see": "깨진 내용이 올라가면 바로 알 수 있다는 걸 눈으로 확인합니다."},
         {"title": "정해진 시간에 실행하기 (선택)",
          "copy": [{"label": "예약 실행", "code": True, "text": "on:\n  schedule:\n    - cron: '0 21 * * *'   # 매일 한국시간 06:00 (UTC 21:00)\n  workflow_dispatch:       # Actions 탭의 'Run workflow' 버튼으로도 실행"}],
@@ -183,7 +183,7 @@ M["gh-secrets"] = {
 }
 
 M["gh-ai"] = {
-    "result": {"big": "<b>'고쳐서 올려줘'</b> 한 마디로 커밋·푸시까지. 터미널 없이 웹에서 고치는 법도 익힙니다.",
+    "result": {"big": "<b>'고쳐서 올려줘'</b> 한마디로 커밋·푸시까지. 터미널 없이 웹에서 고치는 법도 익힙니다.",
                "media": {"type": "img", "src": "media/fig/ai-github.svg", "caption": "AI에게 맡기기 · 웹에서 직접 고치기(github.dev) · GitHub Desktop"}},
     "prep": [{"t": "Claude Code 또는 Codex", "tool": "claude-code"}, {"t": "GitHub 연결", "d": "처음 한 번 GitHub 로그인(앱이 안내해요)"}],
     "steps": [
